@@ -1,0 +1,57 @@
+package ics499.dataaccess;
+
+import java.io.Serializable;
+import java.util.List;
+
+import org.hibernate.Query;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+
+
+public class TweetDAO {
+
+	private SessionFactory sessionFactory;
+
+	
+	public void save(TweetEntity tweetEntity) {
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Transaction thisTransaction = currentSession.beginTransaction();
+		currentSession.saveOrUpdate(tweetEntity);
+		thisTransaction.commit();
+	}
+	
+	@SuppressWarnings("unchecked")
+	public List<TweetEntity> findAll() {
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Transaction thisTransaction = currentSession.beginTransaction();
+		Query findAllQuery = currentSession.createQuery( "from " + 
+				TweetEntity.class.getSimpleName() );	
+		List<TweetEntity> results = findAllQuery.list();
+		thisTransaction.commit();
+		
+		return results;
+	}
+	
+	public TweetEntity findByPrimaryKey(Serializable id) {
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Transaction thisTransaction = currentSession.beginTransaction();
+		TweetEntity result = (TweetEntity)currentSession.get(TweetEntity.class, id);
+		thisTransaction.commit();
+		
+		return result;
+	}
+
+	public SessionFactory getSessionFactory() {
+		return sessionFactory;
+	}
+
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		this.sessionFactory = sessionFactory;
+	}
+
+
+}
