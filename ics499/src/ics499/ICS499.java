@@ -3,6 +3,10 @@ package ics499;
 import java.util.List;
 import java.util.Properties;
 
+import javax.swing.JFrame;
+import javax.swing.UIManager;
+import javax.swing.UIManager.LookAndFeelInfo;
+
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
@@ -42,10 +46,24 @@ public class ICS499 {
 	        tweetDAO.save(tweetEntity);
 	    }
 	    
+	    
+	    
 	}
 	
 	public ICS499() {
+		try {
+		    for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+		        if ("Nimbus".equals(info.getName())) {
+		            UIManager.setLookAndFeel(info.getClassName());
+		            break;
+		        }
+		    }
+		} catch (Exception e) {
+		    // If Nimbus is not available, you can set the GUI to another look and feel.
+		}
 		
+		JFrame frame = new JFrame();
+		frame.setVisible(true);
 	}
 
 }
