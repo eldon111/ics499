@@ -4,6 +4,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.LayoutManager;
 import java.awt.LayoutManager2;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Properties;
 
@@ -24,11 +26,19 @@ import ics499.dataaccess.TweetDAO;
 
 import twitter4j.*;
 
-public class ICS499 {
+public class ICS499 implements ActionListener {
+	
+	JFrame frame;
+	JButton button;
+	JLabel label;
+	JTextField text;
+	JTextArea area;
+	JScrollPane scroll;
 
 	/**
 	 * @param args
 	 * @throws TwitterException 
+	 * 
 	 */
 	public static void main(String[] args) {
 	    ICS499 ics = new ICS499();
@@ -46,24 +56,26 @@ public class ICS499 {
 		    // If Nimbus is not available, you can set the GUI to another look and feel.
 		}
 		
-		JFrame frame = new JFrame();
+		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.setSize(400, 600);
+		frame.setSize(800, 500);
 		frame.setLocationRelativeTo(null);
 		frame.setLayout(new FlowLayout());
+		frame.setResizable(false);
 		
-		JButton button = new JButton("Button");
+		button = new JButton("Button");
+		button.addActionListener(this);
 		frame.add(button);
 		
-		JLabel label = new JLabel("Label");
+		label = new JLabel("Label");
 		frame.add(label);
 		
-		JTextField text = new JTextField("Some text goes here");
+		text = new JTextField("Some text goes here");
 		frame.add(text);
 		
-		JTextArea area = new JTextArea();
-		JScrollPane scroll = new JScrollPane(area);
-		scroll.setPreferredSize(new Dimension(380, 400));
+		area = new JTextArea();
+		scroll = new JScrollPane(area);
+		scroll.setPreferredSize(new Dimension(750, 400));
 		frame.add(scroll);
 		
 		frame.setVisible(true);
@@ -73,8 +85,6 @@ public class ICS499 {
 		} catch (TwitterException e) {
 			e.printStackTrace();
 		}
-		
-		area.setText(getTweetsAsString());
 	}
 	
 	public String getTweetsAsString() {
@@ -90,7 +100,7 @@ public class ICS499 {
 		
 	    String tweets = "";
 	    for (Status status : statuses) {
-	        tweets += status.getText() + "\n";
+	        tweets += status.getUser().getName() + ":  " +status.getText() + "\n";
 	    }
 	    
 	    return tweets;
@@ -119,6 +129,11 @@ public class ICS499 {
 	        
 	        tweetDAO.save(tweetEntity);
 	    }
+	}
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		area.setText(getTweetsAsString());		
 	}
 
 }
