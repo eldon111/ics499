@@ -23,6 +23,6 @@
 	<classpathentry kind="lib" path="lib/org.springframework.jdbc-3.1.1.RELEASE.jar"/>
 	<classpathentry kind="lib" path="lib/org.springframework.orm-3.1.1.RELEASE.jar"/>
 	<classpathentry kind="lib" path="lib/org.springframework.transaction-3.1.1.RELEASE.jar"/>
-	<classpathentry kind="lib" path="lib/twitter4j-core-2.2.5.jar"/>
+	<classpathentry kind="lib" path="lib/twitter4j-core-2.2.5.jar" sourcepath="lib/twitter4j-core-2.2.5-sources.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
