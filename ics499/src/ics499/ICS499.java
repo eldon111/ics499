@@ -30,6 +30,7 @@ public class ICS499 implements ActionListener {
 	
 	JFrame frame;
 	JButton button;
+	JButton btnOldTweets;
 	JLabel label;
 	JTextField text;
 	JTextArea area;
@@ -63,14 +64,18 @@ public class ICS499 implements ActionListener {
 		frame.setLayout(new FlowLayout());
 		frame.setResizable(false);
 		
-		button = new JButton("Button");
+		button = new JButton("Show 20 recent tweets");
 		button.addActionListener(this);
 		frame.add(button);
 		
-		label = new JLabel("Label");
+		btnOldTweets = new JButton("Show 200 tweets from specific tweeter");
+		btnOldTweets.addActionListener(this);
+		frame.add(btnOldTweets);
+		
+		label = new JLabel("Tweeter:");
 		frame.add(label);
 		
-		text = new JTextField("Some text goes here");
+		text = new JTextField("nathanfillion");
 		frame.add(text);
 		
 		area = new JTextArea();
@@ -85,6 +90,33 @@ public class ICS499 implements ActionListener {
 		} catch (TwitterException e) {
 			e.printStackTrace();
 		}
+	}
+	
+	public String getOldTweetsAsString(String tweeter, int page, int numPerPage) {
+		if (numPerPage > 200) {
+			numPerPage = 200;
+		}
+		
+		Twitter twitter = new TwitterFactory().getInstance();
+	    List<Status> statuses = null;
+	    
+	    Paging paging = new Paging(page, numPerPage);
+	    
+		try {
+			statuses = twitter.getUserTimeline(tweeter, paging);
+			//statuses = twitter.getPublicTimeline();
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+	    String tweets = "";
+	    String tweeterName = statuses.get(0).getUser().getName();
+	    int i = (paging.getPage() - 1) * 200 + 1;
+	    for (Status status : statuses) {
+	        tweets += i++ + " " + status.getText() + "\n";
+	    }
+	    
+	    return (tweets.equals("") ? "No results found" : tweeterName + "\n\n" + tweets);
 	}
 	
 	public String getTweetsAsString() {
@@ -133,7 +165,13 @@ public class ICS499 implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		area.setText(getTweetsAsString());		
+		if (e.getSource() == button) {
+			area.setText(getTweetsAsString());
+		}
+		
+		if (e.getSource() == btnOldTweets) {
+			area.setText(getOldTweetsAsString(text.getText(), 1, 200));
+		}
 	}
 
 }
