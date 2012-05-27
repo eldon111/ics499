@@ -104,11 +104,11 @@ public class ICS499 implements ActionListener {
 		
 		frame.setVisible(true);
 		
-		/*try {
+		try {
 			tm.printTweets();
 		} catch (TwitterException e) {
 			e.printStackTrace();
-		}*/
+		}
 	}
 	
 	
