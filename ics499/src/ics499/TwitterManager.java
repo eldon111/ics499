@@ -42,8 +42,14 @@ public class TwitterManager {
 			//list = twitter.getUserTimeline(tweeter, paging);
 			
 			List<Status> tmp;
-			while (!(tmp = twitter.getUserTimeline(tweeter, paging)).isEmpty()) {
-				tmp.remove(0); // get rid of first returned tweet (duplicate because of max_id)
+			while ((tmp = twitter.getUserTimeline(tweeter, paging)).size() > 1) {
+				System.out.print("Calls remaining: " + twitter.getRateLimitStatus().getRemainingHits());
+				System.out.print(" / " + twitter.getRateLimitStatus().getHourlyLimit());
+				System.out.println(" - Reset time: " + twitter.getRateLimitStatus().getResetTime());
+				
+				if (paging.getMaxId() > 0)
+					tmp.remove(0); // get rid of first returned tweet (duplicate because of max_id)
+				
 				list.addAll(tmp);
 				//paging.setMaxId(tmp.get(tmp.size() - 1).getId());
 				//paging = new Paging();
