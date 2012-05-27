@@ -4,6 +4,7 @@ import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.context.ApplicationContext;
@@ -43,9 +44,9 @@ public class TwitterManager {
 			
 			List<Status> tmp;
 			while ((tmp = twitter.getUserTimeline(tweeter, paging)).size() > 1) {
-				System.out.print("Calls remaining: " + twitter.getRateLimitStatus().getRemainingHits());
-				System.out.print(" / " + twitter.getRateLimitStatus().getHourlyLimit());
-				System.out.println(" - Reset time: " + twitter.getRateLimitStatus().getResetTime());
+				//System.out.print("Calls remaining: " + twitter.getRateLimitStatus().getRemainingHits());
+				//System.out.print(" / " + twitter.getRateLimitStatus().getHourlyLimit());
+				//System.out.println(" - Reset time: " + twitter.getRateLimitStatus().getResetTime());
 				
 				if (paging.getMaxId() > 0)
 					tmp.remove(0); // get rid of first returned tweet (duplicate because of max_id)
@@ -62,35 +63,6 @@ public class TwitterManager {
 		}
 		
 		return list;
-	}
-	
-	public String getOldTweetsAsString(String tweeter, int page, int numPerPage) {
-		if (numPerPage > 200) {
-			numPerPage = 200;
-		}
-		
-		Twitter twitter = new TwitterFactory().getInstance();
-	    List<Status> statuses = null;
-	    
-	    //Paging paging = new Paging(page, numPerPage);
-	    Paging paging = new Paging();
-	    paging.setCount(500);
-	    
-		try {
-			statuses = twitter.getUserTimeline(tweeter, paging);
-			//statuses = twitter.getPublicTimeline();
-		} catch (TwitterException e) {
-			e.printStackTrace();
-		}
-		
-	    String tweets = "";
-	    String tweeterName = statuses.get(0).getUser().getName();
-	    int i = 1;//(paging.getPage() - 1) * 200 + 1;
-	    for (Status status : statuses) {
-	        tweets += i++ + " " + status.getText() + "\n";
-	    }
-	    
-	    return (tweets.equals("") ? "No results found" : tweeterName + "\n\n" + tweets);
 	}
 	
 	public String getTweetsAsString() {
@@ -135,5 +107,26 @@ public class TwitterManager {
 	        
 	        tweetDAO.save(tweetEntity);
 	    }
+	}
+	
+	/**
+	 * 
+	 * @return
+	 */
+	private int checkAPILimit() {
+		int hitsLeft = 0;
+		Date resetTime = new Date();
+		
+		try {
+			hitsLeft = twitter.getRateLimitStatus().getRemainingHits();
+			resetTime = twitter.getRateLimitStatus().getResetTime();
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+		System.out.print("Hits left: " + hitsLeft);
+		System.out.println(" - Reset time: " + resetTime);
+				
+		return hitsLeft;
 	}
 }
