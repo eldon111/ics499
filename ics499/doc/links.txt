@@ -1,0 +1,5 @@
+http://twitter4j.org/en/code-examples.html
+https://twitter.com/oauth_clients/new
+http://consultingblogs.emc.com/nileeshabojjawar/archive/2010/03/18/twitter4j-oauth-generating-the-access-token.aspx
+http://hsqldb.org/
+http://www.h2database.com/html/main.html
