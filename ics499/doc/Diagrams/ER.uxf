@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="11.5">
+  <zoom_level>10</zoom_level>
+  <element>
+    <type>com.umlet.element.custom.EER_Entity</type>
+    <coordinates>
+      <x>70</x>
+      <y>60</y>
+      <w>120</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>Tweet
+--
+TweetId (PK)
+UserId (FK)
+Date
+Text
+IsRetweet
+RetweetCount
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.Relation</type>
+    <coordinates>
+      <x>160</x>
+      <y>40</y>
+      <w>160</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;EER</panel_attributes>
+    <additional_attributes>140;30;30;30</additional_attributes>
+  </element>
+  <element>
+    <type>com.umlet.element.custom.EER_Entity</type>
+    <coordinates>
+      <x>300</x>
+      <y>60</y>
+      <w>100</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>User
+--
+UserId
+ScreenName
+RealName</panel_attributes>
+    <additional_attributes/>
+  </element>
+</diagram>
