@@ -33,7 +33,7 @@ public class TwitterManager {
 		List<Status> list = new ArrayList<Status>();
 		//Twitter twitter = new TwitterFactory().getInstance();
 		int numOfTweets = 0;
-		int numPerPage = 188; // arbitrary, but apparently capped at 200
+		int numPerPage = 200; // arbitrary, but apparently capped at 200
 		
 		Paging paging = new Paging();
 		paging.setCount(numPerPage);
@@ -45,9 +45,9 @@ public class TwitterManager {
 			
 			List<Status> tmp;
 			while ((tmp = twitter.getUserTimeline(tweeter, paging)).size() > 1) {
-				//System.out.print("Calls remaining: " + twitter.getRateLimitStatus().getRemainingHits());
-				//System.out.print(" / " + twitter.getRateLimitStatus().getHourlyLimit());
-				//System.out.println(" - Reset time: " + twitter.getRateLimitStatus().getResetTime());
+				System.out.print("Calls remaining: " + twitter.getRateLimitStatus().getRemainingHits());
+				System.out.print(" / " + twitter.getRateLimitStatus().getHourlyLimit());
+				System.out.println(" - Reset time: " + twitter.getRateLimitStatus().getResetTime());
 				
 				if (paging.getMaxId() > 0)
 					tmp.remove(0); // get rid of first returned tweet (duplicate because of max_id)
