@@ -4,11 +4,12 @@
         "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping package="ics499.dataaccess">
-	<class name="TweetEntity" table="Tweet">
-		<id name="id" column="TweetID" type="java.lang.Long" />
-		<property name="username" column="Username" type="string" />
+	<class name="TweetEntity" table="Tweets">
+		<id name="id" column="TweetId" type="java.lang.Long" />
+		<many-to-one name="userId" column="UserId" class="UserEntity" />
 		<property name="date" column="Date" type="java.util.Date" />
 		<property name="text" column="Text" type="string" />
 		<property name="isRetweet" column="IsRetweet" type="boolean" />
+		<property name="retweetCount" column="RetweetCount" type="java.lang.Long" />
 	</class>
 </hibernate-mapping>

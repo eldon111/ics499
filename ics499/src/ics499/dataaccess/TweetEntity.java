@@ -10,11 +10,11 @@ import java.util.Date;
 public class TweetEntity {
 	
 	private long id;
+	private UserEntity userId;
 	private String text;
 	private Date date;
-	private String username;
 	private Boolean isRetweet;
-	
+	private long retweetCount;
 	
 	public long getId() {
 		return id;
@@ -28,12 +28,6 @@ public class TweetEntity {
 	public void setText(String text) {
 		this.text = text;
 	}
-	public String getUsername() {
-		return username;
-	}
-	public void setUsername(String username) {
-		this.username = username;
-	}
 	public Boolean getIsRetweet() {
 		return isRetweet;
 	}
@@ -46,5 +40,16 @@ public class TweetEntity {
 	public void setDate(Date date) {
 		this.date = date;
 	}
-	
+	public long getRetweetCount() {
+		return retweetCount;
+	}
+	public void setRetweetCount(long retweetCount) {
+		this.retweetCount = retweetCount;
+	}
+	public UserEntity getUserId() {
+		return userId;
+	}
+	public void setUserId(UserEntity userId) {
+		this.userId = userId;
+	}	
 }

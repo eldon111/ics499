@@ -2,6 +2,7 @@ package ics499;
 
 import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
+import ics499.dataaccess.UserEntity;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -99,13 +100,23 @@ public class TwitterManager {
 	        System.out.println(status.getUser().getName() + ":" +
 	                           status.getText());
 	        
+	        UserEntity userEntity = new UserEntity();
+	        userEntity.setUserId(status.getUser().getId());
+	        userEntity.setRealName(status.getUser().getName());
+	        userEntity.setUsername(status.getUser().getScreenName());
+	        
 	        // Test Hibernate connectivity
 	        TweetEntity tweetEntity = new TweetEntity();
 	        tweetEntity.setId(status.getId());
+	        tweetEntity.setUserId(userEntity);
+	        tweetEntity.setDate(status.getCreatedAt());
 	        tweetEntity.setText(status.getText());
-	        tweetEntity.setUsername(status.getUser().getScreenName());
 	        tweetEntity.setIsRetweet(status.isRetweet());
+	        tweetEntity.setRetweetCount(status.getRetweetCount());
 	        
+	        userEntity.addTweet(tweetEntity);
+	        
+	        tweetDAO.save(userEntity);
 	        tweetDAO.save(tweetEntity);
 	    }
 	}
