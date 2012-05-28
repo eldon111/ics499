@@ -101,8 +101,9 @@ public class TwitterManager {
 	        
 	        // Test Hibernate connectivity
 	        TweetEntity tweetEntity = new TweetEntity();
+	        tweetEntity.setId(status.getId());
 	        tweetEntity.setText(status.getText());
-	        tweetEntity.setUserName(status.getUser().getName());
+	        tweetEntity.setUsername(status.getUser().getScreenName());
 	        tweetEntity.setIsRetweet(status.isRetweet());
 	        
 	        tweetDAO.save(tweetEntity);

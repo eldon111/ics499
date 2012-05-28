@@ -8,6 +8,7 @@
 		<property name="show_sql">false</property>
         <property name="dialect">org.hibernate.dialect.DerbyDialect</property> 
         <property name="current_session_context_class">thread</property>
+        <property name="hbm2ddl.auto">create</property>
 		
 		<!-- mappings go here -->
 		<mapping resource="ics499/dataaccess/TweetEntity.hbm.xml"/>

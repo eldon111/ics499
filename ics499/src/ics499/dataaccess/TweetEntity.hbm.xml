@@ -5,7 +5,7 @@
 
 <hibernate-mapping package="ics499.dataaccess">
 	<class name="TweetEntity" table="Tweet">
-		<id name="id" column="TweetID" />
+		<id name="id" column="TweetID" type="java.lang.Long" />
 		<property name="username" column="Username" type="string" />
 		<property name="date" column="Date" type="java.util.Date" />
 		<property name="text" column="Text" type="string" />
