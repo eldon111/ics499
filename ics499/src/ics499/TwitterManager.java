@@ -110,8 +110,8 @@ public class TwitterManager {
 	}
 	
 	/**
-	 * 
-	 * @return
+	 * Calls the Twitter API to see how close we are to our limit
+	 * @return The number of hits we have left this hour
 	 */
 	private int checkAPILimit() {
 		int hitsLeft = 0;
