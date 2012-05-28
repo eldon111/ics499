@@ -41,7 +41,7 @@ RetweetCount
     </coordinates>
     <panel_attributes>User
 --
-UserId
+UserId (PK)
 ScreenName
 RealName</panel_attributes>
     <additional_attributes/>
