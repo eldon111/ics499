@@ -1,0 +1,132 @@
+package ics499;
+
+import ics499.dataaccess.TweetDAO;
+import ics499.dataaccess.TweetEntity;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+import twitter4j.Paging;
+import twitter4j.Status;
+import twitter4j.Twitter;
+import twitter4j.TwitterException;
+import twitter4j.TwitterFactory;
+
+public class TwitterManager {
+	
+	Twitter twitter;
+	
+	public TwitterManager() {
+		twitter = new TwitterFactory().getInstance();
+	}
+	
+	public void requestLogin(String username, String password) {
+		twitter.setOAuthConsumer(username, password);
+	}
+	
+	public List<Status> getAllTweetsFrom(String tweeter) {
+		List<Status> list = new ArrayList<Status>();
+		//Twitter twitter = new TwitterFactory().getInstance();
+		int numOfTweets = 0;
+		int numPerPage = 188; // arbitrary, but apparently capped at 200
+		
+		Paging paging = new Paging();
+		paging.setCount(numPerPage);
+		
+		try {
+			numOfTweets = twitter.showUser(tweeter).getStatusesCount();
+			System.out.println(numOfTweets);
+			//list = twitter.getUserTimeline(tweeter, paging);
+			
+			List<Status> tmp;
+			while ((tmp = twitter.getUserTimeline(tweeter, paging)).size() > 1) {
+				//System.out.print("Calls remaining: " + twitter.getRateLimitStatus().getRemainingHits());
+				//System.out.print(" / " + twitter.getRateLimitStatus().getHourlyLimit());
+				//System.out.println(" - Reset time: " + twitter.getRateLimitStatus().getResetTime());
+				
+				if (paging.getMaxId() > 0)
+					tmp.remove(0); // get rid of first returned tweet (duplicate because of max_id)
+				
+				list.addAll(tmp);
+				//paging.setMaxId(tmp.get(tmp.size() - 1).getId());
+				//paging = new Paging();
+				if (tmp.size() > 0)
+					paging.setMaxId(tmp.get(tmp.size() - 1).getId());
+				//paging.setPage(-1);
+			}
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+		return list;
+	}
+	
+	public String getTweetsAsString() {
+		// Test Twitter API 
+		Twitter twitter = new TwitterFactory().getInstance();
+	    List<Status> statuses = null;
+	    
+		try {
+			statuses = twitter.getPublicTimeline();
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+	    String tweets = "";
+	    for (Status status : statuses) {
+	        tweets += status.getUser().getName() + ":  " +status.getText() + "\n";
+	    }
+	    
+	    return tweets;
+	}
+	
+	public void printTweets() throws TwitterException{
+		// Start Spring Context and instantiate DAOs
+		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
+		TweetDAO tweetDAO = (TweetDAO)context.getBean("tweetDAO");
+
+		// Test Twitter API 
+		Twitter twitter = new TwitterFactory().getInstance();
+	    List<Status> statuses = twitter.getPublicTimeline();
+	    
+	    System.out.println("Showing 20 recent timeline from twitter.");
+	    
+	    for (Status status : statuses) {
+	        System.out.println(status.getUser().getName() + ":" +
+	                           status.getText());
+	        
+	        // Test Hibernate connectivity
+	        TweetEntity tweetEntity = new TweetEntity();
+	        tweetEntity.setText(status.getText());
+	        tweetEntity.setUserName(status.getUser().getName());
+	        tweetEntity.setIsRetweet(status.isRetweet());
+	        
+	        tweetDAO.save(tweetEntity);
+	    }
+	}
+	
+	/**
+	 * 
+	 * @return
+	 */
+	private int checkAPILimit() {
+		int hitsLeft = 0;
+		Date resetTime = new Date();
+		
+		try {
+			hitsLeft = twitter.getRateLimitStatus().getRemainingHits();
+			resetTime = twitter.getRateLimitStatus().getResetTime();
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+		System.out.print("Hits left: " + hitsLeft);
+		System.out.println(" - Reset time: " + resetTime);
+				
+		return hitsLeft;
+	}
+}
