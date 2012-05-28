@@ -9,7 +9,7 @@ public class TweetEntity {
 	
 	private int id;
 	private String text;
-	private String userName;
+	private String username;
 	private Boolean isRetweet;
 	
 	
@@ -26,10 +26,10 @@ public class TweetEntity {
 		this.text = text;
 	}
 	public String getUserName() {
-		return userName;
+		return username;
 	}
 	public void setUserName(String userName) {
-		this.userName = userName;
+		this.username = userName;
 	}
 	public Boolean getIsRetweet() {
 		return isRetweet;

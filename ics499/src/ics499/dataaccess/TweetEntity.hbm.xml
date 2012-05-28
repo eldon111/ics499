@@ -5,11 +5,10 @@
 
 <hibernate-mapping package="ics499.dataaccess">
 	<class name="TweetEntity" table="Tweet">
-		<id name="id" column="ID">
-			<generator class="native"/>
-		</id>
-		<property name="text" column="Text"/>
-		<property name="userName" column="Username"/>
-		<property name="isRetweet" column="IsRetweet"/>
+		<id name="id" column="TweetID" />
+		<property name="username" column="Username" type="string" />
+		<property name="date" column="Date" type="java.util.Date" />
+		<property name="text" column="Text" type="string" />
+		<property name="isRetweet" column="IsRetweet" type="boolean" />
 	</class>
 </hibernate-mapping>
