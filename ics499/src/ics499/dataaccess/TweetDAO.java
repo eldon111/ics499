@@ -12,13 +12,20 @@ import org.hibernate.Transaction;
 public class TweetDAO {
 
 	private SessionFactory sessionFactory;
-
 	
 	public void save(TweetEntity tweetEntity) {
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Transaction thisTransaction = currentSession.beginTransaction();
 		currentSession.saveOrUpdate(tweetEntity);
+		thisTransaction.commit();
+	}
+	
+	public void save(UserEntity userEntity) {
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Transaction thisTransaction = currentSession.beginTransaction();
+		currentSession.saveOrUpdate(userEntity);
 		thisTransaction.commit();
 	}
 	

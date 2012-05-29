@@ -1,5 +1,7 @@
 package ics499;
 
+import ics499.filtering.TweetFilterer;
+
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -32,6 +34,7 @@ public class ICS499 implements ActionListener {
 	JButton btnLogin;
 	
 	TwitterManager tm;
+	TweetFilterer tf;
 
 	/**
 	 * @param args
@@ -55,6 +58,7 @@ public class ICS499 implements ActionListener {
 		}
 		
 		tm = new TwitterManager();
+		tf = new TweetFilterer();
 		
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
