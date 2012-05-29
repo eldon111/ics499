@@ -1,2 +1,4 @@
-#keep this directory but ignore everything inside
+# Ignore everything in this directory
 *
+# Except this file
+!.gitignore
