@@ -8,7 +8,7 @@ import java.util.Set;
 
 public class TweetFilterer {
 	
-	Set<Filter> filterList = new HashSet<Filter>();
+	private Set<Filter> filterList = new HashSet<Filter>();
 
 	/**
 	 * Adds a new filter to the list of filters.

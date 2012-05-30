@@ -12,7 +12,7 @@ public class DateFilter extends Filter {
 	 * This is for conversion to the format derby stores timestamps in.
 	 * This is needed for constructing queries.
 	 */
-	private SimpleDateFormat derbyTimeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+	private SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 	
 	public DateFilter(Date date) {
 		this(date, date);
@@ -28,8 +28,8 @@ public class DateFilter extends Filter {
 
 	@Override
 	public String getHQLString() {
-		String s = " date between " + derbyTimeFormat.format(startDate);
-		s += " and " + derbyTimeFormat.format(endDate);
+		String s = " date between " + timeFormat.format(startDate);
+		s += " and " + timeFormat.format(endDate);
 			
 		return s;
 	}
