@@ -25,6 +25,14 @@ public class TweetFilterer {
 		return filter.getFilterId();
 	}
 	
+	public void clearFilters() {
+		filterList.clear();
+	}
+	
+	public Set<Filter> getFilters() {
+		return filterList;
+	}
+	
 	/**
 	 * Removes filter with specified id from the filter list.
 	 * @param filterId

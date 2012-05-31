@@ -13,4 +13,5 @@ public abstract class Filter {
 	}
 	
 	public abstract String getHQLString();
+	public abstract String toString();
 }

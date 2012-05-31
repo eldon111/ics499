@@ -34,4 +34,9 @@ public class DateFilter extends Filter {
 		return s;
 	}
 
+	@Override
+	public String toString() {
+		return "Date: between " + timeFormat.format(startDate) + " and " + timeFormat.format(endDate);
+	}
+
 }
