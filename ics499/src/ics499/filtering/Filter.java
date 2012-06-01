@@ -1,5 +1,7 @@
 package ics499.filtering;
 
+import org.hibernate.Criteria;
+
 public abstract class Filter {
 	
 	protected int filterId = -1;
@@ -12,6 +14,7 @@ public abstract class Filter {
 		return filterId;
 	}
 	
+	public abstract void addRestrictionTo(Criteria crit);
 	public abstract String getHQLString();
 	public abstract String toString();
 }
