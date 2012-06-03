@@ -66,12 +66,11 @@ public class TweetFilterer {
 	}
 	
 	public List<TweetEntity> getFilteredData() {
+		session.beginTransaction();
 		Criteria crit = session.createCriteria(TweetEntity.class);
 		for (Filter filter : filterList) {
 			filter.addRestrictionTo(crit);
 		}
 		return crit.list();
-		
-		//return null;
 	}
 }

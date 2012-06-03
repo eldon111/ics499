@@ -1,5 +1,7 @@
 package ics499;
 
+import ics499.dataaccess.TweetEntity;
+import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
 
 import java.awt.Dimension;

@@ -18,7 +18,7 @@ public class TextFilter extends Filter {
 		//if (!caseSensitive) {
 		//	this.filterText = filterText.toLowerCase();
 		//} else {
-			this.filterText = filterText;
+			this.filterText = "%" + filterText + "%";
 		//}
 	}
 
