@@ -12,7 +12,10 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import twitter4j.Paging;
+import twitter4j.Query;
+import twitter4j.QueryResult;
 import twitter4j.Status;
+import twitter4j.Tweet;
 import twitter4j.Twitter;
 import twitter4j.TwitterException;
 import twitter4j.TwitterFactory;
@@ -20,14 +23,97 @@ import twitter4j.TwitterFactory;
 public class TwitterManager {
 	
 	Twitter twitter;
+	Query query;
+	private String searchStatement;
+		
+	
 	
 	public TwitterManager() {
-		twitter = new TwitterFactory().getInstance();
+		twitter = new TwitterFactory().getInstance();		
+				
 	}
+	
+	public void setQueryStatement(){
+		query  = new Query(searchStatement);
+	}
+	
+	public void setTweetsPerPage(int tweetsPerPage){		
+		query.setRpp(tweetsPerPage);		
+	}
+	
+	public void setPagesToReturn(int pagesWithTweets){
+		query.setPage(pagesWithTweets);
+	}
+	
+	public void setSince(String since){
+		query.setSince(since);
+	}
+	
+	public void setUntil(String until){
+		query.setUntil(until);
+	}
+	
+	public int querySize(){
+		QueryResult result = null;
+		try {
+			result = twitter.search(query);
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		return result.getTweets().size() ;
+	}
+	
+	public void queryResult(){
+		
+		QueryResult result = null;
+		try {
+			result = twitter.search(query);
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+		for (Tweet tweet : result.getTweets()) {
+		System.out.println("text : " + tweet.getText());
+		//return tweet.getText();
+		}
+		
+		//return null;
+		
+	}
+	
+	public void setSearchWithHash(String st){
+		String str = "#"+st;
+		setSearchStatement(str);
+	}
+	
+	public void setSearchWithAt(String st){
+		String str = "@"+st;
+		setSearchStatement(str);
+	}
+	
+	
+	public void setSearchFrom(String st){
+		String str = "from:"+st;
+		setSearchStatement(str);
+	}
+	
+	public void setSearchTo(String st){
+		String str = "to:"+st;
+		setSearchStatement(str);
+	}
+	
+	public void setSearchNear(String st,String place){
+		String str = st+"near:"+place;
+		setSearchStatement(str);
+	}	
+	
+	
 	
 	public void requestLogin(String username, String password) {
 		twitter.setOAuthConsumer(username, password);
 	}
+	
+	
 	
 	public List<Status> getAllTweetsFrom(String tweeter) {
 		List<Status> list = new ArrayList<Status>();
@@ -141,4 +227,27 @@ public class TwitterManager {
 				
 		return hitsLeft;
 	}
+
+	public String getSearchStatement() {
+		return searchStatement;
+	}
+
+	public void setSearchStatement(String searchStatement) {
+		this.searchStatement = searchStatement;
+	}
+	
+	public static void main(String[] args) {
+		
+		TwitterManager ar = new TwitterManager();
+		
+		
+		ar.setSearchWithHash("vegas");
+		ar.setQueryStatement();
+		ar.setTweetsPerPage(100);
+		ar.setPagesToReturn(3);
+		
+		System.out.println(""+ar.querySize());
+		ar.queryResult();
+		
+		}
 }
