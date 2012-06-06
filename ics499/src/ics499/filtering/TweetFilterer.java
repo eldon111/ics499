@@ -65,6 +65,7 @@ public class TweetFilterer {
 		filter.setFilterId(filter.getHQLString().hashCode());
 	}
 	
+	@SuppressWarnings("unchecked")
 	public List<TweetEntity> getFilteredData() {
 		session.beginTransaction();
 		Criteria crit = session.createCriteria(TweetEntity.class);
