@@ -45,7 +45,6 @@ public class TextFilter extends Filter {
 		if (caseSensitive) {
 			crit.add(Restrictions.like("text", filterText));
 		} else {
-			//crit.add(Restrictions.ilike("text", filterText));
 			crit.add(Restrictions.like("text", filterText).ignoreCase());
 		}
 	}
