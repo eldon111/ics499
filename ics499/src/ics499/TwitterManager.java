@@ -22,10 +22,16 @@ import twitter4j.TwitterFactory;
 
 public class TwitterManager {
 	
-	Twitter twitter;
+	private Twitter twitter;
+	private ApplicationContext context;
+	private TweetDAO tweetDAO;
 	
 	public TwitterManager() {
 		twitter = new TwitterFactory().getInstance();
+		
+		// Start Spring Context and instantiate DAOs
+		context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
+		tweetDAO = (TweetDAO)context.getBean("tweetDAO");
 	}
 	
 	public void requestLogin(String username, String password) {
@@ -34,7 +40,7 @@ public class TwitterManager {
 	
 	public List<Status> getAllTweetsFrom(String tweeter) {
 		List<Status> list = new ArrayList<Status>();
-		//Twitter twitter = new TwitterFactory().getInstance();
+		
 		int numOfTweets = 0;
 		int numPerPage = 200; // arbitrary, but apparently capped at 200
 		
@@ -102,8 +108,7 @@ public class TwitterManager {
 	}
 	
 	public String getTweetsAsString() {
-		// Test Twitter API 
-		Twitter twitter = new TwitterFactory().getInstance();
+		
 	    List<Status> statuses = null;
 	    
 		try {
@@ -121,39 +126,37 @@ public class TwitterManager {
 	}
 	
 	public void printTweets() throws TwitterException{
-		// Start Spring Context and instantiate DAOs
-		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
-		TweetDAO tweetDAO = (TweetDAO)context.getBean("tweetDAO");
-
-		// Test Twitter API 
-		Twitter twitter = new TwitterFactory().getInstance();
+		
 	    List<Status> statuses = twitter.getPublicTimeline();
 	    
 	    System.out.println("Showing 20 recent timeline from twitter.");
 	    
 	    for (Status status : statuses) {
-	        System.out.println(status.getUser().getName() + ":" +
-	                           status.getText());
-	        
-	        UserEntity userEntity = new UserEntity();
-	        userEntity.setUserId(status.getUser().getId());
-	        userEntity.setRealName(status.getUser().getName());
-	        userEntity.setUsername(status.getUser().getScreenName());
-	        
-	        // Test Hibernate connectivity
-	        TweetEntity tweetEntity = new TweetEntity();
-	        tweetEntity.setId(status.getId());
-	        tweetEntity.setUserId(userEntity);
-	        tweetEntity.setDate(status.getCreatedAt());
-	        tweetEntity.setText(status.getText());
-	        tweetEntity.setIsRetweet(status.isRetweet());
-	        tweetEntity.setRetweetCount(status.getRetweetCount());
-	        
-	        userEntity.addTweet(tweetEntity);
-	        
-	        tweetDAO.save(userEntity);
-	        tweetDAO.save(tweetEntity);
+	    	System.out.println(status.getUser().getName() + ":" + status.getText());
+	    	addStatusToDb(status);
 	    }
+	}
+	
+	private void addStatusToDb(Status status) {
+		
+        UserEntity userEntity = new UserEntity();
+        userEntity.setUserId(status.getUser().getId());
+        userEntity.setRealName(status.getUser().getName());
+        userEntity.setUsername(status.getUser().getScreenName());
+        
+        // Test Hibernate connectivity
+        TweetEntity tweetEntity = new TweetEntity();
+        tweetEntity.setId(status.getId());
+        tweetEntity.setUserId(userEntity);
+        tweetEntity.setDate(status.getCreatedAt());
+        tweetEntity.setText(status.getText());
+        tweetEntity.setIsRetweet(status.isRetweet());
+        tweetEntity.setRetweetCount(status.getRetweetCount());
+        
+        userEntity.addTweet(tweetEntity);
+        
+        tweetDAO.save(userEntity);
+        tweetDAO.save(tweetEntity);
 	}
 	
 	/**
