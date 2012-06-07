@@ -152,6 +152,38 @@ public class TwitterManager {
 		return list;
 	}
 	
+	public String searchApi(String queryString, Boolean englishOnly) {
+		Query query = new Query(queryString);
+		
+		if (englishOnly) {
+			query.setLang("en");
+		}
+		query.setPage(1);
+		query.setRpp(100);
+		
+	    QueryResult result = null;
+	    String tweetString = "";
+	    int count = 0;
+	    
+		try { 
+			while (((result = twitter.search(query) ).getTweets().size() > 0) && count < 1500){
+				
+				List<Tweet> tweets = result.getTweets();
+				for (Tweet tweet : tweets) {
+					count++;
+					tweetString += count + ".  " + tweet.getCreatedAt() + " - " + tweet.getFromUser()  + " - " + tweet.getText() + "\n";
+				}
+
+				query.setPage(query.getPage() + 1);
+				
+			}
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+	    return tweetString;
+	}
+	
 	public String getTweetsAsString() {
 		// Test Twitter API 
 		Twitter twitter = new TwitterFactory().getInstance();
