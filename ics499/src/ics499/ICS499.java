@@ -4,10 +4,12 @@ import ics499.filtering.TweetFilterer;
 
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.TextField;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPasswordField;
@@ -26,8 +28,10 @@ public class ICS499 implements ActionListener {
 	JButton btnOldTweets;
 	JLabel label;
 	JTextField text;
+	JTextField text2;
 	JTextArea area;
 	JScrollPane scroll;
+	JCheckBox checkbox;
 	
 	JTextField txtUsername;
 	JTextField txtPassword;
@@ -67,9 +71,15 @@ public class ICS499 implements ActionListener {
 		frame.setLayout(new FlowLayout());
 		frame.setResizable(false);
 		
-		button = new JButton("Show 20 recent tweets");
+		button = new JButton("Search API");
 		button.addActionListener(this);
 		frame.add(button);
+		
+		text2 = new JTextField("#conan");
+		frame.add(text2);
+		
+		checkbox = new JCheckBox("English only");
+		frame.add(checkbox);
 		
 		btnOldTweets = new JButton("Get Tweet history for: ");
 		btnOldTweets.addActionListener(this);
@@ -114,7 +124,8 @@ public class ICS499 implements ActionListener {
 		}
 		
 		if (e.getSource() == button) {
-			area.setText(tm.getTweetsAsString());
+			area.setText(tm.searchApi(text2.getText(), checkbox.isSelected()));
+			//area.setText(tm.getTweetsAsString());
 		}
 		
 		if (e.getSource() == btnOldTweets) {
