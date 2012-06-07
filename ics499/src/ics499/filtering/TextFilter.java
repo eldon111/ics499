@@ -1,5 +1,8 @@
 package ics499.filtering;
 
+import org.hibernate.Criteria;
+import org.hibernate.criterion.Restrictions;
+
 public class TextFilter extends Filter {
 	
 	private String filterText = "";
@@ -12,11 +15,11 @@ public class TextFilter extends Filter {
 	public TextFilter(String filterText, boolean caseSensitive) {
 		this.caseSensitive = caseSensitive;
 		
-		if (!caseSensitive) {
-			this.filterText = filterText.toLowerCase();
-		} else {
-			this.filterText = filterText;
-		}
+		//if (!caseSensitive) {
+		//	this.filterText = filterText.toLowerCase();
+		//} else {
+			this.filterText = "%" + filterText + "%";
+		//}
 	}
 
 	@Override
@@ -30,5 +33,19 @@ public class TextFilter extends Filter {
 		}
 		
 		return s;
+	}
+
+	@Override
+	public String toString() {
+		return "Text: " + filterText;
+	}
+
+	@Override
+	public void addRestrictionTo(Criteria crit) {
+		if (caseSensitive) {
+			crit.add(Restrictions.like("text", filterText));
+		} else {
+			crit.add(Restrictions.like("text", filterText).ignoreCase());
+		}
 	}
 }
