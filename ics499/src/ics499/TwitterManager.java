@@ -268,6 +268,37 @@ public class TwitterManager {
 		this.searchStatement = searchStatement;
 	}
 	
+	private void saveToDb(List<Status> statuses) {
+		for (Status status : statuses) {
+			saveToDb(status);
+		}
+	}
+	
+	private void saveToDb(Status status) {
+		// Start Spring Context and instantiate DAOs
+		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
+		TweetDAO tweetDAO = (TweetDAO)context.getBean("tweetDAO");
+				
+		UserEntity userEntity = new UserEntity();
+        userEntity.setUserId(status.getUser().getId());
+        userEntity.setRealName(status.getUser().getName());
+        userEntity.setUsername(status.getUser().getScreenName());
+        
+        // Test Hibernate connectivity
+        TweetEntity tweetEntity = new TweetEntity();
+        tweetEntity.setId(status.getId());
+        tweetEntity.setUserId(userEntity);
+        tweetEntity.setDate(status.getCreatedAt());
+        tweetEntity.setText(status.getText());
+        tweetEntity.setIsRetweet(status.isRetweet());
+        tweetEntity.setRetweetCount(status.getRetweetCount());
+        
+        userEntity.addTweet(tweetEntity);
+        
+        tweetDAO.save(userEntity);
+        tweetDAO.save(tweetEntity);
+	}
+	
 	public static void main(String[] args) {
 		
 		TwitterManager ar = new TwitterManager();
