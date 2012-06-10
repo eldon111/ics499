@@ -1,0 +1,29 @@
+package ics499.filtering;
+
+import org.hibernate.Criteria;
+import org.hibernate.criterion.Restrictions;
+
+public class RetweetFilter extends Filter {
+	
+	private boolean getRetweets;
+	
+	public RetweetFilter(boolean getRetweets) {
+		this.getRetweets = getRetweets;
+	}
+
+	@Override
+	public void addRestrictionTo(Criteria crit) {
+		crit.add(Restrictions.eq("ISRETWEET", getRetweets));
+	}
+
+	@Override
+	public String getHQLString() {
+		return null;
+	}
+
+	@Override
+	public String toString() {
+		return "RetweetFilter: " + (getRetweets ? "Get" : "Don't get") + " retweets";
+	}
+
+}

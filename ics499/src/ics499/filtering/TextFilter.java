@@ -37,7 +37,7 @@ public class TextFilter extends Filter {
 
 	@Override
 	public String toString() {
-		return "Text: " + filterText;
+		return "Text filter: " + filterText;
 	}
 
 	@Override

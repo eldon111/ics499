@@ -50,7 +50,7 @@ public class DateFilter extends Filter {
 
 	@Override
 	public String toString() {
-		return "Date: between " + timeFormat.format(startDate) + " and " + timeFormat.format(endDate);
+		return "Date filter: between " + timeFormat.format(startDate) + " and " + timeFormat.format(endDate);
 	}
 
 }

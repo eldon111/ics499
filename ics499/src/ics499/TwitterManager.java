@@ -22,25 +22,102 @@ import twitter4j.TwitterFactory;
 
 public class TwitterManager {
 	
-	private Twitter twitter;
-	private ApplicationContext context;
-	private TweetDAO tweetDAO;
+	Twitter twitter;
+	Query query;
+	private String searchStatement;
+		
+	
 	
 	public TwitterManager() {
-		twitter = new TwitterFactory().getInstance();
-		
-		// Start Spring Context and instantiate DAOs
-		context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
-		tweetDAO = (TweetDAO)context.getBean("tweetDAO");
+		twitter = new TwitterFactory().getInstance();		
+				
 	}
+	
+	public void setQueryStatement(){
+		query  = new Query(searchStatement);
+	}
+	
+	public void setTweetsPerPage(int tweetsPerPage){		
+		query.setRpp(tweetsPerPage);		
+	}
+	
+	public void setPagesToReturn(int pagesWithTweets){
+		query.setPage(pagesWithTweets);
+	}
+	
+	public void setSince(String since){
+		query.setSince(since);
+	}
+	
+	public void setUntil(String until){
+		query.setUntil(until);
+	}
+	
+	public int querySize(){
+		QueryResult result = null;
+		try {
+			result = twitter.search(query);
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		return result.getTweets().size() ;
+	}
+	
+	public void queryResult(){
+		
+		QueryResult result = null;
+		try {
+			result = twitter.search(query);
+		} catch (TwitterException e) {
+			e.printStackTrace();
+		}
+		
+		for (Tweet tweet : result.getTweets()) {
+		System.out.println("text : " + tweet.getText());
+		//return tweet.getText();
+		}
+		
+		//return null;
+		
+	}
+	
+	public void setSearchWithHash(String st){
+		String str = "#"+st;
+		setSearchStatement(str);
+	}
+	
+	public void setSearchWithAt(String st){
+		String str = "@"+st;
+		setSearchStatement(str);
+	}
+	
+	
+	public void setSearchFrom(String st){
+		String str = "from:"+st;
+		setSearchStatement(str);
+	}
+	
+	public void setSearchTo(String st){
+		String str = "to:"+st;
+		setSearchStatement(str);
+	}
+	
+	public void setSearchNear(String st,String place){
+		String str = st+"near:"+place;
+		setSearchStatement(str);
+	}	
+	
+	
 	
 	public void requestLogin(String username, String password) {
 		twitter.setOAuthConsumer(username, password);
 	}
 	
+	
+	
 	public List<Status> getAllTweetsFrom(String tweeter) {
 		List<Status> list = new ArrayList<Status>();
-		
+		//Twitter twitter = new TwitterFactory().getInstance();
 		int numOfTweets = 0;
 		int numPerPage = 200; // arbitrary, but apparently capped at 200
 		
@@ -108,7 +185,8 @@ public class TwitterManager {
 	}
 	
 	public String getTweetsAsString() {
-		
+		// Test Twitter API 
+		Twitter twitter = new TwitterFactory().getInstance();
 	    List<Status> statuses = null;
 	    
 		try {
@@ -126,37 +204,39 @@ public class TwitterManager {
 	}
 	
 	public void printTweets() throws TwitterException{
-		
+		// Start Spring Context and instantiate DAOs
+		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
+		TweetDAO tweetDAO = (TweetDAO)context.getBean("tweetDAO");
+
+		// Test Twitter API 
+		Twitter twitter = new TwitterFactory().getInstance();
 	    List<Status> statuses = twitter.getPublicTimeline();
 	    
 	    System.out.println("Showing 20 recent timeline from twitter.");
 	    
 	    for (Status status : statuses) {
-	    	System.out.println(status.getUser().getName() + ":" + status.getText());
-	    	addStatusToDb(status);
+	        System.out.println(status.getUser().getName() + ":" +
+	                           status.getText());
+	        
+	        UserEntity userEntity = new UserEntity();
+	        userEntity.setUserId(status.getUser().getId());
+	        userEntity.setRealName(status.getUser().getName());
+	        userEntity.setUsername(status.getUser().getScreenName());
+	        
+	        // Test Hibernate connectivity
+	        TweetEntity tweetEntity = new TweetEntity();
+	        tweetEntity.setId(status.getId());
+	        tweetEntity.setUserId(userEntity);
+	        tweetEntity.setDate(status.getCreatedAt());
+	        tweetEntity.setText(status.getText());
+	        tweetEntity.setIsRetweet(status.isRetweet());
+	        tweetEntity.setRetweetCount(status.getRetweetCount());
+	        
+	        userEntity.addTweet(tweetEntity);
+	        
+	        tweetDAO.save(userEntity);
+	        tweetDAO.save(tweetEntity);
 	    }
-	}
-	
-	private void addStatusToDb(Status status) {
-		
-        UserEntity userEntity = new UserEntity();
-        userEntity.setUserId(status.getUser().getId());
-        userEntity.setRealName(status.getUser().getName());
-        userEntity.setUsername(status.getUser().getScreenName());
-        
-        // Test Hibernate connectivity
-        TweetEntity tweetEntity = new TweetEntity();
-        tweetEntity.setId(status.getId());
-        tweetEntity.setUserId(userEntity);
-        tweetEntity.setDate(status.getCreatedAt());
-        tweetEntity.setText(status.getText());
-        tweetEntity.setIsRetweet(status.isRetweet());
-        tweetEntity.setRetweetCount(status.getRetweetCount());
-        
-        userEntity.addTweet(tweetEntity);
-        
-        tweetDAO.save(userEntity);
-        tweetDAO.save(tweetEntity);
 	}
 	
 	/**
@@ -179,4 +259,58 @@ public class TwitterManager {
 				
 		return hitsLeft;
 	}
+
+	public String getSearchStatement() {
+		return searchStatement;
+	}
+
+	public void setSearchStatement(String searchStatement) {
+		this.searchStatement = searchStatement;
+	}
+	
+	private void saveToDb(List<Status> statuses) {
+		for (Status status : statuses) {
+			saveToDb(status);
+		}
+	}
+	
+	private void saveToDb(Status status) {
+		// Start Spring Context and instantiate DAOs
+		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
+		TweetDAO tweetDAO = (TweetDAO)context.getBean("tweetDAO");
+				
+		UserEntity userEntity = new UserEntity();
+        userEntity.setUserId(status.getUser().getId());
+        userEntity.setRealName(status.getUser().getName());
+        userEntity.setUsername(status.getUser().getScreenName());
+        
+        // Test Hibernate connectivity
+        TweetEntity tweetEntity = new TweetEntity();
+        tweetEntity.setId(status.getId());
+        tweetEntity.setUserId(userEntity);
+        tweetEntity.setDate(status.getCreatedAt());
+        tweetEntity.setText(status.getText());
+        tweetEntity.setIsRetweet(status.isRetweet());
+        tweetEntity.setRetweetCount(status.getRetweetCount());
+        
+        userEntity.addTweet(tweetEntity);
+        
+        tweetDAO.save(userEntity);
+        tweetDAO.save(tweetEntity);
+	}
+	
+	public static void main(String[] args) {
+		
+		TwitterManager ar = new TwitterManager();
+		
+		
+		ar.setSearchWithHash("vegas");
+		ar.setQueryStatement();
+		ar.setTweetsPerPage(100);
+		ar.setPagesToReturn(3);
+		
+		System.out.println(""+ar.querySize());
+		ar.queryResult();
+		
+		}
 }
