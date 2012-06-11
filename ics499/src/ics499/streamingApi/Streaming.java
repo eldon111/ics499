@@ -13,7 +13,7 @@ public class Streaming {
     private FilterQuery filterQuery;
     private TwitterStream twitterStream;
     
-    
+    //uneccisary change for git to seem like its different
     
     public Streaming(long[] ids) {
         filterQuery = new FilterQuery();      
