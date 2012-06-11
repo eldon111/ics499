@@ -1,5 +1,6 @@
 package ics499;
 
+import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
 import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
@@ -20,6 +21,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 import javax.swing.UIManager.LookAndFeelInfo;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import twitter4j.*;
 
@@ -62,8 +66,9 @@ public class ICS499 implements ActionListener {
 		} catch (Exception e) {
 		    // If Nimbus is not available, you can set the GUI to another look and feel.
 		}
+		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
 		
-		tm = new TwitterManager();
+		tm = (TwitterManager)context.getBean("twitterManager");
 		tf = new TweetFilterer();
 		
 		frame = new JFrame();

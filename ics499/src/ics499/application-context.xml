@@ -27,4 +27,10 @@
 		<property name="sessionFactory" ref="sessionFactory" />
 	</bean>
 	
+	<bean id="twitterManager" class="ics499.TwitterManager">
+		<property name="tweetDAO" ref="tweetDAO" />
+	</bean>
+	
+	
+	
 </beans>

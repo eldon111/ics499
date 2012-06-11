@@ -8,9 +8,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-
 import twitter4j.Paging;
 import twitter4j.Query;
 import twitter4j.QueryResult;
@@ -22,9 +19,12 @@ import twitter4j.TwitterFactory;
 
 public class TwitterManager {
 	
-	Twitter twitter;
-	Query query;
+	private Twitter twitter;
+	private Query query;
 	private String searchStatement;
+	
+	// injected from context
+	private TweetDAO tweetDAO;
 		
 	
 	
@@ -204,9 +204,6 @@ public class TwitterManager {
 	}
 	
 	public void printTweets() throws TwitterException{
-		// Start Spring Context and instantiate DAOs
-		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
-		TweetDAO tweetDAO = (TweetDAO)context.getBean("tweetDAO");
 
 		// Test Twitter API 
 		Twitter twitter = new TwitterFactory().getInstance();
@@ -275,9 +272,6 @@ public class TwitterManager {
 	}
 	
 	private void saveToDb(Status status) {
-		// Start Spring Context and instantiate DAOs
-		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
-		TweetDAO tweetDAO = (TweetDAO)context.getBean("tweetDAO");
 				
 		UserEntity userEntity = new UserEntity();
         userEntity.setUserId(status.getUser().getId());
@@ -299,6 +293,14 @@ public class TwitterManager {
         tweetDAO.save(tweetEntity);
 	}
 	
+	public TweetDAO getTweetDAO() {
+		return tweetDAO;
+	}
+
+	public void setTweetDAO(TweetDAO tweetDAO) {
+		this.tweetDAO = tweetDAO;
+	}
+
 	public static void main(String[] args) {
 		
 		TwitterManager ar = new TwitterManager();
@@ -313,4 +315,6 @@ public class TwitterManager {
 		ar.queryResult();
 		
 		}
+	
+	
 }
