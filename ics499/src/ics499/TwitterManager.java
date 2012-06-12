@@ -166,7 +166,7 @@ public class TwitterManager {
 	    int count = 0;
 	    
 		try { 
-			while (((result = twitter.search(query) ).getTweets().size() > 0) && count < 1500){
+			while (((result = twitter.search(query) ).getTweets().size() > 0) && count < 150){
 				
 				List<Tweet> tweets = result.getTweets();
 				for (Tweet tweet : tweets) {

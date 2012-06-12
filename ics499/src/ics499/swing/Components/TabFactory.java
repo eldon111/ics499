@@ -1,4 +1,4 @@
-package ics499.swing.Components;
+package ics499.swing.components;
 
 import ics499.swing.ApplicationWindow;
 
@@ -18,10 +18,19 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
+/**
+ * Factory for Generic TwitterTabs.  All tabs in the application will have get
+ * their main layout from here
+ * 
+ * @author Ryan Brooks
+ */
 public class TabFactory {
 
 	public static final int HORIZONTAL = 0;
 	public static final int VERTICAL = 1;
+	public static final String EXPORT_TEXT = "Export to CSV";
+	public static final String PREVIOUS_TEXT = "previous 50";
+	public static final String NEXT_TEXT = "    next 50    ";
 	
 	public JPanel newTwitterTab(int orientation, JComponent firstPanel, JComponent secondPanel, Double resizeWeight) {
 		if (
@@ -72,7 +81,7 @@ public class TabFactory {
 		Component horizontalGlueNorthBox = Box.createHorizontalGlue();
 		horizontalBoxNorth.add(horizontalGlueNorthBox);
 		
-		JButton exportButton = new JButton("Export to CSV");
+		JButton exportButton = new JButton(EXPORT_TEXT);
 		exportButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("/ics499/swing/images/exportSmall.png")));
 		horizontalBoxNorth.add(exportButton);
 		
@@ -96,11 +105,11 @@ public class TabFactory {
 		Component horizontalGlueSouthBox = Box.createHorizontalGlue();
 		horizontalBoxSouth.add(horizontalGlueSouthBox);
 		
-		JButton previousButton = new JButton("previous 50");
+		JButton previousButton = new JButton(PREVIOUS_TEXT);
 		horizontalBoxSouth.add(previousButton);
 		previousButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("/ics499/swing/images/previous3.png")));
 		
-		JButton nextButton = new JButton("    next 50    ");
+		JButton nextButton = new JButton(NEXT_TEXT);
 		horizontalBoxSouth.add(nextButton);
 		nextButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("/ics499/swing/images/next3.png")));
 		
