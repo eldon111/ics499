@@ -2,6 +2,7 @@ package ics499;
 
 import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
+import ics499.export.TwitterFileWriter;
 import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
 
@@ -32,6 +33,7 @@ public class ICS499 implements ActionListener {
 	JFrame frame;
 	JButton button;
 	JButton btnOldTweets;
+	JButton btnExport;
 	JLabel label;
 	JTextField text;
 	JTextField text2;
@@ -77,6 +79,10 @@ public class ICS499 implements ActionListener {
 		frame.setLocationRelativeTo(null);
 		frame.setLayout(new FlowLayout());
 		frame.setResizable(false);
+		
+		btnExport = new JButton("Export to CSV");
+		btnExport.addActionListener(this);
+		frame.add(btnExport);
 		
 		button = new JButton("Search API");
 		button.addActionListener(this);
@@ -154,6 +160,10 @@ public class ICS499 implements ActionListener {
 			
 			area.setText(s);
 			//area.setText(tm.getOldTweetsAsString(text.getText(), 1, 200));
+		}
+		
+		if (e.getSource() == btnExport) {
+			TwitterFileWriter.ExportTweetsToCSV("C:\\test.csv");
 		}
 	}
 
