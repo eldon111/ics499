@@ -163,7 +163,7 @@ public class ICS499 implements ActionListener {
 		}
 		
 		if (e.getSource() == btnExport) {
-			TwitterFileWriter.ExportTweetsToCSV("C:\\test.csv");
+			TwitterFileWriter.ExportAllToCSV("C:\\test.csv");
 		}
 	}
 

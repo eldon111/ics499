@@ -27,7 +27,7 @@ public class TwitterFileWriter {
 	 * Export all data in the Tweet table to CSV.
 	 * @param fileName
 	 */
-	public static void ExportTweetsToCSV(String fileName) {
+	public static void ExportAllToCSV(String fileName) {
 		// FIXME: Need to initialize sessionFactory
 		Session currentSession = sessionFactory.getCurrentSession();
 		
