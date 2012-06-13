@@ -31,7 +31,7 @@
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
-	<bean id="tweetsTab" class="ics499.swing.components.TweetsTab">
+	<bean id="tweetsTab" class="ics499.swing.Components.TweetsTab">
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
