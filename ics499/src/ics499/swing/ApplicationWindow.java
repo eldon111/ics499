@@ -78,7 +78,7 @@ public class ApplicationWindow {
 		frame = new JFrame("TwitterWatch");
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		frame.setBounds(50, 50, (int)screenSize.getWidth() - 150, (int)screenSize.getHeight() - 150);
-		frame.setIconImage(Toolkit.getDefaultToolkit().getImage(ApplicationWindow.class.getResource("/ics499/swing/images/twitSmallpng.png")));
+		frame.setIconImage(Toolkit.getDefaultToolkit().getImage(ApplicationWindow.class.getResource("images/twitSmallpng.png")));
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
 		// Create the JPanel for the logo
@@ -91,7 +91,7 @@ public class ApplicationWindow {
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setBackground(Color.WHITE);
 		lblNewLabel.setHorizontalAlignment(SwingConstants.LEFT);
-		lblNewLabel.setIcon(new ImageIcon(ApplicationWindow.class.getResource("/ics499/swing/images/logo7.png")));
+		lblNewLabel.setIcon(new ImageIcon(ApplicationWindow.class.getResource("images/logo7.png")));
 		imagePanel.add(lblNewLabel);
 		
 		// Add logo panel to main JFrame

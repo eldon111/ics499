@@ -82,7 +82,7 @@ public class TabFactory {
 		horizontalBoxNorth.add(horizontalGlueNorthBox);
 		
 		JButton exportButton = new JButton(EXPORT_TEXT);
-		exportButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("/ics499/swing/images/exportSmall.png")));
+		exportButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("images/exportSmall.png")));
 		horizontalBoxNorth.add(exportButton);
 		
 		Component rigidAreaNorthBox_2 = Box.createRigidArea(new Dimension(10, 20));
@@ -107,11 +107,11 @@ public class TabFactory {
 		
 		JButton previousButton = new JButton(PREVIOUS_TEXT);
 		horizontalBoxSouth.add(previousButton);
-		previousButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("/ics499/swing/images/previous3.png")));
+		previousButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("images/previous3.png")));
 		
 		JButton nextButton = new JButton(NEXT_TEXT);
 		horizontalBoxSouth.add(nextButton);
-		nextButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("/ics499/swing/images/next3.png")));
+		nextButton.setIcon(new ImageIcon(ApplicationWindow.class.getResource("images/next3.png")));
 		
 		Component rigidAreaSouthBox_2 = Box.createRigidArea(new Dimension(10, 20));
 		horizontalBoxSouth.add(rigidAreaSouthBox_2);
