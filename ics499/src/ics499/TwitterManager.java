@@ -222,7 +222,7 @@ public class TwitterManager {
 	        
 	        // Test Hibernate connectivity
 	        TweetEntity tweetEntity = new TweetEntity();
-	        tweetEntity.setId(status.getId());
+	        tweetEntity.setTweetId(status.getId());
 	        tweetEntity.setUserId(userEntity);
 	        tweetEntity.setDate(status.getCreatedAt());
 	        tweetEntity.setText(status.getText());
@@ -280,7 +280,7 @@ public class TwitterManager {
         
         // Test Hibernate connectivity
         TweetEntity tweetEntity = new TweetEntity();
-        tweetEntity.setId(status.getId());
+        tweetEntity.setTweetId(status.getId());
         tweetEntity.setUserId(userEntity);
         tweetEntity.setDate(status.getCreatedAt());
         tweetEntity.setText(status.getText());

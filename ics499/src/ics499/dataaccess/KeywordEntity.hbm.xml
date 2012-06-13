@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="ics499.dataaccess">
+	<class name="KeywordEntity" table="Keywords">
+		<id name="keyword" column="Keyword" type="string" />
+		
+		<set name="keywordTweets" table="KeywordTweet" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="Keyword" not-null="true" />
+            </key>
+            <one-to-many class="KeywordTweetEntity" />
+        </set>
+	</class>
+</hibernate-mapping>

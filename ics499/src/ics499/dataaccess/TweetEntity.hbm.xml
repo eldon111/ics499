@@ -5,11 +5,18 @@
 
 <hibernate-mapping package="ics499.dataaccess">
 	<class name="TweetEntity" table="Tweets">
-		<id name="id" column="TweetId" type="java.lang.Long" />
+		<id name="tweetId" column="TweetId" type="java.lang.Long" />
 		<many-to-one name="userId" column="UserId" class="UserEntity" lazy="false"/>
 		<property name="date" column="Date" type="java.util.Date" />
 		<property name="text" column="Text" type="string" />
 		<property name="isRetweet" column="IsRetweet" type="boolean" />
 		<property name="retweetCount" column="RetweetCount" type="java.lang.Long" />
+		
+		<set name="keywordTweets" table="KeywordTweet" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="TweetId" not-null="true" />
+            </key>
+            <one-to-many class="KeywordTweetEntity" />
+        </set>
 	</class>
 </hibernate-mapping>
