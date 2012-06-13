@@ -1,4 +1,4 @@
-package ics499.swing.Components;
+package ics499.swing.components;
 
 import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
