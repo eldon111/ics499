@@ -1,6 +1,6 @@
 package ics499.swing;
 
-import ics499.swing.components.TweetsTab;
+import ics499.swing.Components.TweetsTab;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

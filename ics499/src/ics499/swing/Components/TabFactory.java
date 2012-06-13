@@ -1,4 +1,4 @@
-package ics499.swing.components;
+package ics499.swing.Components;
 
 import ics499.swing.ApplicationWindow;
 
