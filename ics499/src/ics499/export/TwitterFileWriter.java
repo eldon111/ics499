@@ -53,7 +53,7 @@ public class TwitterFileWriter {
 				TweetEntity tweet = tweetList.get(i);
 				UserEntity user = tweet.getUserId();
 				
-				writer.append(String.valueOf(tweet.getId()));
+				writer.append(String.valueOf(tweet.getTweetId()));
 				writer.append(COLUMN_DELIMITER);
 				writer.append(user.getUsername());
 				writer.append(COLUMN_DELIMITER);
