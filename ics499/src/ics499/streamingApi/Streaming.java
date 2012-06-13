@@ -79,7 +79,7 @@ public class Streaming {
             user.setUsername(status.getUser().getScreenName());
             user.setUserId(status.getUser().getId());
             TweetEntity tweet = new TweetEntity();
-            tweet.setId(status.getId());
+            tweet.setTweetId(status.getId());
             tweet.setUserId(user);
             tweet.setText(status.getText());
             tweet.setDate(status.getCreatedAt());

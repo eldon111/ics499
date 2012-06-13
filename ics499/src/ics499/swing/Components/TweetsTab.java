@@ -54,7 +54,7 @@ public class TweetsTab implements ActionListener {
 		ArrayList<List> rows = new ArrayList<List>();
 		for (TweetEntity t : tweets) {
 			ArrayList<Object> entityData = new ArrayList<Object>();
-			entityData.add(t.getId());
+			entityData.add(t.getTweetId());
 			entityData.add(t.getUserId().getRealName());
 			entityData.add(t.getUserId().getUsername());
 			entityData.add(t.getText());

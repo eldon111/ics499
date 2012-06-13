@@ -13,6 +13,8 @@
 		<!-- mappings go here -->
 		<mapping resource="ics499/dataaccess/TweetEntity.hbm.xml"/>
 		<mapping resource="ics499/dataaccess/UserEntity.hbm.xml"/>
+		<mapping resource="ics499/dataaccess/KeywordEntity.hbm.xml"/>
+		<mapping resource="ics499/dataaccess/KeywordTweetEntity.hbm.xml"/>
 		
 	</session-factory>
 </hibernate-configuration>
