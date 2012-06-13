@@ -8,6 +8,7 @@ public class UserEntity {
 	private String username;
 	private String realName;
 	private Set<TweetEntity> tweets;
+	private boolean isTracked = false;
 	
 	public long getUserId() {
 		return userId;
@@ -37,5 +38,11 @@ public class UserEntity {
 		if (tweets == null)
 			tweets = new HashSet<TweetEntity>();
 		tweets.add(tweet);
+	}
+	public boolean getIsTracked() {
+		return isTracked;
+	}
+	public void setIsTracked(boolean isTracked) {
+		this.isTracked = isTracked;
 	}
 }
