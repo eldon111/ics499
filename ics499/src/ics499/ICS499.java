@@ -127,7 +127,7 @@ public class ICS499 implements ActionListener {
 			System.out.println("==================================");
 			
 			tf.clearFilters();
-			tf.addFilter(new TextFilter("Texts", false));
+			tf.addFilter(new TextFilter("Love", false));
 			List<TweetEntity> l = tf.getFilteredData();
 			for (TweetEntity e : l) {
 				System.out.println(e.getUserId().getUsername() + " : " + e.getText());
