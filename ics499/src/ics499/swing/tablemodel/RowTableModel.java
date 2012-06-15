@@ -5,6 +5,10 @@ import java.util.*;
 import javax.swing.table.*;
 
 /**
+ *  NOTE: This class was written by Rob Camick and downloaded from
+ *  http://tips4java.wordpress.com/2008/11/24/list-table-model
+ *  
+ *  
  *  A TableModel that better supports the processing of rows of data. That
  *  is, the data is treated more like a row than an individual cell. Hopefully
  *  this class can be used as a parent class instead of extending the
@@ -17,6 +21,8 @@ import javax.swing.table.*;
  *  Any class that extends this class must make sure to invoke the
  *  setRowClass() and setDataAndColumnNames() methods either directly,
  *  by using the various constructors, or indirectly.
+ *  
+ *  @author Rob Camick
  *
  */
 @SuppressWarnings({"serial", "rawtypes"})

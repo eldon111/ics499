@@ -3,7 +3,16 @@ package ics499.swing.tablemodel;
 import java.util.*;
 import java.sql.*;
 
-
+/**
+ * NOTE: This class was written by Rob Camick and downloaded from
+ * http://tips4java.wordpress.com/2008/11/24/list-table-model
+ * 
+ * The ListTableModel provides a TableModel implementation where data is passed as 
+ * a List.  It also supports data passing directly from an sql ResultSet.
+ * 
+ * @author Rob Camick
+ *
+ */
 @SuppressWarnings({"serial", "rawtypes", "unchecked"})
 public class ListTableModel extends RowTableModel<List>
 {
