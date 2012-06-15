@@ -45,7 +45,7 @@ public class Streaming {
     }
     
     public static void main(String[] args) throws TwitterException, IOException{
-        String[] string = {"Obama", "Romney"};
+        String[] string = {"Elrode"};
         Streaming stream = new Streaming(string);
     }
      
