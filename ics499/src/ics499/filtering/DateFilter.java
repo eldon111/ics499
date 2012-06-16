@@ -1,6 +1,7 @@
 package ics499.filtering;
 
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 
 import org.hibernate.Criteria;
@@ -28,8 +29,14 @@ public class DateFilter extends Filter {
 	 */
 	public DateFilter(Date startDate, Date endDate) {
 	
+		// add a day to the end date so we can get tweets for that date
+		// inclusively
+		Calendar c = Calendar.getInstance();
+		c.setTime(endDate);
+		c.add(Calendar.DATE, 1);
+		
 		this.startDate = startDate;
-		this.endDate = endDate;
+		this.endDate = c.getTime();
 	}
 	
 	@Override
@@ -44,8 +51,9 @@ public class DateFilter extends Filter {
 	@Override
 	public void addRestrictionTo(Criteria crit) {
 	
-		crit.add(Restrictions.between("date", timeFormat.format(startDate),
-				timeFormat.format(endDate)));
+		// crit.add(Restrictions.between("date", timeFormat.format(startDate),
+		// timeFormat.format(endDate)));
+		crit.add(Restrictions.between("date", startDate, endDate));
 	}
 	
 	@Override

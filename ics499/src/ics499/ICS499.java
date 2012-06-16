@@ -2,13 +2,14 @@ package ics499;
 
 import ics499.dataaccess.TweetEntity;
 import ics499.export.TwitterFileWriter;
-import ics499.filtering.TextFilter;
+import ics499.filtering.DateFilter;
 import ics499.filtering.TweetFilterer;
 
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.SimpleDateFormat;
 import java.util.List;
 
 import javax.swing.JButton;
@@ -127,14 +128,20 @@ public class ICS499 implements ActionListener {
 			
 			System.out.println("==================================");
 			
+			SimpleDateFormat ft = new SimpleDateFormat("yyyy-MM-dd");
+			
 			tf.clearFilters();
-			tf.addFilter(new TextFilter("Love", false));
+			// tf.addFilter(new TextFilter("#family", false));
+			// tf.addFilter(new TextFilter("laugh", false));
+			tf.addFilter(new DateFilter(ft.parse("2012-06-16")));
+			// tf.addFilter(new DateFilter(ft.parse("2012-06-14"), ft
+			// .parse("2012-06-18")));
 			List<TweetEntity> l = tf.getFilteredData();
 			for (TweetEntity e : l) {
-				System.out.println(e.getUserId().getUsername() + " : "
-						+ e.getText());
+				System.out.println(e.getDate() + " - "
+						+ e.getUserId().getUsername() + " : " + e.getText());
 			}
-		} catch (TwitterException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
