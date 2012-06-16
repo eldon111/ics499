@@ -1,8 +1,6 @@
 package ics499.dataaccess;
 
 import java.util.Date;
-import java.util.HashSet;
-import java.util.Set;
 
 /**
  * Represents a tweet database entity (for testing purposes only)

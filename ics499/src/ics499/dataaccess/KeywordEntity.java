@@ -1,8 +1,5 @@
 package ics499.dataaccess;
 
-import java.util.HashSet;
-import java.util.Set;
-
 /**
  * Represents a tracked keyword database entry
  * @author Eldon

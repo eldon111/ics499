@@ -305,7 +305,6 @@ public class TwitterManager {
 		
 		TwitterManager ar = new TwitterManager();
 		
-		
 		ar.setSearchWithHash("vegas");
 		ar.setQueryStatement();
 		ar.setTweetsPerPage(100);

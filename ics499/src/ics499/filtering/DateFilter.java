@@ -1,13 +1,9 @@
 package ics499.filtering;
 
-import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.TweetEntity;
-
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import org.hibernate.Criteria;
-import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 
 public class DateFilter extends Filter {
@@ -38,8 +34,6 @@ public class DateFilter extends Filter {
 		String s = " date between " + timeFormat.format(startDate);
 		s += " and " + timeFormat.format(endDate);
 		
-		
-
 		return s;
 	}
 	

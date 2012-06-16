@@ -1,6 +1,5 @@
 package ics499;
 
-import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
 import ics499.export.TwitterFileWriter;
 import ics499.filtering.TextFilter;
@@ -8,7 +7,6 @@ import ics499.filtering.TweetFilterer;
 
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.TextField;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
