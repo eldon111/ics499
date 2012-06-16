@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="11.5">
+  <zoom_level>10</zoom_level>
+  <element>
+    <type>com.umlet.element.Class</type>
+    <coordinates>
+      <x>310</x>
+      <y>0</y>
+      <w>200</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>/Filter/
+--
+filterId: int
+--
+/addRestrictionTo(crit: Criteria)/
+/getHQLString()/
+/toString()/</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.Class</type>
+    <coordinates>
+      <x>0</x>
+      <y>210</y>
+      <w>200</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>DateFilter
+--
+startDate: Date
+endDate: Date
+--
+addRestrictionTo(crit: Criteria)
+getHQLString()
+toString()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.Class</type>
+    <coordinates>
+      <x>420</x>
+      <y>210</y>
+      <w>200</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>TextFilter
+--
+filterText: String
+caseSensitive: boolean
+--
+addRestrictionTo(crit: Criteria)
+getHQLString()
+toString()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.Class</type>
+    <coordinates>
+      <x>630</x>
+      <y>210</y>
+      <w>200</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>RetweetFilter
+--
+getRetweets: boolean
+--
+addRestrictionTo(crit: Criteria)
+getHQLString()
+toString()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.Class</type>
+    <coordinates>
+      <x>210</x>
+      <y>210</y>
+      <w>200</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>UserFilter
+--
+userIds: Set&lt;Long&gt;
+--
+addUser(userId: long)
+addRestrictionTo(crit: Criteria)
+getHQLString()
+toString()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.Relation</type>
+    <coordinates>
+      <x>60</x>
+      <y>80</y>
+      <w>370</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>350;30;350;70;30;70;30;130</additional_attributes>
+  </element>
+  <element>
+    <type>com.umlet.element.Relation</type>
+    <coordinates>
+      <x>280</x>
+      <y>120</y>
+      <w>50</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>30;30;30;90</additional_attributes>
+  </element>
+  <element>
+    <type>com.umlet.element.Relation</type>
+    <coordinates>
+      <x>490</x>
+      <y>120</y>
+      <w>50</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>30;30;30;90</additional_attributes>
+  </element>
+  <element>
+    <type>com.umlet.element.Relation</type>
+    <coordinates>
+      <x>380</x>
+      <y>120</y>
+      <w>380</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>30;30;360;30;360;90</additional_attributes>
+  </element>
+</diagram>

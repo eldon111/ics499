@@ -12,12 +12,14 @@ public class DateFilter extends Filter {
 	private Date endDate;
 	
 	/*
-	 * This is for conversion to the format derby stores timestamps in.
-	 * This is needed for constructing queries.
+	 * This is for conversion to the format derby stores timestamps in. This is
+	 * needed for constructing queries.
 	 */
-	private SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+	private SimpleDateFormat timeFormat = new SimpleDateFormat(
+			"yyyy-MM-dd HH:mm:ss");
 	
 	public DateFilter(Date date) {
+	
 		this(date, date);
 	}
 	
@@ -25,12 +27,14 @@ public class DateFilter extends Filter {
 	 * filters for tweets from startDate to endDate, inclusive
 	 */
 	public DateFilter(Date startDate, Date endDate) {
+	
 		this.startDate = startDate;
 		this.endDate = endDate;
 	}
-
+	
 	@Override
 	public String getHQLString() {
+	
 		String s = " date between " + timeFormat.format(startDate);
 		s += " and " + timeFormat.format(endDate);
 		
@@ -39,12 +43,16 @@ public class DateFilter extends Filter {
 	
 	@Override
 	public void addRestrictionTo(Criteria crit) {
-		crit.add(Restrictions.between("date", timeFormat.format(startDate), timeFormat.format(endDate)));
+	
+		crit.add(Restrictions.between("date", timeFormat.format(startDate),
+				timeFormat.format(endDate)));
 	}
-
+	
 	@Override
 	public String toString() {
-		return "Date filter: between " + timeFormat.format(startDate) + " and " + timeFormat.format(endDate);
+	
+		return "Date filter: between " + timeFormat.format(startDate) + " and "
+				+ timeFormat.format(endDate);
 	}
-
+	
 }
