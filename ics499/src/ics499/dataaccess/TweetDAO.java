@@ -1,12 +1,9 @@
 package ics499.dataaccess;
 
-import java.io.Serializable;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
+import org.hibernate.*;
 
 
 public class TweetDAO {
@@ -14,6 +11,7 @@ public class TweetDAO {
 	private SessionFactory sessionFactory;
 	
 	public void save(TweetEntity tweetEntity) {
+	    
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Transaction thisTransaction = currentSession.beginTransaction();

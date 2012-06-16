@@ -31,6 +31,8 @@
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
-	
+	<bean id="streaming" class="ics499.streamingApi.Streaming">
+		<property name="tweetDAO" ref="tweetDAO" />
+	</bean>
 	
 </beans>

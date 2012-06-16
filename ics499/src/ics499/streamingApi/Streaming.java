@@ -12,9 +12,12 @@ public class Streaming {
     private StatusListener listener;
     private FilterQuery filterQuery;
     private TwitterStream twitterStream;
+    private TweetDAO tweetDAO;
     
-    //uneccisary change for git to seem like its different
-    
+    public Streaming() {
+        
+    }
+
     public Streaming(long[] ids) {
         filterQuery = new FilterQuery();      
         filterQuery.follow(ids);
@@ -22,6 +25,7 @@ public class Streaming {
     }
     
     public Streaming (String[] keyWords) {
+        this();
         filterQuery = new FilterQuery();
         filterQuery.track(keyWords);  
         StartStream();
@@ -34,6 +38,45 @@ public class Streaming {
         StartStream();
     }
     
+    /**
+    public TweetStream(TrackedUserEntity[] users) {
+        filterQuery = new FilterQuery();      
+        filterQuery.follow(this.convertToLongs(users));
+        StartStream();
+    }
+    
+    public TweetStream (KeyWordEntity[] keyWords) {
+        filterQuery = new FilterQuery();
+        filterQuery.track(this.convertToStrings(keyWords));  
+        StartStream();
+    }
+    
+    public TweetStream (TrackedUserEntity[] users, KeyWordEntity[] keyWords) {
+        filterQuery = new FilterQuery();
+        filterQuery.track(this.convertToStrings(keyWords));
+        filterQuery.follow(this.convertToLongs(users));
+        StartStream();
+    }
+    
+    private String[] convertToStrings(KeyWordEntity[] keyWords) {
+        String[] strings = new String[keyWords.length];
+        for (int i = 0; i < keyWords.length; i++ ) {
+            strings[i] = keyWords[i].getKeyWord();
+        }
+        
+        return strings;
+    }
+    
+    private long[] convertToLongs(UserEntity[] users) {
+        long[] ids = new long[users.length];
+        for (int i = 0; i < users.length; i++ ) {
+            ids[i] = users[i].getId();
+        }
+        
+        return ids;
+    }
+    **/
+    
     private void StartStream() {
         listener = new Listener();
         twitterStream = new TwitterStreamFactory().getInstance();
@@ -42,6 +85,14 @@ public class Streaming {
         twitterStream.setOAuthAccessToken(accessToken);
         twitterStream.addListener(listener);
         twitterStream.filter(filterQuery);
+    }
+    
+    public TweetDAO getTweetDAO() {
+        return tweetDAO;
+    }
+
+    public void setTweetDAO(TweetDAO tweetDAO) {
+        this.tweetDAO = tweetDAO;
     }
     
     public static void main(String[] args) throws TwitterException, IOException{
@@ -84,9 +135,8 @@ public class Streaming {
             tweet.setText(status.getText());
             tweet.setDate(status.getCreatedAt());
             tweet.setIsRetweet(status.isRetweet());
-            tweet.setRetweetCount(status.getRetweetCount());
-            TweetDAO database = new TweetDAO();
-            database.save(tweet);
+            tweet.setRetweetCount(status.getRetweetCount());     
+            tweetDAO.save(tweet);
         }
     }
 }
