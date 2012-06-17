@@ -11,12 +11,5 @@
 		<property name="text" column="Text" type="string" />
 		<property name="isRetweet" column="IsRetweet" type="boolean" />
 		<property name="retweetCount" column="RetweetCount" type="java.lang.Long" />
-		
-		<set name="keywordTweets" table="KeywordTweet" inverse="true" lazy="true" fetch="select">
-            <key>
-                <column name="TweetId" not-null="true" />
-            </key>
-            <one-to-many class="KeywordTweetEntity" />
-        </set>
 	</class>
 </hibernate-mapping>

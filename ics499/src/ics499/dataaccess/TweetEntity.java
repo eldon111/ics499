@@ -1,8 +1,6 @@
 package ics499.dataaccess;
 
 import java.util.Date;
-import java.util.HashSet;
-import java.util.Set;
 
 /**
  * Represents a tweet database entity (for testing purposes only)
@@ -17,7 +15,6 @@ public class TweetEntity {
 	private Date date;
 	private Boolean isRetweet;
 	private long retweetCount;
-	private Set<KeywordTweetEntity> keywordTweets;
 	
 	public long getTweetId() {
 		return tweetId;
@@ -54,16 +51,5 @@ public class TweetEntity {
 	}
 	public void setUserId(UserEntity userId) {
 		this.userId = userId;
-	}
-	public Set<KeywordTweetEntity> getKeywordTweets() {
-		return keywordTweets;
-	}
-	public void setKeywordTweets(Set<KeywordTweetEntity> keywordTweets) {
-		this.keywordTweets = keywordTweets;
-	}
-	public void addKeywordTweet(KeywordTweetEntity keywordTweet) {
-		if (keywordTweets == null)
-			keywordTweets = new HashSet<KeywordTweetEntity>();
-		keywordTweets.add(keywordTweet);
 	}
 }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="11.5.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <type>com.umlet.element.Class</type>
+    <coordinates>
+      <x>280</x>
+      <y>110</y>
+      <w>490</w>
+      <h>540</h>
+    </coordinates>
+    <panel_attributes>TwitterManager
+--
+private Twitter twitter;
+private Query query;
+private String searchStatement;
+private TweetDAO tweetDAO;
+--
+TwitterManager()
+setQueryStatement()
+setTweetsPerPage(int tweetsPerPage)
+setPagesToReturn(int pagesWithTweets)
+setSince(String since)
+setUntil(String until)
+querySize()
+queryResult()
+setSearchWithHash(String st)
+setSearchWithAt(String st)
+setSearchFrom(String st)
+setSearchTo(String st)
+setSearchNear(String st,String place)
+requestLogin(String username, String password)
+getAllTweetsFrom(String tweeter)
+searchApi(String queryString, Boolean englishOnly)
+getTweetsAsString()
+printTweets()
+checkAPILimit()
+getSearchStatement()
+setSearchStatement(String searchStatement)
+saveToDb(Status status)
+getTweetDAO()
+setTweetDAO(TweetDAO tweetDAO)
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+</diagram>

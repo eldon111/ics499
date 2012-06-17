@@ -6,12 +6,6 @@
 <hibernate-mapping package="ics499.dataaccess">
 	<class name="KeywordEntity" table="Keywords">
 		<id name="keyword" column="Keyword" type="string" />
-		
-		<set name="keywordTweets" table="KeywordTweet" inverse="true" lazy="true" fetch="select">
-            <key>
-                <column name="Keyword" not-null="true" />
-            </key>
-            <one-to-many class="KeywordTweetEntity" />
-        </set>
+		<property name="isTracked" column="IsTracked" type="boolean" />
 	</class>
 </hibernate-mapping>
