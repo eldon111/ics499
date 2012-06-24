@@ -8,6 +8,9 @@
 	    <id name="userId" column="UserId" type="java.lang.Long" />
 	    <property name="username" column="Username" type="string" />
 	    <property name="realName" column="Realname" type="string" />
+	    <property name="isTracked" type="boolean">
+			<column name="IsTracked" default="false" />
+		</property>
 	    
 	    <set name="tweets" table="Tweets" inverse="true" lazy="true" fetch="select">
             <key>
