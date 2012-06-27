@@ -11,5 +11,6 @@
 		<property name="text" column="Text" type="string" />
 		<property name="isRetweet" column="IsRetweet" type="boolean" />
 		<property name="retweetCount" column="RetweetCount" type="java.lang.Long" />
+		<property name="isTracked" column="IsTracked" type="boolean" />
 	</class>
 </hibernate-mapping>
