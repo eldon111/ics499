@@ -1,6 +1,5 @@
 package ics499.filtering;
 
-import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
 
 import java.util.HashSet;
@@ -9,22 +8,15 @@ import java.util.Set;
 
 import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.hibernate.SessionFactory;
 
 public class TweetFilterer {
 	
 	private Set<Filter> filterList = new HashSet<Filter>();
 	
-	private ApplicationContext context;
-	private TweetDAO tweetDAO;
-	private Session session;
+	private SessionFactory sessionFactory;
 	
-	public TweetFilterer() {
-		context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
-		tweetDAO = (TweetDAO)context.getBean("tweetDAO");
-		session = tweetDAO.getSessionFactory().getCurrentSession();
-	}
+	public TweetFilterer() {}
 
 	/**
 	 * Adds a new filter to the list of filters.
@@ -67,11 +59,20 @@ public class TweetFilterer {
 	
 	@SuppressWarnings("unchecked")
 	public List<TweetEntity> getFilteredData() {
+		Session session = sessionFactory.getCurrentSession();
 		session.beginTransaction();
 		Criteria crit = session.createCriteria(TweetEntity.class);
 		for (Filter filter : filterList) {
 			filter.addRestrictionTo(crit);
 		}
 		return crit.list();
+	}
+
+	public SessionFactory getSessionFactory() {
+		return sessionFactory;
+	}
+
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		this.sessionFactory = sessionFactory;
 	}
 }

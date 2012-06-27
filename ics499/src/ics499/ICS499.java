@@ -76,7 +76,7 @@ public class ICS499 implements ActionListener {
 				"ics499/application-context.xml");
 		
 		tm = (TwitterManager) context.getBean("twitterManager");
-		tf = new TweetFilterer();
+		tf = (TweetFilterer) context.getBean("tweetFilterer");
 		
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -124,7 +124,7 @@ public class ICS499 implements ActionListener {
 		frame.setVisible(true);
 		
 		try {
-			tm.printTweets();
+			//tm.printTweets();
 			
 			System.out.println("==================================");
 			
@@ -133,7 +133,7 @@ public class ICS499 implements ActionListener {
 			tf.clearFilters();
 			// tf.addFilter(new TextFilter("#family", false));
 			// tf.addFilter(new TextFilter("laugh", false));
-			tf.addFilter(new DateFilter(ft.parse("2012-06-16")));
+			tf.addFilter(new DateFilter(ft.parse("2012-06-10"), ft.parse("2012-06-25")));
 			// tf.addFilter(new DateFilter(ft.parse("2012-06-14"), ft
 			// .parse("2012-06-18")));
 			List<TweetEntity> l = tf.getFilteredData();
