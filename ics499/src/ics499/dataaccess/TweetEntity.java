@@ -15,7 +15,15 @@ public class TweetEntity {
 	private Date date;
 	private Boolean isRetweet;
 	private long retweetCount;
+	private boolean isTracked;
 	
+	public boolean getIsTracked() {
+		return isTracked;
+	}
+
+	public void setIsTracked(boolean isTracked) {
+		this.isTracked = isTracked;
+	}
 	public long getTweetId() {
 		return tweetId;
 	}
