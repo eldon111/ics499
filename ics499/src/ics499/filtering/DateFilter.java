@@ -54,6 +54,11 @@ public class DateFilter extends Filter {
 	}
 
 	@Override
+	public String getSQLString() {
+		return "";
+	}
+
+	@Override
 	public void addRestrictionTo(Criteria crit) {
 
 		// crit.add(Restrictions.between("date", timeFormat.format(startDate),
