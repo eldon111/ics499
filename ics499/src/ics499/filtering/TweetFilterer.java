@@ -9,6 +9,7 @@ import java.util.Set;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 
 public class TweetFilterer {
 
@@ -67,6 +68,20 @@ public class TweetFilterer {
 		for (Filter filter : filterList) {
 			filter.addRestrictionTo(crit);
 		}
+		return crit.list();
+	}
+
+	@SuppressWarnings("unchecked")
+	public List<TweetEntity> getFilteredData(int startPosition, int pageSize) {
+		Session session = sessionFactory.getCurrentSession();
+		session.beginTransaction();
+		Criteria crit = session.createCriteria(TweetEntity.class);
+		for (Filter filter : filterList) {
+			filter.addRestrictionTo(crit);
+		}
+		crit.addOrder(Order.desc("date"));
+		crit.setFirstResult(startPosition);
+		crit.setMaxResults(pageSize);
 		return crit.list();
 	}
 
