@@ -3,7 +3,6 @@ package ics499;
 import ics499.dataaccess.TweetEntity;
 import ics499.export.TwitterFileWriter;
 import ics499.filtering.TweetFilterer;
-import ics499.filtering.UserFilter;
 
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -134,17 +133,18 @@ public class ICS499 implements ActionListener {
 			// tf.addFilter(new TextFilter("#family", false));
 			// tf.addFilter(new TextFilter("laugh", false));
 			// tf.addFilter(new TextFilter("me", false));
-			tf.addFilter(new UserFilter(new long[] { 102712357l, 335144510l }));
+			// tf.addFilter(new UserFilter(new long[] { 102712357l, 335144510l
+			// }));
 			// tf.addFilter(new TextFilter("you", false));
 			// tf.addFilter(new DateFilter(ft.parse("2012-06-10"), ft
 			// .parse("2012-06-25")));
 			// tf.addFilter(new DateFilter(ft.parse("2012-06-14"), ft
 			// .parse("2012-06-30")));
-			List<TweetEntity> l = tf.getFilteredData();
+			List<TweetEntity> l = tf.getFilteredData(0, 50);
 			for (TweetEntity e : l) {
 				System.out.println(e.getDate() + " - "
 						+ e.getUserId().getUsername() + " : " + e.getText());
-				System.out.println(e.getUserId().getUserId());
+				// System.out.println(e.getUserId().getUserId());
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
