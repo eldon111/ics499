@@ -29,11 +29,13 @@ public class TextFilter extends Filter {
 		this.caseSensitive = caseSensitive;
 
 		/*
-		 * parse filter text
+		 * parse filter text and add wildcards
 		 */
 		String delims = "[ ]+";
 		terms = filterText.split(delims);
-		// this.filterText = "%" + filterText + "%";
+		for (int i = 0; i < terms.length; i++) {
+			terms[i] = "%" + terms[i] + "%";
+		}
 	}
 
 	@Override
@@ -51,6 +53,15 @@ public class TextFilter extends Filter {
 
 	@Override
 	public String getSQLString() {
+		String query = "(";
+		for (String term : terms) {
+			if (caseSensitive) {
+				query += "Text LIKE " + term + " OR ";
+			} else {
+				query += "LCASE(Text) LIKE " + term.toLowerCase() + " OR ";
+			}
+		}
+		query = query.substring(0, query.length() - 3) + ")";
 		return "";
 	}
 
@@ -71,10 +82,5 @@ public class TextFilter extends Filter {
 			}
 		}
 		crit.add(disjunction);
-		// if (caseSensitive) {
-		// crit.add(Restrictions.like("text", filterText));
-		// } else {
-		// crit.add(Restrictions.like("text", filterText).ignoreCase());
-		// }
 	}
 }

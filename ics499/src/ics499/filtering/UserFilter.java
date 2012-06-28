@@ -30,19 +30,13 @@ public class UserFilter extends Filter {
 	@Override
 	public void addRestrictionTo(Criteria crit) {
 
-		// Disjunction disjunction = Restrictions.disjunction();
-		// for (long id : userIds) {
-		// disjunction.add(Restrictions.eq("USERID", id));
-		// }
-		// crit.add(disjunction);
-
-		crit.add(Restrictions.in("USERID", userIds));
+		crit.add(Restrictions.in("userId.userId", userIds));
 	}
 
 	@Override
 	public String getHQLString() {
 
-		return null;
+		return "from Tweets where userId = " + userIds;
 	}
 
 	@Override
