@@ -11,38 +11,40 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 
 public class TweetFilterer {
-	
+
 	private Set<Filter> filterList = new HashSet<Filter>();
-	
+
 	private SessionFactory sessionFactory;
-	
+
 	public TweetFilterer() {}
 
 	/**
 	 * Adds a new filter to the list of filters.
+	 * 
 	 * @param filter
 	 * @return The filterId of the new filter
 	 */
 	public int addFilter(Filter filter) {
 		if (filter == null)
 			return -1;
-		
+
 		generateFilterId(filter);
 		filterList.add(filter);
-		
+
 		return filter.getFilterId();
 	}
-	
+
 	public void clearFilters() {
 		filterList.clear();
 	}
-	
+
 	public Set<Filter> getFilters() {
 		return filterList;
 	}
-	
+
 	/**
 	 * Removes filter with specified id from the filter list.
+	 * 
 	 * @param filterId
 	 */
 	public void removeFilter(int filterId) {
@@ -52,11 +54,11 @@ public class TweetFilterer {
 			}
 		}
 	}
-	
+
 	private void generateFilterId(Filter filter) {
 		filter.setFilterId(filter.getHQLString().hashCode());
 	}
-	
+
 	@SuppressWarnings("unchecked")
 	public List<TweetEntity> getFilteredData() {
 		Session session = sessionFactory.getCurrentSession();
@@ -66,6 +68,27 @@ public class TweetFilterer {
 			filter.addRestrictionTo(crit);
 		}
 		return crit.list();
+	}
+
+	/**
+	 * This method creates a valid SQL query String that is equal in function to
+	 * processing the set of Filter objects.
+	 * 
+	 * @return query
+	 */
+	public String getSQLQuery() {
+		String query = "SELECT * FROM Tweets WHERE ";
+
+		int numOfProcessedFilters = 0;
+		for (Filter f : filterList) {
+			if (numOfProcessedFilters > 0) {
+				query += " AND ";
+			}
+			query += f.getSQLString();
+			numOfProcessedFilters++;
+		}
+
+		return query;
 	}
 
 	public SessionFactory getSessionFactory() {

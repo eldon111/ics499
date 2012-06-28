@@ -4,7 +4,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.hibernate.Criteria;
-import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
 
 public class UserFilter extends Filter {
@@ -31,11 +30,13 @@ public class UserFilter extends Filter {
 	@Override
 	public void addRestrictionTo(Criteria crit) {
 
-		Disjunction disjunction = Restrictions.disjunction();
-		for (long id : userIds) {
-			disjunction.add(Restrictions.eq("USERID", id));
-		}
-		crit.add(disjunction);
+		// Disjunction disjunction = Restrictions.disjunction();
+		// for (long id : userIds) {
+		// disjunction.add(Restrictions.eq("USERID", id));
+		// }
+		// crit.add(disjunction);
+
+		crit.add(Restrictions.in("USERID", userIds));
 	}
 
 	@Override
@@ -46,7 +47,12 @@ public class UserFilter extends Filter {
 
 	@Override
 	public String getSQLString() {
-		return "";
+		String query = "UserId IN (";
+		for (long id : userIds) {
+			query += id + ",";
+		}
+		query = query.substring(0, query.length() - 1) + ")";
+		return query;
 	}
 
 	@Override

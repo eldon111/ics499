@@ -21,6 +21,10 @@ public class RetweetCountFilter extends Filter {
 		this.maxRetweetCount = maxRetweetCount;
 	}
 
+	public RetweetCountFilter(int minRetweetCount) {
+		this(minRetweetCount, -1);
+	}
+
 	@Override
 	public void addRestrictionTo(Criteria crit) {
 
@@ -38,7 +42,11 @@ public class RetweetCountFilter extends Filter {
 
 	@Override
 	public String getSQLString() {
-		return "";
+		String query = "RetweetCount > " + minRetweetCount;
+		if (maxRetweetCount >= minRetweetCount) {
+			query += " AND RetweetCount < " + maxRetweetCount;
+		}
+		return query;
 	}
 
 	@Override

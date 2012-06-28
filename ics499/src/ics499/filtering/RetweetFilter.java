@@ -23,7 +23,11 @@ public class RetweetFilter extends Filter {
 
 	@Override
 	public String getSQLString() {
-		return "";
+		if (getRetweets) {
+			return "IsRetweet = 'true'";
+		} else {
+			return "IsRetweet = 'false'";
+		}
 	}
 
 	@Override
