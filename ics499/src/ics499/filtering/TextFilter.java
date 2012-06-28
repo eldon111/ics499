@@ -15,11 +15,7 @@ public class TextFilter extends Filter {
 	public TextFilter(String filterText, boolean caseSensitive) {
 		this.caseSensitive = caseSensitive;
 		
-		//if (!caseSensitive) {
-		//	this.filterText = filterText.toLowerCase();
-		//} else {
-			this.filterText = "%" + filterText + "%";
-		//}
+		this.filterText = "%" + filterText + "%";
 	}
 
 	@Override
