@@ -239,7 +239,7 @@ public class TwitterManager {
 	 * Calls the Twitter API to see how close we are to our limit
 	 * @return The number of hits we have left this hour
 	 */
-	private int checkAPILimit() {
+	public int checkAPILimit() {
 		int hitsLeft = 0;
 		Date resetTime = new Date();
 		
