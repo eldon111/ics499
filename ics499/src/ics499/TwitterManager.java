@@ -29,8 +29,7 @@ public class TwitterManager {
 	
 	
 	public TwitterManager() {
-		twitter = new TwitterFactory().getInstance();		
-				
+		twitter = new TwitterFactory().getInstance();				
 	}
 	
 	public void setQueryStatement(){
