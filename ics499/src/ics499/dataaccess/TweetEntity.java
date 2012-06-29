@@ -14,7 +14,7 @@ public class TweetEntity {
 	private UserEntity userId;
 	private String text;
 	private Date date;
-	private Boolean isRetweet;
+	private boolean isRetweet;
 	private long retweetCount;
 	
 	public long getTweetId() {
