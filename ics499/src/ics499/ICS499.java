@@ -57,10 +57,14 @@ public class ICS499 implements ActionListener {
 	 */
 	public static void main(String[] args) {
 	
-		ICS499 ics = new ICS499();
+		(new ICS499()).run();
 	}
 	
 	public ICS499() {
+	
+	}
+	
+	public void run() {
 	
 		try {
 			for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {

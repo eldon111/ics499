@@ -1,8 +1,6 @@
 package ics499;
 
 import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.TweetEntity;
-import ics499.dataaccess.UserEntity;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -25,46 +23,51 @@ public class TwitterManager {
 	
 	// injected from context
 	private TweetDAO tweetDAO;
-		
-	
 	
 	public TwitterManager() {
-		twitter = new TwitterFactory().getInstance();		
-				
+	
+		twitter = new TwitterFactory().getInstance();
+		
 	}
 	
-	public void setQueryStatement(){
-		query  = new Query(searchStatement);
+	public void setQueryStatement() {
+	
+		query = new Query(searchStatement);
 	}
 	
-	public void setTweetsPerPage(int tweetsPerPage){		
-		query.setRpp(tweetsPerPage);		
+	public void setTweetsPerPage(int tweetsPerPage) {
+	
+		query.setRpp(tweetsPerPage);
 	}
 	
-	public void setPagesToReturn(int pagesWithTweets){
+	public void setPagesToReturn(int pagesWithTweets) {
+	
 		query.setPage(pagesWithTweets);
 	}
 	
-	public void setSince(String since){
+	public void setSince(String since) {
+	
 		query.setSince(since);
 	}
 	
-	public void setUntil(String until){
+	public void setUntil(String until) {
+	
 		query.setUntil(until);
 	}
 	
-	public int querySize(){
+	public int querySize() {
+	
 		QueryResult result = null;
 		try {
 			result = twitter.search(query);
 		} catch (TwitterException e) {
 			e.printStackTrace();
 		}
-		return result.getTweets().size() ;
+		return result.getTweets().size();
 	}
 	
-	public void queryResult(){
-		
+	public void queryResult() {
+	
 		QueryResult result = null;
 		try {
 			result = twitter.search(query);
@@ -73,51 +76,53 @@ public class TwitterManager {
 		}
 		
 		for (Tweet tweet : result.getTweets()) {
-		System.out.println("text : " + tweet.getText());
-		//return tweet.getText();
+			System.out.println("text : " + tweet.getText());
+			// return tweet.getText();
 		}
 		
-		//return null;
+		// return null;
 		
 	}
 	
-	public void setSearchWithHash(String st){
-		String str = "#"+st;
+	public void setSearchWithHash(String st) {
+	
+		String str = "#" + st;
 		setSearchStatement(str);
 	}
 	
-	public void setSearchWithAt(String st){
-		String str = "@"+st;
+	public void setSearchWithAt(String st) {
+	
+		String str = "@" + st;
 		setSearchStatement(str);
 	}
 	
+	public void setSearchFrom(String st) {
 	
-	public void setSearchFrom(String st){
-		String str = "from:"+st;
+		String str = "from:" + st;
 		setSearchStatement(str);
 	}
 	
-	public void setSearchTo(String st){
-		String str = "to:"+st;
+	public void setSearchTo(String st) {
+	
+		String str = "to:" + st;
 		setSearchStatement(str);
 	}
 	
-	public void setSearchNear(String st,String place){
-		String str = st+"near:"+place;
+	public void setSearchNear(String st, String place) {
+	
+		String str = st + "near:" + place;
 		setSearchStatement(str);
-	}	
-	
-	
+	}
 	
 	public void requestLogin(String username, String password) {
+	
 		twitter.setOAuthConsumer(username, password);
 	}
 	
-	
-	
 	public List<Status> getAllTweetsFrom(String tweeter) {
+	
 		List<Status> list = new ArrayList<Status>();
-		//Twitter twitter = new TwitterFactory().getInstance();
+		// Twitter twitter = new TwitterFactory().getInstance();
 		int numOfTweets = 0;
 		int numPerPage = 200; // arbitrary, but apparently capped at 200
 		
@@ -127,23 +132,27 @@ public class TwitterManager {
 		try {
 			numOfTweets = twitter.showUser(tweeter).getStatusesCount();
 			System.out.println(numOfTweets);
-			//list = twitter.getUserTimeline(tweeter, paging);
+			// list = twitter.getUserTimeline(tweeter, paging);
 			
 			List<Status> tmp;
 			while ((tmp = twitter.getUserTimeline(tweeter, paging)).size() > 1) {
-				System.out.print("Calls remaining: " + twitter.getRateLimitStatus().getRemainingHits());
-				System.out.print(" / " + twitter.getRateLimitStatus().getHourlyLimit());
-				System.out.println(" - Reset time: " + twitter.getRateLimitStatus().getResetTime());
+				System.out.print("Calls remaining: "
+						+ twitter.getRateLimitStatus().getRemainingHits());
+				System.out.print(" / "
+						+ twitter.getRateLimitStatus().getHourlyLimit());
+				System.out.println(" - Reset time: "
+						+ twitter.getRateLimitStatus().getResetTime());
 				
 				if (paging.getMaxId() > 0)
-					tmp.remove(0); // get rid of first returned tweet (duplicate because of max_id)
-				
+					tmp.remove(0); // get rid of first returned tweet (duplicate
+									// because of max_id)
+					
 				list.addAll(tmp);
-				//paging.setMaxId(tmp.get(tmp.size() - 1).getId());
-				//paging = new Paging();
+				// paging.setMaxId(tmp.get(tmp.size() - 1).getId());
+				// paging = new Paging();
 				if (tmp.size() > 0)
 					paging.setMaxId(tmp.get(tmp.size() - 1).getId());
-				//paging.setPage(-1);
+				// paging.setPage(-1);
 			}
 		} catch (TwitterException e) {
 			e.printStackTrace();
@@ -153,6 +162,7 @@ public class TwitterManager {
 	}
 	
 	public String searchApi(String queryString, Boolean englishOnly) {
+	
 		Query query = new Query(queryString);
 		
 		if (englishOnly) {
@@ -161,19 +171,22 @@ public class TwitterManager {
 		query.setPage(1);
 		query.setRpp(100);
 		
-	    QueryResult result = null;
-	    String tweetString = "";
-	    int count = 0;
-	    
-		try { 
-			while (((result = twitter.search(query) ).getTweets().size() > 0) && count < 150){
+		QueryResult result = null;
+		String tweetString = "";
+		int count = 0;
+		
+		try {
+			while (((result = twitter.search(query)).getTweets().size() > 0)
+					&& count < 150) {
 				
 				List<Tweet> tweets = result.getTweets();
 				for (Tweet tweet : tweets) {
 					count++;
-					tweetString += count + ".  " + tweet.getCreatedAt() + " - " + tweet.getFromUser()  + " - " + tweet.getText() + "\n";
+					tweetString += count + ".  " + tweet.getCreatedAt() + " - "
+							+ tweet.getFromUser() + " - " + tweet.getText()
+							+ "\n";
 				}
-
+				
 				query.setPage(query.getPage() + 1);
 				
 			}
@@ -181,66 +194,70 @@ public class TwitterManager {
 			e.printStackTrace();
 		}
 		
-	    return tweetString;
+		return tweetString;
 	}
 	
 	public String getTweetsAsString() {
-		// Test Twitter API 
+	
+		// Test Twitter API
 		Twitter twitter = new TwitterFactory().getInstance();
-	    List<Status> statuses = null;
-	    
+		List<Status> statuses = null;
+		
 		try {
 			statuses = twitter.getPublicTimeline();
 		} catch (TwitterException e) {
 			e.printStackTrace();
 		}
 		
-	    String tweets = "";
-	    for (Status status : statuses) {
-	        tweets += status.getUser().getName() + ":  " +status.getText() + "\n";
-	    }
-	    
-	    return tweets;
+		String tweets = "";
+		for (Status status : statuses) {
+			tweets += status.getUser().getName() + ":  " + status.getText()
+					+ "\n";
+		}
+		
+		return tweets;
 	}
 	
-	public void printTweets() throws TwitterException{
-
-		// Test Twitter API 
+	public void printTweets() throws TwitterException {
+	
+		// Test Twitter API
 		Twitter twitter = new TwitterFactory().getInstance();
-	    List<Status> statuses = twitter.getPublicTimeline();
-	    
-	    System.out.println("Showing 20 recent timeline from twitter.");
-	    
-	    for (Status status : statuses) {
-	        System.out.println(status.getUser().getName() + ":" +
-	                           status.getText());
-	        
-	        UserEntity userEntity = new UserEntity();
-	        userEntity.setUserId(status.getUser().getId());
-	        userEntity.setRealName(status.getUser().getName());
-	        userEntity.setUsername(status.getUser().getScreenName());
-	        
-	        // Test Hibernate connectivity
-	        TweetEntity tweetEntity = new TweetEntity();
-	        tweetEntity.setTweetId(status.getId());
-	        tweetEntity.setUserId(userEntity);
-	        tweetEntity.setDate(status.getCreatedAt());
-	        tweetEntity.setText(status.getText());
-	        tweetEntity.setIsRetweet(status.isRetweet());
-	        tweetEntity.setRetweetCount(status.getRetweetCount());
-	        
-	        userEntity.addTweet(tweetEntity);
-	        
-	        tweetDAO.save(userEntity);
-	        tweetDAO.save(tweetEntity);
-	    }
+		List<Status> statuses = twitter.getPublicTimeline();
+		
+		System.out.println("Showing 20 recent timeline from twitter.");
+		
+		for (Status status : statuses) {
+			System.out.println(status.getUser().getName() + ":"
+					+ status.getText());
+			
+			// UserEntity userEntity = new UserEntity();
+			// userEntity.setUserId(status.getUser().getId());
+			// userEntity.setRealName(status.getUser().getName());
+			// userEntity.setUsername(status.getUser().getScreenName());
+			//
+			// // Test Hibernate connectivity
+			// TweetEntity tweetEntity = new TweetEntity();
+			// tweetEntity.setTweetId(status.getId());
+			// tweetEntity.setUserId(userEntity);
+			// tweetEntity.setDate(status.getCreatedAt());
+			// tweetEntity.setText(status.getText());
+			// tweetEntity.setIsRetweet(status.isRetweet());
+			// tweetEntity.setRetweetCount(status.getRetweetCount());
+			//
+			// userEntity.addTweet(tweetEntity);
+			//
+			// tweetDAO.save(userEntity);
+			tweetDAO.save(status);
+		}
 	}
 	
 	/**
 	 * Calls the Twitter API to see how close we are to our limit
+	 * 
 	 * @return The number of hits we have left this hour
 	 */
 	public int checkAPILimit() {
+	
 		int hitsLeft = 0;
 		Date resetTime = new Date();
 		
@@ -253,56 +270,32 @@ public class TwitterManager {
 		
 		System.out.print("Hits left: " + hitsLeft);
 		System.out.println(" - Reset time: " + resetTime);
-				
+		
 		return hitsLeft;
 	}
-
+	
 	public String getSearchStatement() {
+	
 		return searchStatement;
 	}
-
+	
 	public void setSearchStatement(String searchStatement) {
+	
 		this.searchStatement = searchStatement;
 	}
 	
-	private void saveToDb(List<Status> statuses) {
-		for (Status status : statuses) {
-			saveToDb(status);
-		}
-	}
-	
-	private void saveToDb(Status status) {
-				
-		UserEntity userEntity = new UserEntity();
-        userEntity.setUserId(status.getUser().getId());
-        userEntity.setRealName(status.getUser().getName());
-        userEntity.setUsername(status.getUser().getScreenName());
-        
-        // Test Hibernate connectivity
-        TweetEntity tweetEntity = new TweetEntity();
-        tweetEntity.setTweetId(status.getId());
-        tweetEntity.setUserId(userEntity);
-        tweetEntity.setDate(status.getCreatedAt());
-        tweetEntity.setText(status.getText());
-        tweetEntity.setIsRetweet(status.isRetweet());
-        tweetEntity.setRetweetCount(status.getRetweetCount());
-        
-        userEntity.addTweet(tweetEntity);
-        
-        tweetDAO.save(userEntity);
-        tweetDAO.save(tweetEntity);
-	}
-	
 	public TweetDAO getTweetDAO() {
+	
 		return tweetDAO;
 	}
-
+	
 	public void setTweetDAO(TweetDAO tweetDAO) {
+	
 		this.tweetDAO = tweetDAO;
 	}
-
+	
 	public static void main(String[] args) {
-		
+	
 		TwitterManager ar = new TwitterManager();
 		
 		ar.setSearchWithHash("vegas");
@@ -310,10 +303,9 @@ public class TwitterManager {
 		ar.setTweetsPerPage(100);
 		ar.setPagesToReturn(3);
 		
-		System.out.println(""+ar.querySize());
+		System.out.println("" + ar.querySize());
 		ar.queryResult();
 		
-		}
-	
+	}
 	
 }
