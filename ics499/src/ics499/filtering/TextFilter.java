@@ -59,12 +59,12 @@ public class TextFilter extends Filter {
 		String query = "(";
 		for (String term : terms) {
 			if (caseSensitive) {
-				query += "Text LIKE " + term + " OR ";
+				query += "Text LIKE '" + term + "' OR ";
 			} else {
-				query += "LCASE(Text) LIKE " + term.toLowerCase() + " OR ";
+				query += "LCASE(Text) LIKE '" + term.toLowerCase() + "' OR ";
 			}
 		}
-		query = query.substring(0, query.length() - 3) + ")";
+		query = query.substring(0, query.length() - 4) + ")";
 		return query;
 	}
 	
