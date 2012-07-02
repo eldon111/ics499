@@ -9,25 +9,26 @@ import org.hibernate.criterion.Restrictions;
  * using the SQL OR operator. To get the functionality of the AND operator, use
  * multiple TextFilter instances.
  * 
- * example: To achieve: "(a OR b) and (c OR d OR e)"
- * tf.addFilter(new TextFilter("a b");
- * tf.addFilter(new TextFilter("c d e");
+ * example: To achieve: "(a OR b) and (c OR d OR e)" tf.addFilter(new
+ * TextFilter("a b"); tf.addFilter(new TextFilter("c d e");
  * 
  * @author Eldon Mathias
  */
 public class TextFilter extends Filter {
-
+	
 	private String filterText = "";
 	private String[] terms;
 	private boolean caseSensitive = false;
-
+	
 	public TextFilter(String filterText) {
+	
 		this(filterText, false);
 	}
-
+	
 	public TextFilter(String filterText, boolean caseSensitive) {
+	
 		this.caseSensitive = caseSensitive;
-
+		
 		/*
 		 * parse filter text and add wildcards
 		 */
@@ -37,22 +38,24 @@ public class TextFilter extends Filter {
 			terms[i] = "%" + terms[i] + "%";
 		}
 	}
-
+	
 	@Override
 	public String getHQLString() {
+	
 		String s;
-
+		
 		if (caseSensitive) {
 			s = " text like '%" + filterText + "%'";
 		} else {
 			s = " lower(text) like '%" + filterText + "%'";
 		}
-
+		
 		return s;
 	}
-
+	
 	@Override
 	public String getSQLString() {
+	
 		String query = "(";
 		for (String term : terms) {
 			if (caseSensitive) {
@@ -62,17 +65,18 @@ public class TextFilter extends Filter {
 			}
 		}
 		query = query.substring(0, query.length() - 3) + ")";
-		return "";
+		return query;
 	}
-
+	
 	@Override
 	public String toString() {
+	
 		return "Text filter: " + filterText;
 	}
-
+	
 	@Override
 	public void addRestrictionTo(Criteria crit) {
-
+	
 		Disjunction disjunction = Restrictions.disjunction();
 		for (String term : terms) {
 			if (caseSensitive) {
