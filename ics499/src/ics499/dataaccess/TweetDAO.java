@@ -11,17 +11,18 @@ import org.hibernate.Transaction;
 import twitter4j.Status;
 
 public class TweetDAO {
-	
+
 	private SessionFactory sessionFactory;
-	
+
 	public void save(Status status) {
-	
+
 		UserEntity user = new UserEntity();
 		user.setRealName(status.getUser().getName());
 		user.setUsername(status.getUser().getScreenName());
 		user.setUserId(status.getUser().getId());
-		status.getUser().getProfileImageURL();
-		
+		user.setProfileImageURL(status.getUser().getProfileImageURL()
+				.toString());
+
 		TweetEntity tweet = new TweetEntity();
 		tweet.setTweetId(status.getId());
 		tweet.setUserId(user);
@@ -29,62 +30,62 @@ public class TweetDAO {
 		tweet.setDate(status.getCreatedAt());
 		tweet.setIsRetweet(status.isRetweet());
 		tweet.setRetweetCount(status.getRetweetCount());
-		
+
 		save(tweet);
 	}
-	
+
 	public void save(TweetEntity tweetEntity) {
-	
+
 		Session currentSession = sessionFactory.getCurrentSession();
-		
+
 		Transaction thisTransaction = currentSession.beginTransaction();
 		currentSession.saveOrUpdate(tweetEntity);
 		thisTransaction.commit();
 	}
-	
+
 	public void save(UserEntity userEntity) {
-	
+
 		Session currentSession = sessionFactory.getCurrentSession();
-		
+
 		Transaction thisTransaction = currentSession.beginTransaction();
 		currentSession.saveOrUpdate(userEntity);
 		thisTransaction.commit();
 	}
-	
+
 	@SuppressWarnings("unchecked")
 	public List<TweetEntity> findAll() {
-	
+
 		Session currentSession = sessionFactory.getCurrentSession();
-		
+
 		Transaction thisTransaction = currentSession.beginTransaction();
 		Query findAllQuery = currentSession.createQuery("from "
 				+ TweetEntity.class.getSimpleName());
 		List<TweetEntity> results = findAllQuery.list();
 		thisTransaction.commit();
-		
+
 		return results;
 	}
-	
+
 	public TweetEntity findByPrimaryKey(Serializable id) {
-	
+
 		Session currentSession = sessionFactory.getCurrentSession();
-		
+
 		Transaction thisTransaction = currentSession.beginTransaction();
 		TweetEntity result = (TweetEntity) currentSession.get(
 				TweetEntity.class, id);
 		thisTransaction.commit();
-		
+
 		return result;
 	}
-	
+
 	public SessionFactory getSessionFactory() {
-	
+
 		return sessionFactory;
 	}
-	
+
 	public void setSessionFactory(SessionFactory sessionFactory) {
-	
+
 		this.sessionFactory = sessionFactory;
 	}
-	
+
 }
