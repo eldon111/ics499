@@ -20,6 +20,7 @@ public class TweetDAO {
 		user.setRealName(status.getUser().getName());
 		user.setUsername(status.getUser().getScreenName());
 		user.setUserId(status.getUser().getId());
+		user.setIsTracked(false);
 		user.setProfileImageURL(status.getUser().getProfileImageURL()
 				.toString());
 
@@ -31,7 +32,12 @@ public class TweetDAO {
 		tweet.setIsRetweet(status.isRetweet());
 		tweet.setRetweetCount(status.getRetweetCount());
 
-		save(tweet);
+		Session currentSession = sessionFactory.getCurrentSession();
+
+		Transaction thisTransaction = currentSession.beginTransaction();
+		currentSession.saveOrUpdate(user);
+		currentSession.saveOrUpdate(tweet);
+		thisTransaction.commit();
 	}
 
 	public void save(TweetEntity tweetEntity) {
