@@ -39,10 +39,13 @@
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
-	<bean id="applicationWindow" class="ics499.swing.ApplicationWindow">
-		<property name="tweetsTab" ref="tweetsTab" />
+	<bean id="usersTab" class="ics499.swing.components.UsersTab">
+		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
-	
+	<bean id="applicationWindow" class="ics499.swing.ApplicationWindow">
+		<property name="tweetsTab" ref="tweetsTab" />
+		<property name="usersTab" ref="usersTab" />
+	</bean>
 	
 </beans>

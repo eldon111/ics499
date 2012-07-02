@@ -66,6 +66,34 @@ public class TweetDAO {
 		return results;
 	}
 
+	@SuppressWarnings("unchecked")
+	public List<UserEntity> getAllUsers() {
+
+		Session currentSession = sessionFactory.getCurrentSession();
+
+		Transaction thisTransaction = currentSession.beginTransaction();
+		Query findAllQuery = currentSession.createQuery("from UserEntity");
+		List<UserEntity> results = findAllQuery.list();
+		thisTransaction.commit();
+
+		return results;
+	}
+
+	@SuppressWarnings("unchecked")
+	public List<UserEntity> getUsers(int pageNum, int resultsPerPage) {
+
+		Session currentSession = sessionFactory.getCurrentSession();
+
+		Transaction thisTransaction = currentSession.beginTransaction();
+		Query findAllQuery = currentSession.createQuery("from UserEntity");
+		findAllQuery.setFirstResult(pageNum * resultsPerPage);
+		findAllQuery.setMaxResults(resultsPerPage);
+		List<UserEntity> results = findAllQuery.list();
+		thisTransaction.commit();
+
+		return results;
+	}
+
 	public TweetEntity findByPrimaryKey(Serializable id) {
 
 		Session currentSession = sessionFactory.getCurrentSession();
