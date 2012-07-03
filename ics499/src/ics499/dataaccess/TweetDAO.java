@@ -3,6 +3,7 @@ package ics499.dataaccess;
 import java.io.Serializable;
 import java.util.List;
 
+import org.hibernate.Criteria;
 import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -69,6 +70,22 @@ public class TweetDAO {
 		List<TweetEntity> results = findAllQuery.list();
 		thisTransaction.commit();
 
+		return results;
+	}
+
+	@SuppressWarnings("unchecked")
+	public List<TweetEntity> getTweets(int pageNum, int resultsPerPage) {
+
+		Session currentSession = sessionFactory.getCurrentSession();
+
+		Transaction thisTransaction = currentSession.beginTransaction();
+		Criteria crit = currentSession.createCriteria(TweetEntity.class);
+		// crit.addOrder(Order.desc("date"));
+		crit.setFirstResult(pageNum);
+		crit.setMaxResults(resultsPerPage);
+		List<TweetEntity> results = crit.list();
+		thisTransaction.commit();
+		
 		return results;
 	}
 

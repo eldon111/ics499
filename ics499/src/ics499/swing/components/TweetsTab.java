@@ -47,7 +47,8 @@ public class TweetsTab implements ActionListener {
 		SimpleDateFormat digitFormat = new SimpleDateFormat("MM/dd/yyyy");
 
 		// Get Tweets to initialize JTable
-		List<TweetEntity> tweets = tweetDAO.findAll();
+		// List<TweetEntity> tweets = tweetDAO.findAll();
+		List<TweetEntity> tweets = tweetDAO.getTweets(0, 50);
 		
 		// Create 2-D List for Table Data Model
 		@SuppressWarnings("rawtypes")
