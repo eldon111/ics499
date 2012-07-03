@@ -29,13 +29,19 @@ public class DateFilter extends Filter {
 	 */
 	public DateFilter(Date startDate, Date endDate) {
 	
+		if (startDate.before(endDate)) {
+			this.startDate = startDate;
+			this.endDate = endDate;
+		} else {
+			this.startDate = endDate;
+			this.endDate = startDate;
+		}
+		
 		// add a day to the end date so we can get tweets for that date
 		// inclusively
 		Calendar c = Calendar.getInstance();
-		c.setTime(endDate);
+		c.setTime(this.endDate);
 		c.add(Calendar.DATE, 1);
-		
-		this.startDate = startDate;
 		this.endDate = c.getTime();
 	}
 	
@@ -46,6 +52,13 @@ public class DateFilter extends Filter {
 		s += " and " + timeFormat.format(endDate);
 		
 		return s;
+	}
+	
+	@Override
+	public String getSQLString() {
+	
+		return "Date BETWEEN TIMESTAMP('" + timeFormat.format(startDate)
+				+ "') AND TIMESTAMP('" + timeFormat.format(endDate) + "')";
 	}
 	
 	@Override

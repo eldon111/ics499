@@ -3,6 +3,7 @@ package ics499;
 import ics499.dataaccess.TweetEntity;
 import ics499.export.TwitterFileWriter;
 import ics499.filtering.DateFilter;
+import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
 
 import java.awt.Dimension;
@@ -56,10 +57,14 @@ public class ICS499 implements ActionListener {
 	 */
 	public static void main(String[] args) {
 	
-		ICS499 ics = new ICS499();
+		(new ICS499()).run();
 	}
 	
 	public ICS499() {
+	
+	}
+	
+	public void run() {
 	
 		try {
 			for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
@@ -76,7 +81,7 @@ public class ICS499 implements ActionListener {
 				"ics499/application-context.xml");
 		
 		tm = (TwitterManager) context.getBean("twitterManager");
-		tf = new TweetFilterer();
+		tf = (TweetFilterer) context.getBean("tweetFilterer");
 		
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -124,22 +129,32 @@ public class ICS499 implements ActionListener {
 		frame.setVisible(true);
 		
 		try {
-			tm.printTweets();
+			// tm.printTweets();
 			
 			System.out.println("==================================");
 			
 			SimpleDateFormat ft = new SimpleDateFormat("yyyy-MM-dd");
 			
 			tf.clearFilters();
-			// tf.addFilter(new TextFilter("#family", false));
-			// tf.addFilter(new TextFilter("laugh", false));
-			tf.addFilter(new DateFilter(ft.parse("2012-06-16")));
+			tf.addFilter(new TextFilter("cOnSerVatiVe", false));
+			tf.addFilter(new TextFilter("liberal", false));
+			// tf.addFilter(new TextFilter("me", false));
+			// tf.addFilter(new UserFilter(new long[] { 102712357l, 335144510l
+			// }));
+			// tf.addFilter(new TextFilter("you", false));
+			tf.addFilter(new DateFilter(ft.parse("2012-06-25"), ft
+					.parse("2012-06-30")));
 			// tf.addFilter(new DateFilter(ft.parse("2012-06-14"), ft
-			// .parse("2012-06-18")));
-			List<TweetEntity> l = tf.getFilteredData();
+			// .parse("2012-06-30")));
+			
+			List<TweetEntity> l = tf.getFilteredData(0, 50);
+			
+			System.out.println(tf.getSQLQuery());
+			
 			for (TweetEntity e : l) {
 				System.out.println(e.getDate() + " - "
 						+ e.getUserId().getUsername() + " : " + e.getText());
+				// System.out.println(e.getUserId().getUserId());
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -172,7 +187,8 @@ public class ICS499 implements ActionListener {
 		}
 		
 		if (e.getSource() == btnExport) {
-			TwitterFileWriter.ExportAllToCSV("C:\\test.csv");
+			TwitterFileWriter
+					.ExportAllToCSV("C:\\Users\\atpark\\git\\test.csv");
 		}
 	}
 	

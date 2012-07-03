@@ -31,14 +31,21 @@
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
+	<bean id="tweetFilterer" class="ics499.filtering.TweetFilterer">
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+	
 	<bean id="tweetsTab" class="ics499.swing.components.TweetsTab">
+		<property name="tweetDAO" ref="tweetDAO" />
+	</bean>
+	
+	<bean id="usersTab" class="ics499.swing.components.UsersTab">
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
 	<bean id="applicationWindow" class="ics499.swing.ApplicationWindow">
 		<property name="tweetsTab" ref="tweetsTab" />
+		<property name="usersTab" ref="usersTab" />
 	</bean>
-	
-	
 	
 </beans>

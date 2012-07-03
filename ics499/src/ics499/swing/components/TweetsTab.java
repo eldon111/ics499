@@ -88,7 +88,8 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 		
 
 		// Get Tweets to initialize JTable
-		List<TweetEntity> tweets = tweetDAO.findAll();
+		// List<TweetEntity> tweets = tweetDAO.findAll();
+		List<TweetEntity> tweets = tweetDAO.getTweets(0, 50);
 		
 		// Initialize tweetCache and create a 2-D List for Table Data Model
 		@SuppressWarnings("rawtypes")
