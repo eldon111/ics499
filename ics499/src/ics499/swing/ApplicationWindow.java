@@ -42,6 +42,7 @@ public class ApplicationWindow {
 				ApplicationWindow window = (ApplicationWindow)context.getBean("applicationWindow");
 				window.initialize();
 				window.frame.setVisible(true);
+				window.tweetsTab.requestTableFocus();
 			}
 		});
 	}

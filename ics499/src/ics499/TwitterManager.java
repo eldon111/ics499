@@ -219,6 +219,8 @@ public class TwitterManager {
 	        userEntity.setUserId(status.getUser().getId());
 	        userEntity.setRealName(status.getUser().getName());
 	        userEntity.setUsername(status.getUser().getScreenName());
+	        userEntity.setProfileImageURL(status.getUser().getProfileImageURL().toString());
+	        
 	        
 	        // Test Hibernate connectivity
 	        TweetEntity tweetEntity = new TweetEntity();

@@ -7,8 +7,9 @@ public class UserEntity {
 	private long userId;
 	private String username;
 	private String realName;
+	private String profileImageURL;
 	private Set<TweetEntity> tweets;
-	private boolean isTracked = false;
+	private Boolean isTracked = false;
 	
 	public long getUserId() {
 		return userId;
@@ -39,10 +40,18 @@ public class UserEntity {
 			tweets = new HashSet<TweetEntity>();
 		tweets.add(tweet);
 	}
-	public boolean getIsTracked() {
+	public Boolean getIsTracked() {
 		return isTracked;
 	}
-	public void setIsTracked(boolean isTracked) {
+	public void setIsTracked(Boolean isTracked) {
 		this.isTracked = isTracked;
 	}
+	public String getProfileImageURL() {
+		return profileImageURL;
+	}
+	public void setProfileImageURL(String profileImageURL) {
+		this.profileImageURL = profileImageURL;
+	}
+	
+	
 }
