@@ -1,0 +1,4 @@
+delete all tweets older than ****
+delete all tweets from user ****
+delete all tweets with phrase/tag **** (BE CAREFUL WARNING)
+remove orphan users

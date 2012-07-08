@@ -2,6 +2,7 @@ package ics499.swing;
 
 import ics499.swing.components.TrendsTab;
 import ics499.swing.components.TweetsTab;
+import ics499.swing.components.UsersTab;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -9,6 +10,7 @@ import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
+
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -32,7 +34,8 @@ public class ApplicationWindow {
 	private JFrame frame;
 	private TweetsTab tweetsTab;
 	private TrendsTab trendsTab;
-	
+	private UsersTab usersTab;
+
 
 	/**
 	 * Launch the application.
@@ -45,6 +48,7 @@ public class ApplicationWindow {
 				ApplicationWindow window = (ApplicationWindow)context.getBean("applicationWindow");
 				window.initialize();
 				window.frame.setVisible(true);
+				window.tweetsTab.requestTableFocus();
 			}
 		});
 	}
@@ -109,17 +113,20 @@ public class ApplicationWindow {
 		JPanel tweetsTabInstance = tweetsTab.getTab();
 		tabbedPane.addTab("Tweets", null, tweetsTabInstance, null);
 	
-		JPanel usersTab = new JPanel();
-		tabbedPane.addTab(" Users ", null, usersTab, null);
+		JPanel usersTabInstance = usersTab.getTab();
+		tabbedPane.addTab(" Users ", null, usersTabInstance, null);
 		
+
 		JPanel trendsTabInstance = trendsTab.getTab();
 		tabbedPane.addTab("Trends", null, trendsTabInstance, null);
+
+
+		JPanel searchTabInstance = new JPanel();
+		tabbedPane.addTab("Search", null, searchTabInstance, null);
+
 		
-		JPanel searchTabinstance = new JPanel();
-		tabbedPane.addTab("Search", null, searchTabinstance, null);
-		
-		JPanel maintenanceTab = new JPanel();
-		tabbedPane.addTab(" Tools ", null, maintenanceTab, null);
+		JPanel maintenanceTabInstance = new JPanel();
+		tabbedPane.addTab(" Tools ", null, maintenanceTabInstance, null);
 		
 	}
 
@@ -131,6 +138,7 @@ public class ApplicationWindow {
 		this.tweetsTab = tweetsTab;
 	}
 
+
 	public TrendsTab getTrendsTab() {
 		return trendsTab;
 	}
@@ -139,6 +147,14 @@ public class ApplicationWindow {
 		this.trendsTab = trendsTab;
 	}	
 	
-	
+
+	public UsersTab getUsersTab() {
+		return usersTab;
+	}
+
+	public void setUsersTab(UsersTab usersTab) {
+		this.usersTab = usersTab;
+	}
+
 
 }

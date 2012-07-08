@@ -72,7 +72,7 @@ public class TweetFilterer {
 	}
 
 	@SuppressWarnings("unchecked")
-	public List<TweetEntity> getFilteredData(int startPosition, int pageSize) {
+	public List<TweetEntity> getFilteredData(int pageNum, int resultsPerPage) {
 		Session session = sessionFactory.getCurrentSession();
 		session.beginTransaction();
 		Criteria crit = session.createCriteria(TweetEntity.class);
@@ -80,8 +80,8 @@ public class TweetFilterer {
 			filter.addRestrictionTo(crit);
 		}
 		crit.addOrder(Order.desc("date"));
-		crit.setFirstResult(startPosition);
-		crit.setMaxResults(pageSize);
+		crit.setFirstResult(pageNum);
+		crit.setMaxResults(resultsPerPage);
 		return crit.list();
 	}
 
