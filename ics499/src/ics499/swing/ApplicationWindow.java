@@ -1,5 +1,6 @@
 package ics499.swing;
 
+import ics499.swing.components.TrendsTab;
 import ics499.swing.components.TweetsTab;
 
 import java.awt.BorderLayout;
@@ -30,6 +31,8 @@ public class ApplicationWindow {
 	
 	private JFrame frame;
 	private TweetsTab tweetsTab;
+	private TrendsTab trendsTab;
+	
 
 	/**
 	 * Launch the application.
@@ -109,11 +112,11 @@ public class ApplicationWindow {
 		JPanel usersTab = new JPanel();
 		tabbedPane.addTab(" Users ", null, usersTab, null);
 		
-		JPanel trendsTab = new JPanel();
-		tabbedPane.addTab("Trends", null, trendsTab, null);
+		JPanel trendsTabInstance = trendsTab.getTab();
+		tabbedPane.addTab("Trends", null, trendsTabInstance, null);
 		
-		JPanel searchTab = new JPanel();
-		tabbedPane.addTab("Search", null, searchTab, null);
+		JPanel searchTabinstance = new JPanel();
+		tabbedPane.addTab("Search", null, searchTabinstance, null);
 		
 		JPanel maintenanceTab = new JPanel();
 		tabbedPane.addTab(" Tools ", null, maintenanceTab, null);
@@ -127,5 +130,15 @@ public class ApplicationWindow {
 	public void setTweetsTab(TweetsTab tweetsTab) {
 		this.tweetsTab = tweetsTab;
 	}
+
+	public TrendsTab getTrendsTab() {
+		return trendsTab;
+	}
+
+	public void setTrendsTab(TrendsTab trendsTab) {
+		this.trendsTab = trendsTab;
+	}	
+	
+	
 
 }
