@@ -37,7 +37,13 @@
 	
 	<bean id="applicationWindow" class="ics499.swing.ApplicationWindow">
 		<property name="tweetsTab" ref="tweetsTab" />
+		<property name="trendsTab" ref="trendsTab" />
 	</bean>
+	
+	<bean id="trendsTab" class="ics499.swing.components.TrendsTab">
+		
+	</bean>
+	
 	
 	
 	
