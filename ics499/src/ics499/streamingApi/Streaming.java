@@ -5,9 +5,6 @@ import ics499.dataaccess.*;
 import java.io.*;
 import java.util.*;
 
-import org.springframework.context.*;
-import org.springframework.context.support.*;
-
 import twitter4j.*;
 import twitter4j.auth.*;
 
@@ -86,9 +83,9 @@ public class Streaming {
     
     
     public void StartStream() {   
-      ApplicationContext context = new ClassPathXmlApplicationContext(
-              "ics499/application-context.xml");     
-       Streaming stream = (Streaming) context.getBean("streaming");
+      //ApplicationContext context = new ClassPathXmlApplicationContext(
+        //      "ics499/application-context.xml");     
+      // Streaming stream = (Streaming) context.getBean("streaming");
             filterQuery = new FilterQuery();
             filterQuery.track(this.convertToStrings(tweetDAO.findAllTrackedKeywords()));
             filterQuery.follow(this.convertToLongs(tweetDAO.findAllTrackedUsers()));        
