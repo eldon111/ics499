@@ -3,6 +3,10 @@ package ics499.streamingApi;
 import ics499.dataaccess.*;
 
 import java.io.*;
+import java.util.*;
+
+import org.springframework.context.*;
+import org.springframework.context.support.*;
 
 import twitter4j.*;
 import twitter4j.auth.*;
@@ -15,7 +19,10 @@ public class Streaming {
     private TweetDAO tweetDAO;
     
     public Streaming() {
-        
+
+       // ApplicationContext context = new ClassPathXmlApplicationContext(
+        //        "ics499/application-context.xml");     
+       // Streaming stream = (Streaming) context.getBean("streaming");
     }
 
     public Streaming(long[] ids) {
@@ -57,34 +64,46 @@ public class Streaming {
         filterQuery.follow(this.convertToLongs(users));
         StartStream();
     }
+    **/
     
-    private String[] convertToStrings(KeyWordEntity[] keyWords) {
-        String[] strings = new String[keyWords.length];
-        for (int i = 0; i < keyWords.length; i++ ) {
-            strings[i] = keyWords[i].getKeyWord();
+    private String[] convertToStrings(List<KeywordEntity> keywords) {
+        String[] strings = new String[keywords.size()];
+        for (int i = 0; i < keywords.size(); i++ ) {
+            strings[i] = keywords.get(i).getKeyword();
         }
         
         return strings;
     }
     
-    private long[] convertToLongs(UserEntity[] users) {
-        long[] ids = new long[users.length];
-        for (int i = 0; i < users.length; i++ ) {
-            ids[i] = users[i].getId();
+    private long[] convertToLongs(List<UserEntity> users) {
+        long[] ids = new long[users.size()];
+        for (int i = 0; i < users.size(); i++ ) {
+            ids[i] = users.get(i).getUserId();
         }
         
         return ids;
     }
-    **/
     
-    private void StartStream() {
-        listener = new Listener();
-        twitterStream = new TwitterStreamFactory().getInstance();
-        twitterStream.setOAuthConsumer("qnPopimAW5QlVDbQePHwg", "kucxzsSaFRp5hEW3LHr0PG0v70PHqgLa8SYSJl5XY");
-        AccessToken accessToken = new AccessToken("511290664-icwOTWh98PYqUCgoSsuYpkr1tmTxuxLJ5Ax72uwv", "LY84Y8qHrzVNtWDMCWu8MxqnmffqYf415gTAkwKlQk");
-        twitterStream.setOAuthAccessToken(accessToken);
-        twitterStream.addListener(listener);
-        twitterStream.filter(filterQuery);
+    
+    public void StartStream() {   
+      ApplicationContext context = new ClassPathXmlApplicationContext(
+              "ics499/application-context.xml");     
+       Streaming stream = (Streaming) context.getBean("streaming");
+            filterQuery = new FilterQuery();
+            filterQuery.track(this.convertToStrings(tweetDAO.findAllTrackedKeywords()));
+            filterQuery.follow(this.convertToLongs(tweetDAO.findAllTrackedUsers()));        
+            listener = new Listener();
+            twitterStream = new TwitterStreamFactory().getInstance();
+            twitterStream.setOAuthConsumer("qnPopimAW5QlVDbQePHwg", "kucxzsSaFRp5hEW3LHr0PG0v70PHqgLa8SYSJl5XY");
+            AccessToken accessToken = new AccessToken("511290664-icwOTWh98PYqUCgoSsuYpkr1tmTxuxLJ5Ax72uwv", "LY84Y8qHrzVNtWDMCWu8MxqnmffqYf415gTAkwKlQk");
+            twitterStream.setOAuthAccessToken(accessToken);
+            twitterStream.addListener(listener);
+            twitterStream.filter(filterQuery);
+        
+    }
+    
+    public void endStreaming() {
+        twitterStream.shutdown();
     }
     
     public TweetDAO getTweetDAO() {
@@ -117,7 +136,7 @@ public class Streaming {
         @Override
         public void onStatus(Status status) {           
             System.out.println(status.getUser().getName() + " : " + status.getText() +status.getCreatedAt());        
-            converter(status);           
+            tweetDAO.save(status);           
         }
 
         @Override
@@ -130,7 +149,7 @@ public class Streaming {
             user.setUsername(status.getUser().getScreenName());
             user.setUserId(status.getUser().getId());
             TweetEntity tweet = new TweetEntity();
-            tweet.setId(status.getId());
+           // tweet.setId(status.getId());
             tweet.setUserId(user);
             tweet.setText(status.getText());
             tweet.setDate(status.getCreatedAt());

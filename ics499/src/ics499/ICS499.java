@@ -1,17 +1,18 @@
 package ics499;
 
-import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
 import ics499.export.TwitterFileWriter;
+import ics499.filtering.DateFilter;
 import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
 
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.TextField;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.SimpleDateFormat;
 import java.util.List;
+
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
@@ -26,7 +27,8 @@ import javax.swing.UIManager.LookAndFeelInfo;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
-import twitter4j.*;
+import twitter4j.Status;
+import twitter4j.TwitterException;
 
 public class ICS499 implements ActionListener {
 	
@@ -47,31 +49,39 @@ public class ICS499 implements ActionListener {
 	
 	TwitterManager tm;
 	TweetFilterer tf;
-
+	
 	/**
 	 * @param args
-	 * @throws TwitterException 
+	 * @throws TwitterException
 	 * 
 	 */
 	public static void main(String[] args) {
-	    ICS499 ics = new ICS499();
+	
+		(new ICS499()).run();
 	}
 	
 	public ICS499() {
+	
+	}
+	
+	public void run() {
+	
 		try {
-		    for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
-		        if ("Nimbus".equals(info.getName())) {
-		            UIManager.setLookAndFeel(info.getClassName());
-		            break;
-		        }
-		    }
+			for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+				if ("Nimbus".equals(info.getName())) {
+					UIManager.setLookAndFeel(info.getClassName());
+					break;
+				}
+			}
 		} catch (Exception e) {
-		    // If Nimbus is not available, you can set the GUI to another look and feel.
+			// If Nimbus is not available, you can set the GUI to another look
+			// and feel.
 		}
-		ApplicationContext context = new ClassPathXmlApplicationContext("ics499/application-context.xml");
+		ApplicationContext context = new ClassPathXmlApplicationContext(
+				"ics499/application-context.xml");
 		
-		tm = (TwitterManager)context.getBean("twitterManager");
-		tf = new TweetFilterer();
+		tm = (TwitterManager) context.getBean("twitterManager");
+		tf = (TweetFilterer) context.getBean("tweetFilterer");
 		
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -98,9 +108,6 @@ public class ICS499 implements ActionListener {
 		btnOldTweets.addActionListener(this);
 		frame.add(btnOldTweets);
 		
-		/*label = new JLabel("Tweeter:");
-		frame.add(label);*/
-		
 		text = new JTextField("nathanfillion");
 		frame.add(text);
 		
@@ -122,32 +129,48 @@ public class ICS499 implements ActionListener {
 		frame.setVisible(true);
 		
 		try {
-			tm.printTweets();
+			// tm.printTweets();
 			
 			System.out.println("==================================");
 			
+			SimpleDateFormat ft = new SimpleDateFormat("yyyy-MM-dd");
+			
 			tf.clearFilters();
-			tf.addFilter(new TextFilter("Love", false));
-			List<TweetEntity> l = tf.getFilteredData();
+			tf.addFilter(new TextFilter("cOnSerVatiVe", false));
+			tf.addFilter(new TextFilter("liberal", false));
+			// tf.addFilter(new TextFilter("me", false));
+			// tf.addFilter(new UserFilter(new long[] { 102712357l, 335144510l
+			// }));
+			// tf.addFilter(new TextFilter("you", false));
+			tf.addFilter(new DateFilter(ft.parse("2012-06-25"), ft
+					.parse("2012-06-30")));
+			// tf.addFilter(new DateFilter(ft.parse("2012-06-14"), ft
+			// .parse("2012-06-30")));
+			
+			List<TweetEntity> l = tf.getFilteredData(0, 50);
+			
+			System.out.println(tf.getSQLQuery());
+			
 			for (TweetEntity e : l) {
-				System.out.println(e.getUserId().getUsername() + " : " + e.getText());
+				System.out.println(e.getDate() + " - "
+						+ e.getUserId().getUsername() + " : " + e.getText());
+				// System.out.println(e.getUserId().getUserId());
 			}
-		} catch (TwitterException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 	
-	
-
 	@Override
 	public void actionPerformed(ActionEvent e) {
+	
 		if (e.getSource() == btnLogin) {
 			tm.requestLogin(txtUsername.getText(), txtPassword.getText());
 		}
 		
 		if (e.getSource() == button) {
 			area.setText(tm.searchApi(text2.getText(), checkbox.isSelected()));
-			//area.setText(tm.getTweetsAsString());
+			// area.setText(tm.getTweetsAsString());
 		}
 		
 		if (e.getSource() == btnOldTweets) {
@@ -155,16 +178,18 @@ public class ICS499 implements ActionListener {
 			String s = "";
 			int i = 1;
 			for (Status status : list) {
-				s += i++ + "\t" + status.getCreatedAt().toString() + "\t" + status.getText() + "\n";
+				s += i++ + "\t" + status.getCreatedAt().toString() + "\t"
+						+ status.getText() + "\n";
 			}
 			
 			area.setText(s);
-			//area.setText(tm.getOldTweetsAsString(text.getText(), 1, 200));
+			// area.setText(tm.getOldTweetsAsString(text.getText(), 1, 200));
 		}
 		
 		if (e.getSource() == btnExport) {
-			TwitterFileWriter.ExportAllToCSV("C:\\test.csv");
+			TwitterFileWriter
+					.ExportAllToCSV("C:\\Users\\atpark\\git\\test.csv");
 		}
 	}
-
+	
 }

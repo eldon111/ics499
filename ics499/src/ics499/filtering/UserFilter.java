@@ -7,37 +7,51 @@ import org.hibernate.Criteria;
 import org.hibernate.criterion.Restrictions;
 
 public class UserFilter extends Filter {
-	
+
 	private Set<Long> userIds = new HashSet<Long>();
-	
+
 	public UserFilter(long userId) {
+
 		addUser(userId);
 	}
-	
+
 	public UserFilter(long[] userIds) {
+
 		for (long id : userIds) {
 			addUser(id);
 		}
 	}
-	
+
 	public void addUser(long userId) {
+
 		userIds.add(userId);
 	}
 
 	@Override
 	public void addRestrictionTo(Criteria crit) {
-		for (long id : userIds) {
-			crit.add(Restrictions.eq("USERID", id));
-		}
+
+		crit.add(Restrictions.in("userId.userId", userIds));
 	}
 
 	@Override
 	public String getHQLString() {
-		return null;
+
+		return "from Tweets where userId = " + userIds;
+	}
+
+	@Override
+	public String getSQLString() {
+		String query = "UserId IN (";
+		for (long id : userIds) {
+			query += id + ",";
+		}
+		query = query.substring(0, query.length() - 1) + ")";
+		return query;
 	}
 
 	@Override
 	public String toString() {
+
 		String s = "Users filter: ";
 		for (long id : userIds) {
 			s += id + ", ";

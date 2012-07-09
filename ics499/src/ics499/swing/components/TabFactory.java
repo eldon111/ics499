@@ -6,15 +6,18 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
 
 import javax.swing.Box;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.JScrollPane;
+import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
@@ -75,8 +78,25 @@ public class TabFactory {
 		Box horizontalBoxNorth = Box.createHorizontalBox();
 		tab.add(horizontalBoxNorth, BorderLayout.NORTH);
 		
-		Component rigidAreaNorthBox = Box.createRigidArea(new Dimension(10, 20));
+		Component rigidAreaNorthBox = Box.createRigidArea(new Dimension(14, 20));
 		horizontalBoxNorth.add(rigidAreaNorthBox);
+
+		JLabel comboLabel = new JLabel("Filter by:  ");
+		comboLabel.setFont(new Font("Dialog", Font.PLAIN, 14));
+		horizontalBoxNorth.add(comboLabel);
+		
+		JComboBox combo = new JComboBox(new String [] {"Name"});
+		combo.setMaximumSize(new Dimension(200, 30));
+		horizontalBoxNorth.add(combo);
+		
+		JLabel valueLabel = new JLabel("     on value:  ");
+		valueLabel.setFont(new Font("Dialog", Font.PLAIN, 14));
+		horizontalBoxNorth.add(valueLabel);
+		
+		JTextField valueField = new JTextField();
+		valueField.setPreferredSize(new Dimension(200, 30));
+		valueField.setMaximumSize(new Dimension(200, 30));
+		horizontalBoxNorth.add(valueField);
 		
 		Component horizontalGlueNorthBox = Box.createHorizontalGlue();
 		horizontalBoxNorth.add(horizontalGlueNorthBox);

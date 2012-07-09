@@ -1,8 +1,5 @@
 package ics499.dataaccess;
 
-import java.util.HashSet;
-import java.util.Set;
-
 /**
  * Represents a tracked keyword database entry
  * @author Eldon
@@ -11,7 +8,7 @@ import java.util.Set;
 public class KeywordEntity {
 
 	private String keyword;
-	private Set<KeywordTweetEntity> keywordTweets;
+	private boolean isTracked;
 
 	public String getKeyword() {
 		return keyword;
@@ -20,18 +17,12 @@ public class KeywordEntity {
 	public void setKeyword(String keyword) {
 		this.keyword = keyword;
 	}
-
-	public Set<KeywordTweetEntity> getKeywordTweets() {
-		return keywordTweets;
-	}
-
-	public void setKeywordTweets(Set<KeywordTweetEntity> keywordTweets) {
-		this.keywordTweets = keywordTweets;
+	
+	public boolean getIsTracked() {
+		return isTracked;
 	}
 	
-	public void addKeywordTweet(KeywordTweetEntity keywordTweet) {
-		if (keywordTweets == null)
-			keywordTweets = new HashSet<KeywordTweetEntity>();
-		keywordTweets.add(keywordTweet);
+	public void setIsTracked(boolean isTracked) {
+		this.isTracked = isTracked;
 	}
 }

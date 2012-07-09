@@ -4,9 +4,9 @@ import org.hibernate.Criteria;
 import org.hibernate.criterion.Restrictions;
 
 public class RetweetFilter extends Filter {
-	
+
 	private boolean getRetweets;
-	
+
 	public RetweetFilter(boolean getRetweets) {
 		this.getRetweets = getRetweets;
 	}
@@ -22,8 +22,18 @@ public class RetweetFilter extends Filter {
 	}
 
 	@Override
+	public String getSQLString() {
+		if (getRetweets) {
+			return "IsRetweet = 'true'";
+		} else {
+			return "IsRetweet = 'false'";
+		}
+	}
+
+	@Override
 	public String toString() {
-		return "RetweetFilter: " + (getRetweets ? "Get" : "Don't get") + " retweets";
+		return "RetweetFilter: " + (getRetweets ? "Get" : "Don't get")
+				+ " retweets";
 	}
 
 }
