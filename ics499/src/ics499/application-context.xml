@@ -50,12 +50,9 @@
 		<property name="tweetsTab" ref="tweetsTab" />
 		<property name="usersTab" ref="usersTab" />
 		<property name="trendsTab" ref="trendsTab" />
+		<property name="streamingTab" ref="streamingTab"/>
 	</bean>
 
-	<bean id="streaming" class="ics499.streamingApi.Streaming">
-		<property name="tweetDAO" ref="tweetDAO" />
-	</bean>
-			
 	<bean id="streamingTab" class="ics499.streamingApi.StreamingTab">
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>

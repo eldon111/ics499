@@ -54,7 +54,7 @@ public class Research implements Runnable {
             aveWordCount = wordCount / tweets.size();
             aveLenghtOfWords = lengthOfWords / wordCount;
             aveCharCount = charCount / tweets.size();
-        }
+        }     
         
         /**
         public int AveWords(List<TweetEntity> tweets) {

@@ -141,7 +141,7 @@ public class TweetDAO {
         
         Transaction thisTransaction = currentSession.beginTransaction();
         Query findAllQuery = currentSession.createQuery( "from " + 
-            KeywordEntity.class.getSimpleName() );    
+            KeywordEntity.class.getSimpleName() + " where IsTracked = true");    
         List<KeywordEntity> results = findAllQuery.list();
         thisTransaction.commit();
         
@@ -154,7 +154,7 @@ public class TweetDAO {
         
         Transaction thisTransaction = currentSession.beginTransaction();
         Query findAllQuery = currentSession.createQuery( "from " + 
-            UserEntity.class.getSimpleName() + "where isTracked = true");    
+            UserEntity.class.getSimpleName() + " where IsTracked = true");    
         List<UserEntity> results = findAllQuery.list();
         thisTransaction.commit();
         
@@ -167,7 +167,7 @@ public class TweetDAO {
         
         Transaction thisTransaction = currentSession.beginTransaction();
         Query findAllQuery = currentSession.createQuery( "from " + 
-            UserEntity.class.getSimpleName() + "where Username =" + name );    
+            UserEntity.class.getSimpleName() + " where Username ='" + name + "'" );    
         List<UserEntity> results = findAllQuery.list();
         thisTransaction.commit();
         

@@ -83,7 +83,7 @@ public class StreamingTab {
     private void startStream() {
         startStream.setEnabled(false);
         endStream.setEnabled(true);
-        streaming = new Streaming();        
+        streaming = new Streaming(tweetDAO);        
         streaming.StartStream();
         
     }
@@ -104,8 +104,7 @@ public class StreamingTab {
         if (choice.equals("Keyword")) {
             KeywordEntity keyword = new KeywordEntity();
             keyword.setKeyword(textBox.getText());  
-            System.out.println(keyword == null);
-            System.out.println(tweetDAO == null);
+            keyword.setIsTracked(true);
             tweetDAO.save(keyword);
         } else if (choice.equals("User Name")){
             choiceUserName();
@@ -127,14 +126,17 @@ public class StreamingTab {
             Twitter twitter = new TwitterFactory().getInstance();
             List<Status> statuses;
             try {
-                statuses = twitter.getUserTimeline(textBox.getText());
-                
-                UserEntity newUser = new UserEntity();
-                newUser.setUserId(statuses.get(0).getId());
-                newUser.setIsTracked(true);
-                newUser.setRealName(statuses.get(0).getUser().getName());
-                newUser.setUsername(statuses.get(0).getUser().getScreenName());
-                tweetDAO.save(newUser);
+                User users = twitter.showUser(textBox.getText());              
+                if( users != null) {
+                    UserEntity newUser = new UserEntity();
+                    newUser.setUserId(users.getId());
+                    newUser.setIsTracked(true);
+                    newUser.setRealName(users.getName());
+                    newUser.setUsername(users.getScreenName());
+                    tweetDAO.save(newUser);
+                } else {
+                    //todo print out user doesnt exist
+                }
             } catch ( TwitterException x ) {
                 x.printStackTrace();
             }

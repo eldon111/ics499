@@ -23,9 +23,11 @@ public class ApplicationWindow {
 	private TweetsTab tweetsTab;
 	private TrendsTab trendsTab;
 	private UsersTab usersTab;
+	private StreamingTab streamingTab;
 
+	
 
-	/**
+    /**
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
@@ -116,8 +118,7 @@ public class ApplicationWindow {
 		JPanel maintenanceTabInstance = new JPanel();
 		tabbedPane.addTab(" Tools ", null, maintenanceTabInstance, null);
 		
-		StreamingTab tab = new StreamingTab();
-        JPanel streaming = tab.getTab();
+		JPanel streaming = streamingTab.getTab();
         tabbedPane.addTab(" Streaming ", null, streaming, null);
 		
 	}
@@ -148,5 +149,11 @@ public class ApplicationWindow {
 		this.usersTab = usersTab;
 	}
 
+	public StreamingTab getStreamingTab() {
+        return streamingTab;
+    }
 
+    public void setStreamingTab(StreamingTab streamingTab) {
+        this.streamingTab = streamingTab;
+    }
 }

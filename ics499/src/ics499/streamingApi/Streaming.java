@@ -15,11 +15,8 @@ public class Streaming {
     private TwitterStream twitterStream;
     private TweetDAO tweetDAO;
     
-    public Streaming() {
-
-       // ApplicationContext context = new ClassPathXmlApplicationContext(
-        //        "ics499/application-context.xml");     
-       // Streaming stream = (Streaming) context.getBean("streaming");
+    public Streaming(TweetDAO tweetDAO) {
+        this.tweetDAO = tweetDAO;     
     }
 
     public Streaming(long[] ids) {
@@ -28,8 +25,7 @@ public class Streaming {
         StartStream();
     }
     
-    public Streaming (String[] keyWords) {
-        this();
+    public Streaming (String[] keyWords) {       
         filterQuery = new FilterQuery();
         filterQuery.track(keyWords);  
         StartStream();
@@ -110,8 +106,12 @@ public class Streaming {
     }
     
     public static void main(String[] args) throws TwitterException, IOException{
+       // ApplicationContext context = new ClassPathXmlApplicationContext(
+      //  //    "ics499/application-context.xml");     
+    // Streaming stream = (Streaming) context.getBean("streaming");
+  
         String[] string = {"Obama", "Romney"};
-        Streaming stream = new Streaming(string);
+        Streaming stream1 = new Streaming(string);
     }
      
     private class Listener implements StatusListener {
