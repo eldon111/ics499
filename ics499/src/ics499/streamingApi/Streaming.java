@@ -83,9 +83,7 @@ public class Streaming {
     
     
     public void StartStream() {   
-      //ApplicationContext context = new ClassPathXmlApplicationContext(
-        //      "ics499/application-context.xml");     
-      // Streaming stream = (Streaming) context.getBean("streaming");
+            //todo checks for nulls and limits on keywords and users
             filterQuery = new FilterQuery();
             filterQuery.track(this.convertToStrings(tweetDAO.findAllTrackedKeywords()));
             filterQuery.follow(this.convertToLongs(tweetDAO.findAllTrackedUsers()));        
