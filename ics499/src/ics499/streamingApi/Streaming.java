@@ -3,6 +3,7 @@ package ics499.streamingApi;
 import ics499.dataaccess.*;
 
 import java.io.*;
+import java.util.*;
 
 import twitter4j.*;
 import twitter4j.auth.*;
@@ -12,16 +13,19 @@ public class Streaming {
     private StatusListener listener;
     private FilterQuery filterQuery;
     private TwitterStream twitterStream;
+    private TweetDAO tweetDAO;
     
-    //unnecessary change for git to seem like its different
-    
+    public Streaming(TweetDAO tweetDAO) {
+        this.tweetDAO = tweetDAO;     
+    }
+
     public Streaming(long[] ids) {
         filterQuery = new FilterQuery();      
         filterQuery.follow(ids);
         StartStream();
     }
     
-    public Streaming (String[] keyWords) {
+    public Streaming (String[] keyWords) {       
         filterQuery = new FilterQuery();
         filterQuery.track(keyWords);  
         StartStream();
@@ -34,19 +38,80 @@ public class Streaming {
         StartStream();
     }
     
-    private void StartStream() {
-        listener = new Listener();
-        twitterStream = new TwitterStreamFactory().getInstance();
-        twitterStream.setOAuthConsumer("qnPopimAW5QlVDbQePHwg", "kucxzsSaFRp5hEW3LHr0PG0v70PHqgLa8SYSJl5XY");
-        AccessToken accessToken = new AccessToken("511290664-icwOTWh98PYqUCgoSsuYpkr1tmTxuxLJ5Ax72uwv", "LY84Y8qHrzVNtWDMCWu8MxqnmffqYf415gTAkwKlQk");
-        twitterStream.setOAuthAccessToken(accessToken);
-        twitterStream.addListener(listener);
-        twitterStream.filter(filterQuery);
+    /**
+    public TweetStream(TrackedUserEntity[] users) {
+        filterQuery = new FilterQuery();      
+        filterQuery.follow(this.convertToLongs(users));
+        StartStream();
+    }
+    
+    public TweetStream (KeyWordEntity[] keyWords) {
+        filterQuery = new FilterQuery();
+        filterQuery.track(this.convertToStrings(keyWords));  
+        StartStream();
+    }
+    
+    public TweetStream (TrackedUserEntity[] users, KeyWordEntity[] keyWords) {
+        filterQuery = new FilterQuery();
+        filterQuery.track(this.convertToStrings(keyWords));
+        filterQuery.follow(this.convertToLongs(users));
+        StartStream();
+    }
+    **/
+    
+    private String[] convertToStrings(List<KeywordEntity> keywords) {
+        String[] strings = new String[keywords.size()];
+        for (int i = 0; i < keywords.size(); i++ ) {
+            strings[i] = keywords.get(i).getKeyword();
+        }
+        
+        return strings;
+    }
+    
+    private long[] convertToLongs(List<UserEntity> users) {
+        long[] ids = new long[users.size()];
+        for (int i = 0; i < users.size(); i++ ) {
+            ids[i] = users.get(i).getUserId();
+        }
+        
+        return ids;
+    }
+    
+    
+    public void StartStream() {   
+            //todo checks for nulls and limits on keywords and users
+            filterQuery = new FilterQuery();
+            filterQuery.track(this.convertToStrings(tweetDAO.findAllTrackedKeywords()));
+            filterQuery.follow(this.convertToLongs(tweetDAO.findAllTrackedUsers()));        
+            listener = new Listener();
+            twitterStream = new TwitterStreamFactory().getInstance();
+            twitterStream.setOAuthConsumer("qnPopimAW5QlVDbQePHwg", "kucxzsSaFRp5hEW3LHr0PG0v70PHqgLa8SYSJl5XY");
+            AccessToken accessToken = new AccessToken("511290664-icwOTWh98PYqUCgoSsuYpkr1tmTxuxLJ5Ax72uwv", "LY84Y8qHrzVNtWDMCWu8MxqnmffqYf415gTAkwKlQk");
+            twitterStream.setOAuthAccessToken(accessToken);
+            twitterStream.addListener(listener);
+            twitterStream.filter(filterQuery);
+        
+    }
+    
+    public void endStreaming() {
+        twitterStream.shutdown();
+    }
+    
+    public TweetDAO getTweetDAO() {
+        return tweetDAO;
+    }
+
+    public void setTweetDAO(TweetDAO tweetDAO) {
+        this.tweetDAO = tweetDAO;
     }
     
     public static void main(String[] args) throws TwitterException, IOException{
-        String[] string = {"Elrode"};
-        Streaming stream = new Streaming(string);
+       // ApplicationContext context = new ClassPathXmlApplicationContext(
+      //  //    "ics499/application-context.xml");     
+    // Streaming stream = (Streaming) context.getBean("streaming");
+  
+        String[] string = {"Obama", "Romney"};
+        Streaming stream1 = new Streaming(string);
     }
      
     private class Listener implements StatusListener {
@@ -66,7 +131,7 @@ public class Streaming {
         @Override
         public void onStatus(Status status) {           
             System.out.println(status.getUser().getName() + " : " + status.getText() +status.getCreatedAt());        
-            converter(status);           
+            tweetDAO.save(status);           
         }
 
         @Override
@@ -79,14 +144,13 @@ public class Streaming {
             user.setUsername(status.getUser().getScreenName());
             user.setUserId(status.getUser().getId());
             TweetEntity tweet = new TweetEntity();
-            tweet.setTweetId(status.getId());
+           // tweet.setId(status.getId());
             tweet.setUserId(user);
             tweet.setText(status.getText());
             tweet.setDate(status.getCreatedAt());
             tweet.setIsRetweet(status.isRetweet());
-            tweet.setRetweetCount(status.getRetweetCount());
-            TweetDAO database = new TweetDAO();
-            database.save(tweet);
+            tweet.setRetweetCount(status.getRetweetCount());     
+            tweetDAO.save(tweet);
         }
     }
 }

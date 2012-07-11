@@ -1,15 +1,12 @@
 package ics499.dataaccess;
 
-import java.io.Serializable;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
-import org.hibernate.Criteria;
+import org.hibernate.*;
 import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 
-import twitter4j.Status;
+import twitter4j.*;
 
 public class TweetDAO {
 
@@ -129,6 +126,56 @@ public class TweetDAO {
 		return result;
 	}
 
+	public void save(KeywordEntity keyword) {
+        
+        Session currentSession = sessionFactory.getCurrentSession();
+        
+        Transaction thisTransaction = currentSession.beginTransaction();
+        currentSession.saveOrUpdate(keyword);
+        thisTransaction.commit();
+    }
+    
+    @SuppressWarnings("unchecked")
+    public List<KeywordEntity> findAllTrackedKeywords() {
+        Session currentSession = sessionFactory.getCurrentSession();
+        
+        Transaction thisTransaction = currentSession.beginTransaction();
+        Query findAllQuery = currentSession.createQuery( "from " + 
+            KeywordEntity.class.getSimpleName() + " where IsTracked = :true");
+        findAllQuery.setParameter("true", true);
+        List<KeywordEntity> results = findAllQuery.list();
+        thisTransaction.commit();
+        
+        return results;
+    }
+    
+    @SuppressWarnings("unchecked")
+    public List<UserEntity> findAllTrackedUsers() {
+        Session currentSession = sessionFactory.getCurrentSession();
+        
+        Transaction thisTransaction = currentSession.beginTransaction();
+        Query findAllQuery = currentSession.createQuery( "from " + 
+            UserEntity.class.getSimpleName() + " where IsTracked = :true");    
+        findAllQuery.setParameter("true", true);
+        List<UserEntity> results = findAllQuery.list();
+        thisTransaction.commit();
+        
+        return results;
+    }
+    
+    @SuppressWarnings("unchecked")
+    public List<UserEntity> findUser(String name) {
+        Session currentSession = sessionFactory.getCurrentSession();
+        
+        Transaction thisTransaction = currentSession.beginTransaction();
+        Query findAllQuery = currentSession.createQuery( "from " + 
+            UserEntity.class.getSimpleName() + " where Username ='" + name + "'" );    
+        List<UserEntity> results = findAllQuery.list();
+        thisTransaction.commit();
+        
+        return results;  
+    }
+	
 	public SessionFactory getSessionFactory() {
 
 		return sessionFactory;

@@ -2,8 +2,11 @@ package ics499.swing;
 
 import ics499.swing.components.TweetsTab;
 import ics499.swing.components.UsersTab;
+import ics499.streamingApi.*;
+import ics499.swing.components.*;
 
 import java.awt.AWTEvent;
+import java.awt.*;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -22,11 +25,15 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
+import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
 import javax.swing.border.LineBorder;
+import javax.swing.border.*;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.*;
+import org.springframework.context.support.*;
 
 /**
  * Main Window for the TwitterWatch Application 
@@ -37,9 +44,13 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 	
 	private JFrame frame;
 	private TweetsTab tweetsTab;
+	private TrendsTab trendsTab;
 	private UsersTab usersTab;
+	private StreamingTab streamingTab;
 
-	/**
+	
+
+    /**
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
@@ -121,14 +132,20 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		JPanel usersTabInstance = usersTab.getTab();
 		tabbedPane.addTab(" Users ", null, usersTabInstance, null);
 		
-		JPanel trendsTabInstance = new JPanel();
+
+		JPanel trendsTabInstance = trendsTab.getTab();
 		tabbedPane.addTab("Trends", null, trendsTabInstance, null);
-		
+
+
 		JPanel searchTabInstance = new JPanel();
 		tabbedPane.addTab("Search", null, searchTabInstance, null);
+
 		
 		JPanel maintenanceTabInstance = new JPanel();
 		tabbedPane.addTab(" Tools ", null, maintenanceTabInstance, null);
+		
+		JPanel streaming = streamingTab.getTab();
+        tabbedPane.addTab(" Streaming ", null, streaming, null);
 		
 	}
 
@@ -162,6 +179,16 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		this.tweetsTab = tweetsTab;
 	}
 
+
+	public TrendsTab getTrendsTab() {
+		return trendsTab;
+	}
+
+	public void setTrendsTab(TrendsTab trendsTab) {
+		this.trendsTab = trendsTab;
+	}	
+	
+
 	public UsersTab getUsersTab() {
 		return usersTab;
 	}
@@ -184,4 +211,11 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 	@Override
 	public void mouseReleased(MouseEvent arg0) {}	
 	
+	public StreamingTab getStreamingTab() {
+        return streamingTab;
+    }
+
+    public void setStreamingTab(StreamingTab streamingTab) {
+        this.streamingTab = streamingTab;
+    }
 }
