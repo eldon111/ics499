@@ -21,7 +21,6 @@ import twitter4j.Paging;
 import twitter4j.Query;
 import twitter4j.QueryResult;
 import twitter4j.Status;
-import twitter4j.Trend;
 import twitter4j.Trends;
 import twitter4j.Tweet;
 import twitter4j.Twitter;
@@ -125,41 +124,34 @@ public class TwitterManager {
 
 	}
 
-	
-	
 	public void requestLogin(String username, String password) {
 
 		twitter.setOAuthConsumer(username, password);
 	}
 
-	
-	
 	public List<Trends> dailyTrends() {
 		List<Trends> trendsList = null;
 		try {
 			trendsList = twitter.getDailyTrends();
 		} catch (TwitterException e) {
-			
+
 			e.printStackTrace();
 		}
-		
+
 		return trendsList;
-	
+
 	}
-	
-	
+
 	public List<Trends> weeklyTrends() {
 		List<Trends> trendsList = null;
 		try {
 			trendsList = twitter.getWeeklyTrends();
 		} catch (TwitterException e) {
-			
+
 			e.printStackTrace();
-		}		
+		}
 		return trendsList;
-	}	
-	
-	
+	}
 
 	public List<Status> getAllTweetsFrom(String tweeter) {
 
@@ -324,7 +316,6 @@ public class TwitterManager {
 		TwitterManager ar = new TwitterManager();
 
 		ar.dailyTrends();
-
 
 	}
 
