@@ -53,7 +53,7 @@
 		<property name="streamingTab" ref="streamingTab"/>
 	</bean>
 
-	<bean id="streamingTab" class="ics499.streamingApi.StreamingTab">
+	<bean id="streamingTab" class="ics499.swing.components.StreamingTab">
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	

@@ -1,9 +1,9 @@
-package ics499.streamingApi;
+package ics499.swing.components;
 
 import ics499.dataaccess.KeywordEntity;
 import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.UserEntity;
-import ics499.swing.components.TabFactory;
+import ics499.streamingApi.Streaming;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
