@@ -3,12 +3,14 @@ package ics499.filtering;
 import ics499.dataaccess.TweetEntity;
 
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 
 public class TweetFilterer {
@@ -49,9 +51,13 @@ public class TweetFilterer {
 	 * @param filterId
 	 */
 	public void removeFilter(int filterId) {
-		for (Filter filter : filterList) {
+		Iterator<Filter> iterator = filterList.iterator();
+		
+		while (iterator.hasNext()) {
+			Filter filter = iterator.next(); 
+			
 			if (filter.getFilterId() == filterId) {
-				filterList.remove(filter);
+				iterator.remove();
 			}
 		}
 	}
@@ -63,18 +69,22 @@ public class TweetFilterer {
 	@SuppressWarnings("unchecked")
 	public List<TweetEntity> getFilteredData() {
 		Session session = sessionFactory.getCurrentSession();
-		session.beginTransaction();
+		Transaction transaction = session.beginTransaction();
+		
 		Criteria crit = session.createCriteria(TweetEntity.class);
 		for (Filter filter : filterList) {
 			filter.addRestrictionTo(crit);
 		}
-		return crit.list();
+		
+		List<TweetEntity> results = crit.list();
+		transaction.commit();
+		return results;
 	}
 
 	@SuppressWarnings("unchecked")
 	public List<TweetEntity> getFilteredData(int pageNum, int resultsPerPage) {
 		Session session = sessionFactory.getCurrentSession();
-		session.beginTransaction();
+		Transaction transaction = session.beginTransaction();
 		Criteria crit = session.createCriteria(TweetEntity.class);
 		for (Filter filter : filterList) {
 			filter.addRestrictionTo(crit);
@@ -82,7 +92,10 @@ public class TweetFilterer {
 		crit.addOrder(Order.desc("date"));
 		crit.setFirstResult(pageNum);
 		crit.setMaxResults(resultsPerPage);
-		return crit.list();
+		
+		List<TweetEntity> results = crit.list();
+		transaction.commit();
+		return results;
 	}
 
 	/**

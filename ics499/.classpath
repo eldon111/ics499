@@ -25,6 +25,5 @@
 	<classpathentry kind="lib" path="lib/twitter4j-core-2.2.5.jar" sourcepath="lib/twitter4j-core-2.2.5-sources.jar"/>
 	<classpathentry kind="lib" path="lib/twitter4j-stream-2.2.5.jar"/>
 	<classpathentry kind="lib" path="lib/hibernate-jpa-2.0-api-1.0.1.Final.jar"/>
-	<classpathentry kind="lib" path="lib/swing-bits-0.5.0.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

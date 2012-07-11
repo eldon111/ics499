@@ -36,7 +36,7 @@
 	</bean>
 	
 	<bean id="tweetsTab" class="ics499.swing.components.TweetsTab">
-		<property name="tweetDAO" ref="tweetDAO" />
+		<property name="tweetFilterer" ref="tweetFilterer" />
 	</bean>
 	
 	<bean id="usersTab" class="ics499.swing.components.UsersTab">

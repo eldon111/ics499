@@ -3,12 +3,17 @@ package ics499.swing;
 import ics499.swing.components.TweetsTab;
 import ics499.swing.components.UsersTab;
 
+import java.awt.AWTEvent;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.FlowLayout;
+import java.awt.Point;
 import java.awt.Toolkit;
+import java.awt.event.AWTEventListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -28,7 +33,7 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
  * 
  * @author Ryan Brooks
  */
-public class ApplicationWindow {	
+public class ApplicationWindow implements AWTEventListener, MouseListener {	
 	
 	private JFrame frame;
 	private TweetsTab tweetsTab;
@@ -103,7 +108,10 @@ public class ApplicationWindow {
 		// Create main JTabbedPane to hold all tabs, add to frame
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
 		tabbedPane.setBorder(new LineBorder(new Color(51, 153, 255), 2));
+		tabbedPane.addMouseListener(this);
 		frame.getContentPane().add(tabbedPane, BorderLayout.CENTER);
+		
+		Toolkit.getDefaultToolkit().addAWTEventListener(this,  AWTEvent.MOUSE_EVENT_MASK);
 
 		
 		// Create Tabs and add them to JTabbedPane
@@ -124,6 +132,28 @@ public class ApplicationWindow {
 		
 	}
 
+	
+	@Override
+	public void eventDispatched(AWTEvent event) {
+		if(event instanceof MouseEvent){
+			MouseEvent e = (MouseEvent)event;
+			if(e.getID() == MouseEvent.MOUSE_CLICKED){
+				
+				Point clickPoint = e.getPoint();
+				if ( !tweetsTab.getHeaderRect().contains(clickPoint) ) {
+					tweetsTab.destroyPopup();
+				}
+			}
+		}		
+	}
+	
+	
+	@Override
+	public void mouseClicked(MouseEvent arg0) {
+		tweetsTab.destroyPopup();
+	}
+	
+	
 	public TweetsTab getTweetsTab() {
 		return tweetsTab;
 	}
@@ -139,5 +169,19 @@ public class ApplicationWindow {
 	public void setUsersTab(UsersTab usersTab) {
 		this.usersTab = usersTab;
 	}
+	
 
+	// UNUSED OVERIDDEN LISTENER METHODS
+	@Override
+	public void mouseEntered(MouseEvent arg0) {}
+
+	@Override
+	public void mouseExited(MouseEvent arg0) {}
+
+	@Override
+	public void mousePressed(MouseEvent arg0) {}
+
+	@Override
+	public void mouseReleased(MouseEvent arg0) {}	
+	
 }
