@@ -22,11 +22,11 @@ import javax.swing.JTable;
 import javax.swing.JTextArea;
 
 /**
- * Represents the Applications' Tweets Tab.  Note that this class does not extend JPanel,
- * but uses composition over inheritance to represent a tab.  A JPanel instance is
- * is accessed and returned via the getTab() method.  Also note that the instance is 
- * first wrapped in a Twitter Tab returned from the TabFactory.  Each tab in the 
- * Application should do the same.
+ * Represents the Applications' Tweets Tab. Note that this class does not extend
+ * JPanel, but uses composition over inheritance to represent a tab. A JPanel
+ * instance is is accessed and returned via the getTab() method. Also note that
+ * the instance is first wrapped in a Twitter Tab returned from the TabFactory.
+ * Each tab in the Application should do the same.
  * 
  * @author Ryan
  */
@@ -37,18 +37,19 @@ public class UsersTab implements ActionListener {
 	private TweetDAO tweetDAO;
 	
 	private TwitterManager tm;
-
+	
 	public JPanel getTab() {
+	
 		// Creation of tab happens here, instead of at construction to prevent
 		// eager instantiation when Spring initializes the Application
-
+		
 		if (this.tab != null) {
 			return this.tab;
 		}
 		
 		// For use in UI
 		SimpleDateFormat digitFormat = new SimpleDateFormat("MM/dd/yyyy");
-
+		
 		// Get Tweets to initialize JTable
 		List<UserEntity> users = tweetDAO.getUsers(0, 50);
 		
@@ -84,7 +85,7 @@ public class UsersTab implements ActionListener {
 		
 		// Set Table Model using Tweet data and column names
 		usersTable.setModel(new ListTableModel(rows, columnNames));
-
+		
 		// Set column preferences
 		usersTable.getColumnModel().getColumn(0).setPreferredWidth(100);
 		usersTable.getColumnModel().getColumn(0).setMaxWidth(100);
@@ -92,17 +93,17 @@ public class UsersTab implements ActionListener {
 		usersTable.getColumnModel().getColumn(1).setMaxWidth(150);
 		usersTable.getColumnModel().getColumn(2).setPreferredWidth(300);
 		usersTable.getColumnModel().getColumn(3).setPreferredWidth(300);
-		usersTable.getColumnModel().getColumn(3).setMaxWidth(300);
 		usersTable.getColumnModel().getColumn(4).setPreferredWidth(150);
 		usersTable.getColumnModel().getColumn(4).setMaxWidth(150);
 		
-		// Tweet ID column is added, then removed so that the data can stay in the TableModel,
+		// Tweet ID column is added, then removed so that the data can stay in
+		// the TableModel,
 		// while the column is removed from view.
 		// usersTable.getColumnModel().removeColumn(usersTable.getColumnModel().getColumn(0));
 		
 		// Initialize TextArea to show individual Tweet Info
 		JTextArea textArea;
-		if (rows.size() != 0){
+		if (rows.size() != 0) {
 			// DUMMY DATA for the time being
 			// textArea = new JTextArea(usersTable.getValueAt(0, 0) + "\n\n" +
 			// usersTable.getValueAt(0, 2) + "\n\n\n" +
@@ -122,18 +123,19 @@ public class UsersTab implements ActionListener {
 		
 		// Get a TwitterTab instance with our configured scrollpanes
 		this.tab = new TabFactory().newTwitterTab(TabFactory.HORIZONTAL,
-				tableScrollPane, textScrollPane, 0.85);
+				tableScrollPane, textScrollPane, 0.95);
 		
 		// Add Listeners to tab's buttons (must traverse the component tree)
 		Component[] tabComponents = tab.getComponents();
 		for (int i = 0; i < tabComponents.length; i++) {
 			if (tabComponents[i] instanceof Box) {
 				
-				Component[] boxComponents = ( (Box) tabComponents[i] ).getComponents(); 
+				Component[] boxComponents = ((Box) tabComponents[i])
+						.getComponents();
 				for (int j = 0; j < boxComponents.length; j++) {
 					if (boxComponents[j] instanceof JButton) {
 						
-						( (JButton) boxComponents[j] ).addActionListener(this);
+						((JButton) boxComponents[j]).addActionListener(this);
 					} else if (boxComponents[j] instanceof JLabel) {
 						// Add Listener to JLabel to change text
 					}
@@ -144,31 +146,33 @@ public class UsersTab implements ActionListener {
 		return this.tab;
 		
 	}
-
+	
 	@Override
 	public void actionPerformed(ActionEvent event) {
+	
 		JButton button = (JButton) event.getSource();
 		
 		// use event queue for UI update actions
-		if ( TabFactory.PREVIOUS_TEXT.equals( button.getText() ) ) {
+		if (TabFactory.PREVIOUS_TEXT.equals(button.getText())) {
 			// Get last 50 results from TweetDAO
 			// Update JLabel to say correct result set
-		} else if ( TabFactory.NEXT_TEXT.equals( button.getText() ) ) {
+		} else if (TabFactory.NEXT_TEXT.equals(button.getText())) {
 			// Get next 50 results from TweetDAO
 			// Update JLabel to say correct result set
-		} else if ( TabFactory.EXPORT_TEXT.equals( button.getText() ) ) {
+		} else if (TabFactory.EXPORT_TEXT.equals(button.getText())) {
 			// Export to CSV
 		}
 		
 	}
-
+	
 	public TweetDAO getTweetDAO() {
+	
 		return tweetDAO;
 	}
-
+	
 	public void setTweetDAO(TweetDAO tweetDAO) {
+	
 		this.tweetDAO = tweetDAO;
 	}
-
 	
 }
