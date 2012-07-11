@@ -1,28 +1,16 @@
 package ics499.swing;
 
-import ics499.swing.components.TrendsTab;
-import ics499.swing.components.TweetsTab;
-import ics499.swing.components.UsersTab;
+import ics499.streamingApi.*;
+import ics499.swing.components.*;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.EventQueue;
-import java.awt.FlowLayout;
-import java.awt.Toolkit;
+import java.awt.*;
 
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTabbedPane;
-import javax.swing.SwingConstants;
-import javax.swing.UIManager;
+import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
-import javax.swing.border.LineBorder;
+import javax.swing.border.*;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.*;
+import org.springframework.context.support.*;
 
 /**
  * Main Window for the TwitterWatch Application 
@@ -35,9 +23,11 @@ public class ApplicationWindow {
 	private TweetsTab tweetsTab;
 	private TrendsTab trendsTab;
 	private UsersTab usersTab;
+	private StreamingTab streamingTab;
 
+	
 
-	/**
+    /**
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
@@ -128,6 +118,9 @@ public class ApplicationWindow {
 		JPanel maintenanceTabInstance = new JPanel();
 		tabbedPane.addTab(" Tools ", null, maintenanceTabInstance, null);
 		
+		JPanel streaming = streamingTab.getTab();
+        tabbedPane.addTab(" Streaming ", null, streaming, null);
+		
 	}
 
 	public TweetsTab getTweetsTab() {
@@ -156,5 +149,11 @@ public class ApplicationWindow {
 		this.usersTab = usersTab;
 	}
 
+	public StreamingTab getStreamingTab() {
+        return streamingTab;
+    }
 
+    public void setStreamingTab(StreamingTab streamingTab) {
+        this.streamingTab = streamingTab;
+    }
 }
