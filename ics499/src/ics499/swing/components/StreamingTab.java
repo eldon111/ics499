@@ -24,7 +24,7 @@ public class StreamingTab {
 
 	private JPanel tab;
 	private TweetDAO tweetDAO;
-	private JComboBox<String> optionList;
+	private JComboBox optionList;
 	private JTextField textBox;
 	private JButton startStream;
 	private JButton endStream;
@@ -51,7 +51,7 @@ public class StreamingTab {
 		JPanel panel = new JPanel();
 
 		String[] options = { "User Name", "Keyword" };
-		optionList = new JComboBox<String>(options);
+		optionList = new JComboBox(options);
 		optionList.setSelectedIndex(0);
 
 		panel.add(optionList);
