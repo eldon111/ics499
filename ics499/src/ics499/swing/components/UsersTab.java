@@ -86,14 +86,14 @@ public class UsersTab implements ActionListener {
 		usersTable.setModel(new ListTableModel(rows, columnNames));
 
 		// Set column preferences
-		usersTable.getColumnModel().getColumn(0).setPreferredWidth(100);
-		usersTable.getColumnModel().getColumn(0).setMaxWidth(100);
-		usersTable.getColumnModel().getColumn(1).setPreferredWidth(150);
-		usersTable.getColumnModel().getColumn(1).setMaxWidth(150);
-		usersTable.getColumnModel().getColumn(2).setPreferredWidth(300);
-		usersTable.getColumnModel().getColumn(3).setPreferredWidth(300);
-		usersTable.getColumnModel().getColumn(3).setMaxWidth(300);
-		usersTable.getColumnModel().getColumn(4).setPreferredWidth(150);
+		usersTable.getColumnModel().getColumn(0).setPreferredWidth(150);
+		usersTable.getColumnModel().getColumn(0).setMaxWidth(150);
+		usersTable.getColumnModel().getColumn(1).setPreferredWidth(200);
+		// usersTable.getColumnModel().getColumn(1).setMaxWidth(200);
+		usersTable.getColumnModel().getColumn(2).setPreferredWidth(400);
+		usersTable.getColumnModel().getColumn(3).setPreferredWidth(400);
+		usersTable.getColumnModel().getColumn(3).setMaxWidth(400);
+		// usersTable.getColumnModel().getColumn(4).setPreferredWidth(150);
 		usersTable.getColumnModel().getColumn(4).setMaxWidth(150);
 
 		// Tweet ID column is added, then removed so that the data can stay in
@@ -123,7 +123,7 @@ public class UsersTab implements ActionListener {
 
 		// Get a TwitterTab instance with our configured scrollpanes
 		this.tab = new TabFactory().newUserTab(TabFactory.HORIZONTAL,
-				tableScrollPane, textScrollPane, 0d);
+				tableScrollPane, textScrollPane, .2);
 
 		// Add Listeners to tab's buttons (must traverse the component tree)
 		Component[] tabComponents = tab.getComponents();

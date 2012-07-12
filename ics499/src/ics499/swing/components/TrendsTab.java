@@ -34,13 +34,16 @@ public class TrendsTab {
 
 		// Create 2-D List for Table Data Model
 		ArrayList<List> rows = new ArrayList<List>();
-		for (Trends t : tweets) {
-			for (Trend trend : t.getTrends()) {
-				ArrayList<Object> entityData = new ArrayList<Object>();
-				entityData.add(trend.getName());
-				rows.add(entityData);
+
+		if (tweets != null) {
+			for (Trends t : tweets) {
+				for (Trend trend : t.getTrends()) {
+					ArrayList<Object> entityData = new ArrayList<Object>();
+					entityData.add(trend.getName());
+					rows.add(entityData);
+				}
+				break;
 			}
-			break;
 		}
 
 		// List of column names to pass to Table Model
@@ -62,13 +65,16 @@ public class TrendsTab {
 
 		// Create 2-D List for Table Data Model
 		ArrayList<List> rows1 = new ArrayList<List>();
-		for (Trends t : tweets1) {
-			for (Trend trend : t.getTrends()) {
-				ArrayList<Object> entityData = new ArrayList<Object>();
-				entityData.add(trend.getName());
-				rows1.add(entityData);
+
+		if (tweets1 != null) {
+			for (Trends t : tweets1) {
+				for (Trend trend : t.getTrends()) {
+					ArrayList<Object> entityData = new ArrayList<Object>();
+					entityData.add(trend.getName());
+					rows1.add(entityData);
+				}
+				break;
 			}
-			break;
 		}
 
 		// List of column names to pass to Table Model
