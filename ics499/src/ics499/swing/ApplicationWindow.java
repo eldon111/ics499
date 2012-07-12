@@ -47,6 +47,7 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 	private TrendsTab trendsTab;
 	private UsersTab usersTab;
 	private StreamingTab streamingTab;
+	private SearchTab searchTab;
 
 	
 
@@ -137,7 +138,7 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		tabbedPane.addTab("Trends", null, trendsTabInstance, null);
 
 
-		JPanel searchTabInstance = new JPanel();
+		JPanel searchTabInstance = searchTab.getTab();
 		tabbedPane.addTab("Search", null, searchTabInstance, null);
 
 		
@@ -218,4 +219,12 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
     public void setStreamingTab(StreamingTab streamingTab) {
         this.streamingTab = streamingTab;
     }
+
+	public SearchTab getSearchTab() {
+		return searchTab;
+	}
+
+	public void setSearchTab(SearchTab searchTab) {
+		this.searchTab = searchTab;
+	}
 }

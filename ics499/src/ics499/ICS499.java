@@ -1,9 +1,12 @@
 package ics499;
 
 import ics499.dataaccess.TweetEntity;
+import ics499.export.TwitterFileWriter;
 import ics499.filtering.DateFilter;
 import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
+
+
 
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -48,6 +51,8 @@ public class ICS499 implements ActionListener {
 
 	TwitterManager tm;
 	TweetFilterer tf;
+	TwitterFileWriter tfw;
+	
 
 	/**
 	 * @param args
@@ -81,6 +86,8 @@ public class ICS499 implements ActionListener {
 
 		tm = (TwitterManager) context.getBean("twitterManager");
 		tf = (TweetFilterer) context.getBean("tweetFilterer");
+		tfw = (TwitterFileWriter) context.getBean("twitterFileWriter");
+		
 
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -186,8 +193,12 @@ public class ICS499 implements ActionListener {
 		}
 
 		if (e.getSource() == btnExport) {
+			String sqlQuery = tf.getSQLQuery();
+			tfw.ExportToCSV("C:\\Users\\atpark\\git\\test.csv", sqlQuery);
+
 			// TwitterFileWriter
 			// .ExportAllToCSV("C:\\Users\\atpark\\git\\test.csv");
+
 		}
 	}
 
