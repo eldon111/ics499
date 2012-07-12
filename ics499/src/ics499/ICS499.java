@@ -1,7 +1,6 @@
 package ics499;
 
 import ics499.dataaccess.TweetEntity;
-import ics499.export.TwitterFileWriter;
 import ics499.filtering.DateFilter;
 import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
@@ -31,7 +30,7 @@ import twitter4j.Status;
 import twitter4j.TwitterException;
 
 public class ICS499 implements ActionListener {
-	
+
 	JFrame frame;
 	JButton button;
 	JButton btnOldTweets;
@@ -42,31 +41,35 @@ public class ICS499 implements ActionListener {
 	JTextArea area;
 	JScrollPane scroll;
 	JCheckBox checkbox;
-	
+
 	JTextField txtUsername;
 	JTextField txtPassword;
 	JButton btnLogin;
-	
+
 	TwitterManager tm;
 	TweetFilterer tf;
+<<<<<<< HEAD
 	TwitterFileWriter tfw;
 	
+=======
+
+>>>>>>> branch 'master' of http://bitbucket.org/eldon111/ics499
 	/**
 	 * @param args
 	 * @throws TwitterException
 	 * 
 	 */
 	public static void main(String[] args) {
-	
+
 		(new ICS499()).run();
 	}
-	
+
 	public ICS499() {
-	
+
 	}
-	
+
 	public void run() {
-	
+
 		try {
 			for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
 				if ("Nimbus".equals(info.getName())) {
@@ -80,63 +83,67 @@ public class ICS499 implements ActionListener {
 		}
 		ApplicationContext context = new ClassPathXmlApplicationContext(
 				"ics499/application-context.xml");
-		
+
 		tm = (TwitterManager) context.getBean("twitterManager");
 		tf = (TweetFilterer) context.getBean("tweetFilterer");
+<<<<<<< HEAD
 		tfw = (TwitterFileWriter) context.getBean("twitterFileWriter");
 		
+=======
+
+>>>>>>> branch 'master' of http://bitbucket.org/eldon111/ics499
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setSize(800, 500);
 		frame.setLocationRelativeTo(null);
 		frame.setLayout(new FlowLayout());
 		frame.setResizable(false);
-		
+
 		btnExport = new JButton("Export to CSV");
 		btnExport.addActionListener(this);
 		frame.add(btnExport);
-		
+
 		button = new JButton("Search API");
 		button.addActionListener(this);
 		frame.add(button);
-		
+
 		text2 = new JTextField("#conan");
 		frame.add(text2);
-		
+
 		checkbox = new JCheckBox("English only");
 		frame.add(checkbox);
-		
+
 		btnOldTweets = new JButton("Get Tweet history for: ");
 		btnOldTweets.addActionListener(this);
 		frame.add(btnOldTweets);
-		
+
 		text = new JTextField("nathanfillion");
 		frame.add(text);
-		
+
 		txtUsername = new JTextField("username");
 		frame.add(txtUsername);
-		
+
 		txtPassword = new JPasswordField("password");
 		frame.add(txtPassword);
-		
+
 		btnLogin = new JButton("Login");
 		btnLogin.addActionListener(this);
 		frame.add(btnLogin);
-		
+
 		area = new JTextArea();
 		scroll = new JScrollPane(area);
 		scroll.setPreferredSize(new Dimension(750, 400));
 		frame.add(scroll);
-		
+
 		frame.setVisible(true);
-		
+
 		try {
 			// tm.printTweets();
-			
+
 			System.out.println("==================================");
-			
+
 			SimpleDateFormat ft = new SimpleDateFormat("yyyy-MM-dd");
-			
+
 			tf.clearFilters();
 			tf.addFilter(new TextFilter("cOnSerVatiVe", false));
 			tf.addFilter(new TextFilter("liberal", false));
@@ -148,11 +155,11 @@ public class ICS499 implements ActionListener {
 					.parse("2012-06-30")));
 			// tf.addFilter(new DateFilter(ft.parse("2012-06-14"), ft
 			// .parse("2012-06-30")));
-			
+
 			List<TweetEntity> l = tf.getFilteredData(0, 50);
-			
+
 			System.out.println(tf.getSQLQuery());
-			
+
 			for (TweetEntity e : l) {
 				System.out.println(e.getDate() + " - "
 						+ e.getUserId().getUsername() + " : " + e.getText());
@@ -162,19 +169,19 @@ public class ICS499 implements ActionListener {
 			e.printStackTrace();
 		}
 	}
-	
+
 	@Override
 	public void actionPerformed(ActionEvent e) {
-	
+
 		if (e.getSource() == btnLogin) {
 			tm.requestLogin(txtUsername.getText(), txtPassword.getText());
 		}
-		
+
 		if (e.getSource() == button) {
 			area.setText(tm.searchApi(text2.getText(), checkbox.isSelected()));
 			// area.setText(tm.getTweetsAsString());
 		}
-		
+
 		if (e.getSource() == btnOldTweets) {
 			List<Status> list = tm.getAllTweetsFrom(text.getText());
 			String s = "";
@@ -183,15 +190,20 @@ public class ICS499 implements ActionListener {
 				s += i++ + "\t" + status.getCreatedAt().toString() + "\t"
 						+ status.getText() + "\n";
 			}
-			
+
 			area.setText(s);
 			// area.setText(tm.getOldTweetsAsString(text.getText(), 1, 200));
 		}
-		
+
 		if (e.getSource() == btnExport) {
+<<<<<<< HEAD
 			String sqlQuery = tf.getSQLQuery();
 			tfw.ExportToCSV("C:\\Users\\atpark\\git\\test.csv", sqlQuery);
+=======
+			// TwitterFileWriter
+			// .ExportAllToCSV("C:\\Users\\atpark\\git\\test.csv");
+>>>>>>> branch 'master' of http://bitbucket.org/eldon111/ics499
 		}
 	}
-	
+
 }
