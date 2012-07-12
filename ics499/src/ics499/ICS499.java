@@ -49,6 +49,7 @@ public class ICS499 implements ActionListener {
 	
 	TwitterManager tm;
 	TweetFilterer tf;
+	TwitterFileWriter tfw;
 	
 	/**
 	 * @param args
@@ -82,6 +83,7 @@ public class ICS499 implements ActionListener {
 		
 		tm = (TwitterManager) context.getBean("twitterManager");
 		tf = (TweetFilterer) context.getBean("tweetFilterer");
+		tfw = (TwitterFileWriter) context.getBean("twitterFileWriter");
 		
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -187,8 +189,8 @@ public class ICS499 implements ActionListener {
 		}
 		
 		if (e.getSource() == btnExport) {
-			TwitterFileWriter
-					.ExportAllToCSV("C:\\Users\\atpark\\git\\test.csv");
+			String sqlQuery = tf.getSQLQuery();
+			tfw.ExportToCSV("C:\\Users\\atpark\\git\\test.csv", sqlQuery);
 		}
 	}
 	

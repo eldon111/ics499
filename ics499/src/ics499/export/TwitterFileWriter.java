@@ -32,20 +32,20 @@ public class TwitterFileWriter {
 		
 		Transaction transaction = currentSession.beginTransaction();
 		
-		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_TABLE (null, 'TWEETS' , '/home/eldon/test.csv', null, null, null)";
+		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_TABLE (null, 'TWEETS' , '"+fileName+"', null, null, null)";
 		Query exportQuery = currentSession.createSQLQuery(queryStatement);
 		exportQuery.executeUpdate();
 		
 		transaction.commit();
 	}
 	
-	public void ExportToCSV(String fileName, String hqlQuery) {
+	public void ExportToCSV(String fileName, String sqlQuery) {
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Transaction transaction = currentSession.beginTransaction();
 		
 		
-		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_QUERY ('"+hqlQuery+"', 'TWEETS' , '"+fileName+"', null, null, null)";
+		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_QUERY ('"+sqlQuery+"', '"+fileName+"', null, null, null)";
 		Query exportQuery = currentSession.createSQLQuery(queryStatement);
 		exportQuery.executeUpdate();
 		
