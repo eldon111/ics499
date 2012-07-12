@@ -1,36 +1,22 @@
 package ics499;
 
-import ics499.dataaccess.TweetEntity;
-import ics499.export.TwitterFileWriter;
-import ics499.filtering.DateFilter;
-import ics499.filtering.TextFilter;
-import ics499.filtering.TweetFilterer;
+import ics499.dataaccess.*;
+import ics499.export.*;
+import ics499.filtering.*;
 
-
-
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.text.SimpleDateFormat;
+import java.awt.*;
+import java.awt.event.*;
+import java.io.*;
+import java.text.*;
 import java.util.List;
 
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPasswordField;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.UIManager;
+import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.*;
+import org.springframework.context.support.*;
 
-import twitter4j.Status;
-import twitter4j.TwitterException;
+import twitter4j.*;
 
 public class ICS499 implements ActionListener {
 
@@ -44,6 +30,7 @@ public class ICS499 implements ActionListener {
 	JTextArea area;
 	JScrollPane scroll;
 	JCheckBox checkbox;
+	JFileChooser fc;
 
 	JTextField txtUsername;
 	JTextField txtPassword;
@@ -88,6 +75,8 @@ public class ICS499 implements ActionListener {
 		tf = (TweetFilterer) context.getBean("tweetFilterer");
 		tfw = (TwitterFileWriter) context.getBean("twitterFileWriter");
 		
+		fc = new JFileChooser();
+		fc.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
 
 		frame = new JFrame();
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -193,11 +182,25 @@ public class ICS499 implements ActionListener {
 		}
 
 		if (e.getSource() == btnExport) {
-			String sqlQuery = tf.getSQLQuery();
-			tfw.ExportToCSV("C:\\Users\\atpark\\git\\test.csv", sqlQuery);
+            int returnVal = fc.showOpenDialog(null);
+            String filePath = null;
 
-			// TwitterFileWriter
-			// .ExportAllToCSV("C:\\Users\\atpark\\git\\test.csv");
+            if (returnVal == JFileChooser.APPROVE_OPTION) {
+                File file = fc.getSelectedFile();
+                filePath = file.getPath();
+                //This is where a real application would open the file.
+                //log.append("Opening: " + file.getName() + "." + newline);
+            } else {
+                //log.append("Open command cancelled by user." + newline);
+            }
+            System.out.println(filePath);
+            tfw.ExportAllToCSV(filePath);
+
+			//String sqlQuery = tf.getSQLQuery();
+			//tfw.ExportToCSV("H:\\test.csv", sqlQuery);
+
+
+			//tfw.ExportAllToCSV("H:\\test.csv");
 
 		}
 	}

@@ -1,46 +1,20 @@
 package ics499.swing.components;
 
-import ics499.dataaccess.TweetEntity;
-import ics499.dataaccess.UserEntity;
-import ics499.filtering.TextFilter;
-import ics499.filtering.TweetFilterer;
-import ics499.swing.tablemodel.ListTableModel;
+import ics499.dataaccess.*;
+import ics499.filtering.*;
+import ics499.swing.tablemodel.*;
 
-import java.awt.Component;
-import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Image;
-import java.awt.Point;
-import java.awt.Rectangle;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.net.URL;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.awt.*;
+import java.awt.event.*;
+import java.net.*;
+import java.text.*;
+import java.util.*;
 import java.util.List;
-import java.util.Map;
 
-import javax.imageio.ImageIO;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.ListSelectionModel;
-import javax.swing.Popup;
-import javax.swing.PopupFactory;
-import javax.swing.SwingUtilities;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-import javax.swing.table.JTableHeader;
+import javax.imageio.*;
+import javax.swing.*;
+import javax.swing.event.*;
+import javax.swing.table.*;
 
 /**
  * Represents the Applications' Tweets Tab.  Note that this class does not extend JPanel,
@@ -269,6 +243,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 			
 		} else if ( TabFactory.EXPORT_TEXT.equals( button.getText() ) ) {
 			// Export to CSV
+		    
 		}
 		
 	}
