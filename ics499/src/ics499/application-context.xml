@@ -61,4 +61,9 @@
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
 	
+	<bean id="twitterFileWriter" class="ics499.export.TwitterFileWriter">
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+	
+	
 </beans>
