@@ -98,7 +98,7 @@ public class TabFactory {
 		horizontalBoxSouth.add(rigidAreaSouthBox);
 		tab.add(horizontalBoxSouth, BorderLayout.SOUTH);
 
-		JLabel recordCountLabel = new JLabel("Showing 1 - 50  of  128");
+		JLabel recordCountLabel = new JLabel("");
 		recordCountLabel.setAlignmentY(0.8f);
 		recordCountLabel.setVerticalAlignment(SwingConstants.TOP);
 		horizontalBoxSouth.add(recordCountLabel);

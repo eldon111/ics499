@@ -1,6 +1,5 @@
 package ics499.swing.components;
 
-import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 import ics499.filtering.TextFilter;
@@ -30,13 +29,11 @@ import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.Popup;
 import javax.swing.PopupFactory;
@@ -64,6 +61,10 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 	private int textFilterId;
 	
 	private Popup popup;
+	private int firstResult = 1;
+	private int previousFirstResult = -1;
+	private static final int PAGING_INCREMENT = 50;
+	private JLabel pageLabel;
 	
 //	UNCOMMENT WHEN OTHER FILTERS ARE READY
 
@@ -111,7 +112,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		
 
 		// Get Tweets to initialize JTable
-		List<TweetEntity> tweets = tweetFilterer.getFilteredData(0, 50);
+		List<TweetEntity> tweets = tweetFilterer.getFilteredData(0, PAGING_INCREMENT);
 		
 		// Initialize tweetCache and create a 2-D List for Table Data Model
 		@SuppressWarnings("rawtypes")
@@ -219,6 +220,9 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 						( (JButton) boxComponents[j] ).addActionListener(this);
 					} else if (boxComponents[j] instanceof JLabel) {
 						// Add Listener to JLabel to change text
+						this.pageLabel = (JLabel)boxComponents[j];
+						String pageLabelText = this.formatPageLabelText();
+						this.pageLabel.setText(pageLabelText);
 					} 
 				}
 			}
@@ -236,14 +240,39 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		if ( TabFactory.PREVIOUS_TEXT.equals( button.getText() ) ) {
 			// Get last 50 results from TweetDAO
 			// Update JLabel to say correct result set
+			if (this.firstResult <= 1) {
+				return;
+			}
+			this.firstResult = this.firstResult - PAGING_INCREMENT;
+			
+			List<TweetEntity> tweets = tweetFilterer.getFilteredData(this.firstResult - 1, PAGING_INCREMENT);
+			populateModel(tweets);
+			String pageLabelText = this.formatPageLabelText();
+			this.pageLabel.setText(pageLabelText);
+			
+			
 		} else if ( TabFactory.NEXT_TEXT.equals( button.getText() ) ) {
 			// Get next 50 results from TweetDAO
 			// Update JLabel to say correct result set
+			
+			this.firstResult = this.firstResult + PAGING_INCREMENT;
+			
+			List<TweetEntity> tweets = tweetFilterer.getFilteredData(this.firstResult - 1, PAGING_INCREMENT);
+			if (tweets.size() == 0) {
+				this.firstResult = this.firstResult - PAGING_INCREMENT;
+				return;
+			}
+			
+			populateModel(tweets);			
+			String pageLabelText = this.formatPageLabelText();
+			this.pageLabel.setText(pageLabelText);
+			
 		} else if ( TabFactory.EXPORT_TEXT.equals( button.getText() ) ) {
 			// Export to CSV
 		}
 		
 	}
+
 
 	@Override
 	public void valueChanged(ListSelectionEvent event) {
@@ -331,29 +360,49 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		
 		if (e.getKeyCode() ==  KeyEvent.VK_ENTER) {
 			
+			// TODO DETERMINE WHICH TEXT FIELD IS BEING FILTERED BEFORE GETTING COLUMN
 			int columnIndex = usersTable.convertColumnIndexToView(TEXT_INDEX);
 			ColumnHeaderRenderer renderer = (ColumnHeaderRenderer)usersTable.getColumnModel().getColumn(columnIndex).getHeaderRenderer();
 			ListTableModel model = (ListTableModel) this.usersTable.getModel();
 			
 			if (model.getRowCount() > 0) {
-				model.removeRowRange(0, tweetCache.size() - 1);
+				model.removeRowRange(0, model.getRowCount() - 1);
 			}
-			tweetCache.clear();
 			
 			if (e.getSource().equals(this.textTextField)) {
+				List<TweetEntity> tweets;
 				
 				if (this.textTextField.getText().isEmpty()) {
 					
 					tweetFilterer.removeFilter(this.textFilterId);
 					renderer.setFiltered(false);
+					
+					if (this.previousFirstResult != -1) {
+						this.firstResult = previousFirstResult;
+						this.previousFirstResult = -1;
+					}
+
+					tweets = tweetFilterer.getFilteredData(this.firstResult - 1, PAGING_INCREMENT);
+					populateModel(tweets);
+
+					String labelText = this.formatPageLabelText();
+					this.pageLabel.setText(labelText);
+
 				} else {
 				
 					this.textFilterId = tweetFilterer.addFilter(new TextFilter(this.textTextField.getText()));
 					renderer.setFiltered(true);
+					
+					this.previousFirstResult = this.firstResult;
+					this.firstResult = 1;
+					
+					tweets = tweetFilterer.getFilteredData(0, PAGING_INCREMENT);
+					populateModel(tweets);
+					
+					String labelText = this.formatPageLabelText();
+					this.pageLabel.setText(labelText);
 				}
 			}
-			List<TweetEntity> tweets = tweetFilterer.getFilteredData(0, 50);
-			populateModel(tweets);
 			
 			this.destroyPopup();
 		}
@@ -392,6 +441,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 	 * @param tweets a list of Tweets to use as data
 	 */
 	private void populateModel(List<TweetEntity> tweets) {
+		tweetCache.clear();
 		
 		@SuppressWarnings("rawtypes")
 		ArrayList<List> rows = new ArrayList<List>();
@@ -410,6 +460,11 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		}
 		
 		ListTableModel model = (ListTableModel)usersTable.getModel();
+		 
+		if (model.getRowCount() > 0){
+			model.removeRowRange(0, model.getRowCount() - 1);
+		}
+		
 		model.insertRows(0, rows);
 	}
 	
@@ -423,6 +478,17 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 	private String formatText(TweetEntity tweet) {
 		UserEntity user = tweet.getUserId();
 		return "               " + user.getRealName() + "\n               @" + user.getUsername() + "\n\n\n" + tweet.getText() + "\n\n\n" + digitFormat.format(tweet.getDate());
+	}
+	
+	
+	private String formatPageLabelText() {
+		int numOfTweetsShowing = this.tweetCache.size();
+		return "Showing " + this.firstResult + " - " + (this.firstResult + numOfTweetsShowing - 1) + "  of  " + this.getTweetCount();
+	}
+	
+	private int getTweetCount() {
+		// TODO GET REAL COUNT FROM DB
+		return 128;
 	}
 	
 	
