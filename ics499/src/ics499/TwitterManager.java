@@ -106,8 +106,13 @@ public class TwitterManager {
 		return result.getTweets().size();
 	}
 
-	public void queryResult() {
-
+	public QueryResult queryResult(String searchStatement) {
+		
+		query = new Query(searchStatement);
+		
+		query.setPage(3);
+		query.setRpp(200);
+		
 		QueryResult result = null;
 		try {
 			result = twitter.search(query);
@@ -120,7 +125,7 @@ public class TwitterManager {
 			// return tweet.getText();
 		}
 
-		// return null;
+		return result;
 
 	}
 
@@ -315,7 +320,7 @@ public class TwitterManager {
 
 		TwitterManager ar = new TwitterManager();
 
-		ar.dailyTrends();
+		ar.queryResult("obama");
 
 	}
 

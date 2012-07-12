@@ -97,7 +97,7 @@ public class TrendsTab {
 		JScrollPane textScrollPane = new JScrollPane(usersTable);
 
 		// Get a TwitterTab instance with our configured scrollpanes
-		this.tab = new TabFactory().newTrendsTab(TabFactory.HORIZONTAL,
+		this.tab = new TabFactory().newTrendsTab(
 				tableScrollPane, textScrollPane);
 
 		return this.tab;

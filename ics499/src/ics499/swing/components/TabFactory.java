@@ -6,6 +6,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.Box;
 import javax.swing.ImageIcon;
@@ -15,6 +17,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
+import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
@@ -260,7 +263,7 @@ public class TabFactory {
 		return tab;
 	}
 
-	public JPanel newTrendsTab(int orientation, JComponent firstPanel,
+	public JPanel newTrendsTab( JComponent firstPanel,
 			JComponent secondPanel) {
 		if (!(firstPanel instanceof JPanel)
 				&& !(firstPanel instanceof JScrollPane)
@@ -326,5 +329,67 @@ public class TabFactory {
 
 		return tab;
 	}
+	
+	public JPanel newSearchTab( JComponent firstPanel,JButton enter,JTextField textBox) {
+		if (!(firstPanel instanceof JPanel)
+				&& !(firstPanel instanceof JScrollPane)	) {
+
+			throw new RuntimeException(
+					"Twitter Tabs may only be instantiated with JTable or JScrollPane instances");
+		}
+
+		// Main Tab to return
+		JPanel tab = new JPanel();
+
+		// SET TAB PROPERTIES
+		tab.setBorder(new LineBorder(new Color(51, 153, 255)));
+		tab.setLayout(new BorderLayout(0, 0));
+
+		tab.add(firstPanel);
+		
+		// padding on East and West
+		Component rigidAreaEast = Box.createRigidArea(new Dimension(8, 20));
+		tab.add(rigidAreaEast, BorderLayout.EAST);
+
+		Component rigidAreaWest = Box.createRigidArea(new Dimension(8, 20));
+		tab.add(rigidAreaWest, BorderLayout.WEST);		
+
+		// North Horizontal Box to hold export button
+		Box horizontalBoxNorth = Box.createHorizontalBox();
+		tab.add(horizontalBoxNorth, BorderLayout.NORTH);
+
+		Component rigidAreaNorthBox = Box
+				.createRigidArea(new Dimension(10, 25));
+		horizontalBoxNorth.add(rigidAreaNorthBox);
+
+		Component horizontalGlueNorthBox = Box.createHorizontalGlue();
+		horizontalBoxNorth.add(horizontalGlueNorthBox);
+		
+		horizontalBoxNorth.add(textBox);
+		horizontalBoxNorth.add(enter);
+		
+		Component rigidAreaNorthBox_2 = Box.createRigidArea(new Dimension(650,
+				30));
+		horizontalBoxNorth.add(rigidAreaNorthBox_2);
+
+		// south horizontal box to hold pagination buttons
+		Box horizontalBoxSouth = Box.createHorizontalBox();
+		horizontalBoxSouth.setPreferredSize(new Dimension(0, 40));
+
+		Component rigidAreaSouthBox = Box
+				.createRigidArea(new Dimension(13, 20));
+		horizontalBoxSouth.add(rigidAreaSouthBox);
+		tab.add(horizontalBoxSouth, BorderLayout.SOUTH);
+
+		Component horizontalGlueSouthBox = Box.createHorizontalGlue();
+		horizontalBoxSouth.add(horizontalGlueSouthBox);
+
+		Component rigidAreaSouthBox_2 = Box.createRigidArea(new Dimension(10,
+				20));
+		horizontalBoxSouth.add(rigidAreaSouthBox_2);
+
+		return tab;
+	}
+
 
 }
