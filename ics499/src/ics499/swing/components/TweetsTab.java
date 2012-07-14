@@ -177,7 +177,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		
 		// Put Table and TextArea in a ScrollPane
 		JScrollPane tableScrollPane = new JScrollPane(usersTable);
-		tableScrollPane.setMinimumSize(new Dimension(785, 100));
+		tableScrollPane.setPreferredSize(new Dimension(480, 100));
 
 		JScrollPane textScrollPane = new JScrollPane(tweetTextArea);
 		

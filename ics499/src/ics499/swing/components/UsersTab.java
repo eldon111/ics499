@@ -155,12 +155,12 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 
 		// Put Table and TextArea in a ScrollPane
 		JScrollPane tableScrollPane = new JScrollPane(usersTable);
-		tableScrollPane.setMinimumSize(new Dimension(785, 100));
+		tableScrollPane.setPreferredSize(new Dimension(775, 100));
 		JScrollPane textScrollPane = new JScrollPane(userTextArea);
 
 		// Get a TwitterTab instance with our configured scrollpanes
 		this.tab = new TabFactory().newUserTab(TabFactory.HORIZONTAL,
-				tableScrollPane, textScrollPane, .2);
+				tableScrollPane, textScrollPane, .7);
 
 		// Add Listeners to tab's buttons (must traverse the component tree)
 		Component[] tabComponents = tab.getComponents();
