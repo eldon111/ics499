@@ -1,5 +1,6 @@
 package ics499.dataaccess;
 
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -11,6 +12,9 @@ public class UserEntity {
 	private Set<TweetEntity> tweets;
 	private boolean isTracked = false;
 	private String profileImageURL;
+	private String description;
+	private Date created;
+
 
 	public long getUserId() {
 		return userId;
@@ -64,5 +68,21 @@ public class UserEntity {
 
 	public void setProfileImageURL(String profileImageURL) {
 		this.profileImageURL = profileImageURL;
+	}
+	
+	public String getDescription() {
+		return description;
+	}
+	
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public Date getCreated() {
+		return created;
+	}
+
+	public void setCreated(Date created) {
+		this.created = created;
 	}
 }
