@@ -48,7 +48,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 //	private SearchTextField retweetTextField = new SearchTextField();
 //	private SearchTextField dateTextField = new SearchTextField();
 	
-	private Map<String, TweetEntity> tweetCache = new HashMap<String, TweetEntity>();
+	private Map<Long, TweetEntity> tweetCache = new HashMap<Long, TweetEntity>();
 
 	// For use in UI
 	private SimpleDateFormat digitFormat = new SimpleDateFormat("MM/dd/yyyy");
@@ -92,7 +92,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		@SuppressWarnings("rawtypes")
 		ArrayList<List> rows = new ArrayList<List>();
 		for (TweetEntity t : tweets) {
-			tweetCache.put(t.getUserId().getUsername(), t);
+			tweetCache.put(t.getTweetId(), t);
 			
 			ArrayList<Object> entityData = new ArrayList<Object>();
 			entityData.add(t.getTweetId());
@@ -177,6 +177,8 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		
 		// Put Table and TextArea in a ScrollPane
 		JScrollPane tableScrollPane = new JScrollPane(usersTable);
+		tableScrollPane.setPreferredSize(new Dimension(480, 100));
+
 		JScrollPane textScrollPane = new JScrollPane(tweetTextArea);
 		
 		// Get a TwitterTab instance with our configured scrollpanes
@@ -257,8 +259,8 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 			return;
 		}
 		
-		String username = (String) usersTable.getModel().getValueAt(rowIndex, USERNAME_INDEX);
-		TweetEntity tweet = this.tweetCache.get(username);
+		Long tweetId = (Long) usersTable.getModel().getValueAt(rowIndex, TWEET_ID_INDEX);
+		TweetEntity tweet = this.tweetCache.get(tweetId);
 		
 		String userImageURL = tweet.getUserId().getProfileImageURL();
 		try {
@@ -421,7 +423,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		@SuppressWarnings("rawtypes")
 		ArrayList<List> rows = new ArrayList<List>();
 		for (TweetEntity t : tweets) {
-			tweetCache.put(t.getUserId().getUsername(), t);
+			tweetCache.put(t.getTweetId(), t);
 			
 			ArrayList<Object> entityData = new ArrayList<Object>();
 			entityData.add(t.getTweetId());

@@ -171,7 +171,7 @@ public class TabFactory {
 		tab.add(horizontalBoxNorth, BorderLayout.NORTH);
 
 		Component rigidAreaNorthBox = Box
-				.createRigidArea(new Dimension(14, 20));
+				.createRigidArea(new Dimension(10, 20));
 		horizontalBoxNorth.add(rigidAreaNorthBox);
 
 		Component horizontalGlueNorthBox = Box.createHorizontalGlue();

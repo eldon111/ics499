@@ -2,17 +2,26 @@ package ics499.swing.components;
 
 import ics499.TwitterManager;
 import ics499.dataaccess.TweetDAO;
+import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 import ics499.swing.tablemodel.ListTableModel;
 
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -20,6 +29,9 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 /**
  * Represents the Applications' Tweets Tab.  Note that this class does not extend JPanel,
@@ -30,9 +42,27 @@ import javax.swing.JTextArea;
  * 
  * @author Ryan
  */
-public class UsersTab implements ActionListener {
+public class UsersTab implements ActionListener, ListSelectionListener {
 
 	private JPanel tab;
+	
+	private JTable usersTable; 
+	
+	private Image userImage;
+	
+	@SuppressWarnings("serial")
+	private JTextArea userTextArea = new JTextArea() {
+		public void paintComponent(Graphics g) {
+			super.paintComponent(g);
+			if (userImage != null) {
+				g.drawImage(userImage, 8, 8, this);
+			}
+		}
+	};
+	
+	SimpleDateFormat digitFormat = new SimpleDateFormat("MM/dd/yyyy");
+	
+	private Map<Long, UserEntity> userCache = new HashMap<Long, UserEntity>();
 
 	private TweetDAO tweetDAO;
 
@@ -46,9 +76,6 @@ public class UsersTab implements ActionListener {
 			return this.tab;
 		}
 
-		// For use in UI
-		SimpleDateFormat digitFormat = new SimpleDateFormat("MM/dd/yyyy");
-
 		// Get Tweets to initialize JTable
 		List<UserEntity> users = tweetDAO.getUsers(0, 50);
 
@@ -56,6 +83,8 @@ public class UsersTab implements ActionListener {
 		@SuppressWarnings("rawtypes")
 		ArrayList<List> rows = new ArrayList<List>();
 		for (UserEntity u : users) {
+			userCache.put(u.getUserId(), u);
+			
 			ArrayList<Object> entityData = new ArrayList<Object>();
 			entityData.add(u.getProfileImageURL());
 			entityData.add(u.getUserId());
@@ -75,12 +104,21 @@ public class UsersTab implements ActionListener {
 		columnNames.add("IsTracked");
 
 		// Create Tweets Table
-		JTable usersTable = new JTable();
+		usersTable = new JTable() {
+			
+			@Override
+			public boolean isCellEditable(int rowIndex, int colIndex) {
+				return false;
+			}
+		};
+		
 		usersTable.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		usersTable.setRowHeight(23);
 		usersTable.setShowGrid(false);
 		usersTable.setShowVerticalLines(true);
 		usersTable.setShowHorizontalLines(true);
+		usersTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		usersTable.getSelectionModel().addListSelectionListener(this);
 
 		// Set Table Model using Tweet data and column names
 		usersTable.setModel(new ListTableModel(rows, columnNames));
@@ -101,29 +139,28 @@ public class UsersTab implements ActionListener {
 		// while the column is removed from view.
 		// usersTable.getColumnModel().removeColumn(usersTable.getColumnModel().getColumn(0));
 
+		userTextArea.setWrapStyleWord(true);
+		userTextArea.setLineWrap(true);
+		userTextArea.setFont(new Font("SansSerif", Font.PLAIN, 16));
+		userTextArea.setEditable(false);
+		userTextArea.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+
+
 		// Initialize TextArea to show individual Tweet Info
-		JTextArea textArea;
 		if (rows.size() != 0) {
-			// DUMMY DATA for the time being
-			// textArea = new JTextArea(usersTable.getValueAt(0, 0) + "\n\n" +
-			// usersTable.getValueAt(0, 2) + "\n\n\n" +
-			// usersTable.getModel().getValueAt(0, 5));
-			textArea = new JTextArea("No Data");
+			usersTable.changeSelection(0, 0, false, false);
 		} else {
-			textArea = new JTextArea("No Data");
+			userTextArea= new JTextArea("No Data");
 		}
-		textArea.setWrapStyleWord(true);
-		textArea.setLineWrap(true);
-		textArea.setFont(new Font("SansSerif", Font.PLAIN, 16));
-		textArea.setEditable(false);
 
 		// Put Table and TextArea in a ScrollPane
 		JScrollPane tableScrollPane = new JScrollPane(usersTable);
-		JScrollPane textScrollPane = new JScrollPane(textArea);
+		tableScrollPane.setPreferredSize(new Dimension(775, 100));
+		JScrollPane textScrollPane = new JScrollPane(userTextArea);
 
 		// Get a TwitterTab instance with our configured scrollpanes
 		this.tab = new TabFactory().newUserTab(TabFactory.HORIZONTAL,
-				tableScrollPane, textScrollPane, .2);
+				tableScrollPane, textScrollPane, .7);
 
 		// Add Listeners to tab's buttons (must traverse the component tree)
 		Component[] tabComponents = tab.getComponents();
@@ -170,6 +207,33 @@ public class UsersTab implements ActionListener {
 
 	public void setTweetDAO(TweetDAO tweetDAO) {
 		this.tweetDAO = tweetDAO;
+	}
+
+	@Override
+	public void valueChanged(ListSelectionEvent event) {
+		
+		int rowIndex = usersTable.getSelectedRow();
+		if (rowIndex == -1) {
+			return;
+		}
+		
+		Long userId = (Long) usersTable.getModel().getValueAt(rowIndex, 1);
+		UserEntity user = userCache.get(userId);
+		
+		String userImageURL = user.getProfileImageURL();
+		try {
+			userImage = ImageIO.read(new URL(userImageURL));
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			System.out.println(e.getStackTrace());
+		}
+		
+		userTextArea.setText(formatText(user));
+	}
+
+	private String formatText(UserEntity user) {
+		
+		return "\n\n\nName:  " + user.getRealName() + "\n\n\nScreen Name:  @" + user.getUsername() + "\n\n\nCreated:  " + digitFormat.format(user.getCreated()) + "\n\n\nDescription:  " + user.getDescription();
 	}
 
 }

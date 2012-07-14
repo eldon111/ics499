@@ -19,6 +19,8 @@ public class TweetDAO {
 		user.setUsername(status.getUser().getScreenName());
 		user.setUserId(status.getUser().getId());
 		user.setIsTracked(false);
+		user.setDescription(status.getUser().getDescription());
+		user.setCreated(status.getCreatedAt());
 		user.setProfileImageURL(status.getUser().getProfileImageURL()
 				.toString());
 

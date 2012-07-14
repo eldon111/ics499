@@ -142,9 +142,6 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		tabbedPane.addTab("Search", null, searchTabInstance, null);
 
 		
-		JPanel maintenanceTabInstance = new JPanel();
-		tabbedPane.addTab(" Tools ", null, maintenanceTabInstance, null);
-		
 		JPanel streaming = streamingTab.getTab();
         tabbedPane.addTab(" Streaming ", null, streaming, null);
 		
