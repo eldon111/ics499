@@ -6,6 +6,7 @@ import ics499.dataaccess.UserEntity;
 import ics499.swing.tablemodel.ListTableModel;
 
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -119,6 +120,7 @@ public class UsersTab implements ActionListener {
 
 		// Put Table and TextArea in a ScrollPane
 		JScrollPane tableScrollPane = new JScrollPane(usersTable);
+		tableScrollPane.setMinimumSize(new Dimension(785, 100));
 		JScrollPane textScrollPane = new JScrollPane(textArea);
 
 		// Get a TwitterTab instance with our configured scrollpanes
