@@ -48,7 +48,7 @@ public class TrendsTab {
 
 		// List of column names to pass to Table Model
 		ArrayList<String> columnNames = new ArrayList<String>();
-		columnNames.add("WEEKLY TRENDING");
+		columnNames.add("TRENDING THIS WEEK");
 
 		JTable usersTable1 = new JTable();
 		usersTable1.setFont(new Font("SansSerif", Font.PLAIN, 14));
@@ -79,7 +79,7 @@ public class TrendsTab {
 
 		// List of column names to pass to Table Model
 		ArrayList<String> columnNames1 = new ArrayList<String>();
-		columnNames1.add("DAILY TRENDING");
+		columnNames1.add("TRENDING TODAY");
 
 		// Create Tweets display Table
 		JTable usersTable = new JTable();
