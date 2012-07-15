@@ -12,6 +12,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 
 public class TweetFilterer {
 
@@ -98,6 +99,23 @@ public class TweetFilterer {
 		return results;
 	}
 
+	
+	@SuppressWarnings("unchecked")
+	public Long getFilteredResultCount() {
+		Session session = sessionFactory.getCurrentSession();
+		Transaction transaction = session.beginTransaction();
+		Criteria crit = session.createCriteria(TweetEntity.class);
+		for (Filter filter : filterList) {
+			filter.addRestrictionTo(crit);
+		}
+		Long count = (Long) crit.setProjection(Projections.rowCount()).uniqueResult();
+		
+		transaction.commit();
+		
+		return count;
+	}
+	
+	
 	/**
 	 * This method creates a valid SQL query String that is equal in function to
 	 * processing the set of Filter objects.

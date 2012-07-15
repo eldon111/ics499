@@ -51,7 +51,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 	private Map<Long, TweetEntity> tweetCache = new HashMap<Long, TweetEntity>();
 
 	// For use in UI
-	private SimpleDateFormat digitFormat = new SimpleDateFormat("MM/dd/yyyy");
+	private SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
 
 	// Make the TextArea uneditable
 	@SuppressWarnings("serial")
@@ -100,7 +100,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 			entityData.add(t.getUserId().getUsername());
 			entityData.add(t.getText());
 			entityData.add(t.getIsRetweet());
-			entityData.add(digitFormat.format(t.getDate()));			
+			entityData.add(dateFormat.format(t.getDate()));			
 			
 			rows.add(entityData);
 		}
@@ -431,7 +431,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 			entityData.add(t.getUserId().getUsername());
 			entityData.add(t.getText());
 			entityData.add(t.getIsRetweet());
-			entityData.add(digitFormat.format(t.getDate()));			
+			entityData.add(dateFormat.format(t.getDate()));			
 			
 			rows.add(entityData);
 		}
@@ -454,13 +454,18 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 	 */
 	private String formatText(TweetEntity tweet) {
 		UserEntity user = tweet.getUserId();
-		return "               " + user.getRealName() + "\n               @" + user.getUsername() + "\n\n\n" + tweet.getText() + "\n\n\n" + digitFormat.format(tweet.getDate());
+		return "               " + user.getRealName() + 
+				"\n               @" + user.getUsername() + 
+				"\n\n\n" + tweet.getText() + 
+				"\n\n\n" + dateFormat.format(tweet.getDate());
 	}
 	
 	
 	private String formatPageLabelText() {
+		Long totalCount = tweetFilterer.getFilteredResultCount();
 		int numOfTweetsShowing = this.tweetCache.size();
-		return "Showing " + this.firstResult + " - " + (this.firstResult + numOfTweetsShowing - 1) + "  of  " + this.getTweetCount();
+		return "Showing " + this.firstResult + " - " + (this.firstResult + numOfTweetsShowing - 1) + 
+				"  of  " + NumberFormat.getInstance().format(totalCount);
 	}
 	
 	private int getTweetCount() {
