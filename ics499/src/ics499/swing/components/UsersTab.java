@@ -2,7 +2,6 @@ package ics499.swing.components;
 
 import ics499.TwitterManager;
 import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 import ics499.swing.tablemodel.ListTableModel;
 
@@ -228,12 +227,23 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 			System.out.println(e.getStackTrace());
 		}
 		
-		userTextArea.setText(formatText(user));
+		if (user != null) {
+			userTextArea.setText(formatText(user));
+		}
 	}
 
 	private String formatText(UserEntity user) {
 		
-		return "\n\n\nName:  " + user.getRealName() + "\n\n\nScreen Name:  @" + user.getUsername() + "\n\n\nCreated:  " + digitFormat.format(user.getCreated()) + "\n\n\nDescription:  " + user.getDescription();
+		String userInfo = "\n\n\nName:  " + user.getRealName()
+				+ "\n\n\nScreen Name:  @" + user.getUsername()
+				+ "\n\n\nCreated:  ";
+
+		if (user.getCreated() != null)
+			userInfo += digitFormat.format(user.getCreated());
+
+		userInfo += "\n\n\nDescription:  " + user.getDescription();
+
+		return userInfo;
 	}
 
 }
