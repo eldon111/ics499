@@ -90,7 +90,7 @@ public class TweetFilterer {
 			filter.addRestrictionTo(crit);
 		}
 		crit.addOrder(Order.desc("date"));
-		crit.setFirstResult(pageNum * resultsPerPage);
+		crit.setFirstResult(pageNum);
 		crit.setMaxResults(resultsPerPage);
 		
 		List<TweetEntity> results = crit.list();
