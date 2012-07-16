@@ -1,37 +1,14 @@
 package ics499.swing;
 
-import ics499.swing.components.TweetsTab;
-import ics499.swing.components.UsersTab;
-import ics499.streamingApi.*;
 import ics499.swing.components.*;
 
-import java.awt.AWTEvent;
 import java.awt.*;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.EventQueue;
-import java.awt.FlowLayout;
-import java.awt.Point;
-import java.awt.Toolkit;
-import java.awt.event.AWTEventListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
+import java.awt.event.*;
 
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTabbedPane;
-import javax.swing.SwingConstants;
-import javax.swing.UIManager;
 import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
-import javax.swing.border.LineBorder;
 import javax.swing.border.*;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
 import org.springframework.context.*;
 import org.springframework.context.support.*;
 
@@ -142,8 +119,8 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		tabbedPane.addTab("Search", null, searchTabInstance, null);
 
 		
-		JPanel streaming = streamingTab.getTab();
-        tabbedPane.addTab(" Streaming ", null, streaming, null);
+		//JPanel streaming = streamingTab.getTab();
+        //tabbedPane.addTab(" Streaming ", null, streaming, null);
 		
 	}
 
