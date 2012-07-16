@@ -1,38 +1,48 @@
 package ics499.swing.components;
 
-import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
+import ics499.filtering.TextFilter;
+import ics499.filtering.TweetFilterer;
 import ics499.swing.tablemodel.ListTableModel;
 
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
+import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.net.URL;
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Timer;
 
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.Popup;
+import javax.swing.PopupFactory;
+import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.table.JTableHeader;
 
 /**
  * Represents the Applications' Tweets Tab.  Note that this class does not extend JPanel,
@@ -43,17 +53,33 @@ import javax.swing.event.ListSelectionListener;
  * 
  * @author Ryan Brooks
  */
-public class TweetsTab implements ActionListener, ListSelectionListener {
+public class TweetsTab implements ActionListener, ListSelectionListener, MouseListener, KeyListener {
 	
 	private JPanel tab;
 	private JTable usersTable;
 	private Image userImage;
 	
-	private TweetDAO tweetDAO;
-	private Map<String, TweetEntity> tweetCache = new HashMap<String, TweetEntity>();
+	private TweetFilterer tweetFilterer;
+	private int textFilterId;
+	
+	private Popup popup;
+	private int firstResult = 1;
+	private int previousFirstResult = -1;
+	private static final int PAGING_INCREMENT = 50;
+	private JLabel pageLabel;
+	
+//	UNCOMMENT WHEN OTHER FILTERS ARE READY
+
+//	private SearchTextField realNameTextField = new SearchTextField();
+//	private SearchTextField usernameTextField = new SearchTextField();
+	private SearchTextField textTextField = new SearchTextField();
+//	private SearchTextField retweetTextField = new SearchTextField();
+//	private SearchTextField dateTextField = new SearchTextField();
+	
+	private Map<Long, TweetEntity> tweetCache = new HashMap<Long, TweetEntity>();
 
 	// For use in UI
-	private SimpleDateFormat digitFormat = new SimpleDateFormat("MM/dd/yyyy");
+	private SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
 
 	// Make the TextArea uneditable
 	@SuppressWarnings("serial")
@@ -88,14 +114,13 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 		
 
 		// Get Tweets to initialize JTable
-		// List<TweetEntity> tweets = tweetDAO.findAll();
-		List<TweetEntity> tweets = tweetDAO.getTweets(0, 50);
+		List<TweetEntity> tweets = tweetFilterer.getFilteredData(0, PAGING_INCREMENT);
 		
 		// Initialize tweetCache and create a 2-D List for Table Data Model
 		@SuppressWarnings("rawtypes")
 		ArrayList<List> rows = new ArrayList<List>();
 		for (TweetEntity t : tweets) {
-			tweetCache.put(t.getUserId().getUsername(), t);
+			tweetCache.put(t.getTweetId(), t);
 			
 			ArrayList<Object> entityData = new ArrayList<Object>();
 			entityData.add(t.getTweetId());
@@ -103,7 +128,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 			entityData.add(t.getUserId().getUsername());
 			entityData.add(t.getText());
 			entityData.add(t.getIsRetweet());
-			entityData.add(digitFormat.format(t.getDate()));			
+			entityData.add(dateFormat.format(t.getDate()));			
 			
 			rows.add(entityData);
 		}
@@ -134,7 +159,20 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 		usersTable.getSelectionModel().addListSelectionListener(this);
 		
 		// Set Table Model using Tweet data and column names
-		usersTable.setModel(new ListTableModel(rows, columnNames));
+		ListTableModel dataModel = new ListTableModel(6);
+		dataModel.insertRows(0, rows);
+		usersTable.setModel(dataModel);
+		
+		for (int i = 1; i < columnNames.size(); i++) {
+			usersTable.getColumnModel().getColumn(i).setHeaderRenderer(new ColumnHeaderRenderer());
+			usersTable.getColumnModel().getColumn(i).setHeaderValue(columnNames.get(i));
+		}
+		
+		usersTable.getTableHeader().addMouseListener(this);
+		
+		this.textTextField.addKeyListener(this);
+		
+		
 
 		// Set column preferences
 		usersTable.getColumnModel().getColumn(1).setPreferredWidth(150);
@@ -142,8 +180,8 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 		usersTable.getColumnModel().getColumn(2).setPreferredWidth(150);
 		usersTable.getColumnModel().getColumn(2).setMaxWidth(150);
 		usersTable.getColumnModel().getColumn(3).setPreferredWidth(300);
-		usersTable.getColumnModel().getColumn(4).setPreferredWidth(70);
-		usersTable.getColumnModel().getColumn(4).setMaxWidth(70);
+		usersTable.getColumnModel().getColumn(4).setPreferredWidth(100);
+		usersTable.getColumnModel().getColumn(4).setMaxWidth(100);
 		usersTable.getColumnModel().getColumn(5).setPreferredWidth(100);
 		usersTable.getColumnModel().getColumn(5).setMaxWidth(100);
 		
@@ -167,6 +205,8 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 		
 		// Put Table and TextArea in a ScrollPane
 		JScrollPane tableScrollPane = new JScrollPane(usersTable);
+		tableScrollPane.setPreferredSize(new Dimension(480, 100));
+
 		JScrollPane textScrollPane = new JScrollPane(tweetTextArea);
 		
 		// Get a TwitterTab instance with our configured scrollpanes
@@ -184,11 +224,10 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 						( (JButton) boxComponents[j] ).addActionListener(this);
 					} else if (boxComponents[j] instanceof JLabel) {
 						// Add Listener to JLabel to change text
-					} else if (boxComponents[j] instanceof JComboBox) {
-						// add column names to list of options
-					} else if (boxComponents[j] instanceof JTextField) {
-						// add keydown listener
-					}
+						this.pageLabel = (JLabel)boxComponents[j];
+						String pageLabelText = this.formatPageLabelText();
+						this.pageLabel.setText(pageLabelText);
+					} 
 				}
 			}
 		}
@@ -205,21 +244,51 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 		if ( TabFactory.PREVIOUS_TEXT.equals( button.getText() ) ) {
 			// Get last 50 results from TweetDAO
 			// Update JLabel to say correct result set
+			if (this.firstResult <= 1) {
+				return;
+			}
+			this.firstResult = this.firstResult - PAGING_INCREMENT;
+			
+			List<TweetEntity> tweets = tweetFilterer.getFilteredData(this.firstResult - 1, PAGING_INCREMENT);
+			populateModel(tweets);
+			String pageLabelText = this.formatPageLabelText();
+			this.pageLabel.setText(pageLabelText);
+			
+			
 		} else if ( TabFactory.NEXT_TEXT.equals( button.getText() ) ) {
 			// Get next 50 results from TweetDAO
 			// Update JLabel to say correct result set
+			
+			this.firstResult = this.firstResult + PAGING_INCREMENT;
+			
+			List<TweetEntity> tweets = tweetFilterer.getFilteredData(this.firstResult - 1, PAGING_INCREMENT);
+			if (tweets.size() == 0) {
+				this.firstResult = this.firstResult - PAGING_INCREMENT;
+				return;
+			}
+			
+			populateModel(tweets);			
+			String pageLabelText = this.formatPageLabelText();
+			this.pageLabel.setText(pageLabelText);
+			
 		} else if ( TabFactory.EXPORT_TEXT.equals( button.getText() ) ) {
 			// Export to CSV
+		    
 		}
 		
 	}
 
+
 	@Override
 	public void valueChanged(ListSelectionEvent event) {
-		
+				
 		int rowIndex = usersTable.getSelectedRow();
-		String username = (String) usersTable.getModel().getValueAt(rowIndex, USERNAME_INDEX);
-		TweetEntity tweet = this.tweetCache.get(username);
+		if (rowIndex == -1) {
+			return;
+		}
+		
+		Long tweetId = (Long) usersTable.getModel().getValueAt(rowIndex, TWEET_ID_INDEX);
+		TweetEntity tweet = this.tweetCache.get(tweetId);
 		
 		String userImageURL = tweet.getUserId().getProfileImageURL();
 		try {
@@ -232,21 +301,234 @@ public class TweetsTab implements ActionListener, ListSelectionListener {
 		tweetTextArea.setText(formatText(tweet));
 	}
 	
-	private String formatText(TweetEntity tweet) {
-		UserEntity user = tweet.getUserId();
-		return "               " + user.getRealName() + "\n               @" + user.getUsername() + "\n\n\n" + tweet.getText() + "\n\n\n" + digitFormat.format(tweet.getDate());
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		if (this.popup != null) {
+			this.destroyPopup();
+		}
+        
+        JTableHeader headerComponent = (JTableHeader)e.getSource();
+        int viewColumnIndex = headerComponent.columnAtPoint(e.getPoint());
+        if (viewColumnIndex == -1) {
+        	return;
+        }
+//        KEEP THIS COMMENT IN PLACE
+//        int modelColumnIndex = usersTable.convertColumnIndexToModel(viewColumnIndex);
+        
+        Rectangle cellRect = usersTable.getCellRect(0, viewColumnIndex, false);
+        
+        Point p = cellRect.getLocation();
+        SwingUtilities.convertPointToScreen(p, headerComponent);
+
+        int x = (int) p.getX();
+        int y = (int) p.getY() + usersTable.getTableHeader().getHeight();
+
+        PopupFactory popupFactory = PopupFactory.getSharedInstance();
+        this.popup = popupFactory.getPopup(usersTable, this.textTextField, x, y);
+        this.popup.show();
+        this.textTextField.requestFocusInWindow();
+        
+        
+        
+//        UNCOMMENT WHEN OTHER FILTERS ARE IN PLACE
+        
+//        SearchTextField popupField = null;
+//
+//        switch (modelColumnIndex) {
+//        	case REAL_NAME_INDEX:
+//        		popupField = this.realNameTextField;
+//        	case USERNAME_INDEX:
+//        		popupField = this.usernameTextField;
+//        	case TEXT_INDEX:
+//        		popupField = this.textTextField;
+//        	case IS_RETWEET_INDEX:
+//        		popupField = this.retweetTextField;
+//        	case DATE_INDEX:
+//        		popupField = this.dateTextField;
+//        	default:
+//        		System.out.println("ERROR: No Search Field Found");
+//        }
+        
+//         this.popup = popupFactory.getPopup(usersTable, popupField, x, y);
+//        this.popup.show();
+//        popupField.requestFocusInWindow();
+        
+	}
+
+	
+	/**
+	 * Processes filter request if the corresponding TextArea contains a filter string.
+	 * If it is empty it clears the filter for that column and repopulates the table.
+	 */
+	@Override
+	public void keyPressed(KeyEvent e) {
+		
+		if (e.getKeyCode() ==  KeyEvent.VK_ENTER) {
+			
+			// TODO DETERMINE WHICH TEXT FIELD IS BEING FILTERED BEFORE GETTING COLUMN
+			int columnIndex = usersTable.convertColumnIndexToView(TEXT_INDEX);
+			ColumnHeaderRenderer renderer = (ColumnHeaderRenderer)usersTable.getColumnModel().getColumn(columnIndex).getHeaderRenderer();
+			ListTableModel model = (ListTableModel) this.usersTable.getModel();
+			
+			if (model.getRowCount() > 0) {
+				model.removeRowRange(0, model.getRowCount() - 1);
+			}
+			
+			if (e.getSource().equals(this.textTextField)) {
+				List<TweetEntity> tweets;
+				
+				if (this.textTextField.getText().isEmpty()) {
+					
+					// tweetFilterer.removeFilter(this.textFilterId);
+					tweetFilterer.clearFilters();
+					renderer.setFiltered(false);
+					
+					if (this.previousFirstResult != -1) {
+						this.firstResult = previousFirstResult;
+						this.previousFirstResult = -1;
+					}
+
+					tweets = tweetFilterer.getFilteredData(this.firstResult - 1, PAGING_INCREMENT);
+					populateModel(tweets);
+
+					String labelText = this.formatPageLabelText();
+					this.pageLabel.setText(labelText);
+
+				} else {
+				
+					this.textFilterId = tweetFilterer.addFilter(new TextFilter(this.textTextField.getText()));
+					renderer.setFiltered(true);
+					
+					this.previousFirstResult = this.firstResult;
+					this.firstResult = 1;
+					
+					tweets = tweetFilterer.getFilteredData(0, PAGING_INCREMENT);
+					populateModel(tweets);
+					
+					String labelText = this.formatPageLabelText();
+					this.pageLabel.setText(labelText);
+				}
+			}
+			
+			this.destroyPopup();
+		}
 	}
 	
+	
+	
+	/**
+	 *  Allows outside components to request focus on table
+	 */
 	public void requestTableFocus() {
 		this.usersTable.requestFocusInWindow();
 	}
 	
-	public TweetDAO getTweetDAO() {
-		return tweetDAO;
-	}
-
-	public void setTweetDAO(TweetDAO tweetDAO) {
-		this.tweetDAO = tweetDAO;
+	/**
+	 *  Allows outside components to hide the current popup box 
+	 *  (for when the user "clicks away" from the search box).  Also used internally.
+	 */
+	public void destroyPopup() {
+		
+		if (this.popup != null) {
+			this.popup.hide();
+			this.popup = null; 
+		}
 	}
 	
+	
+	public Rectangle getHeaderRect() {
+		Rectangle rect = usersTable.getTableHeader().getBounds();
+		return rect;
+	}
+	
+	/**
+	 *  Populates TableModel with data
+	 *  
+	 * @param tweets a list of Tweets to use as data
+	 */
+	private void populateModel(List<TweetEntity> tweets) {
+		tweetCache.clear();
+		
+		@SuppressWarnings("rawtypes")
+		ArrayList<List> rows = new ArrayList<List>();
+		for (TweetEntity t : tweets) {
+			tweetCache.put(t.getTweetId(), t);
+			
+			ArrayList<Object> entityData = new ArrayList<Object>();
+			entityData.add(t.getTweetId());
+			entityData.add(t.getUserId().getRealName());
+			entityData.add(t.getUserId().getUsername());
+			entityData.add(t.getText());
+			entityData.add(t.getIsRetweet());
+			entityData.add(dateFormat.format(t.getDate()));			
+			
+			rows.add(entityData);
+		}
+		
+		ListTableModel model = (ListTableModel)usersTable.getModel();
+		 
+		if (model.getRowCount() > 0){
+			model.removeRowRange(0, model.getRowCount() - 1);
+		}
+		
+		model.insertRows(0, rows);
+	}
+	
+	/**
+	 * Formats the tweet text for display in textArea.  Makes user's username and real name 
+	 * show alongside picture
+	 * 
+	 * @param tweet the tweet to be displayed
+	 * @return the formatted text string
+	 */
+	private String formatText(TweetEntity tweet) {
+		UserEntity user = tweet.getUserId();
+		return "               " + user.getRealName() + 
+				"\n               @" + user.getUsername() + 
+				"\n\n\n" + tweet.getText() + 
+				"\n\n\n" + dateFormat.format(tweet.getDate());
+	}
+	
+	
+	private String formatPageLabelText() {
+		Long totalCount = tweetFilterer.getFilteredResultCount();
+		int numOfTweetsShowing = this.tweetCache.size();
+		return "Showing " + this.firstResult + " - " + (this.firstResult + numOfTweetsShowing - 1) + 
+				"  of  " + NumberFormat.getInstance().format(totalCount);
+	}
+	
+	private int getTweetCount() {
+		// TODO GET REAL COUNT FROM DB
+		return 128;
+	}
+	
+	
+	// SETTER AND GETTERS
+	public TweetFilterer getTweetFilterer() {
+		return tweetFilterer;
+	}
+
+	public void setTweetFilterer(TweetFilterer tweetFilterer) {
+		this.tweetFilterer = tweetFilterer;
+	}
+	
+	
+	// UNUSED OVERIDDEN LISTENER METHODS
+	@Override
+	public void mouseEntered(MouseEvent e) {}
+	
+	@Override
+	public void mouseExited(MouseEvent e) {}
+	
+	@Override
+	public void mousePressed(MouseEvent e) {}
+	
+	@Override
+	public void mouseReleased(MouseEvent e) {}
+	
+	@Override
+	public void keyReleased(KeyEvent e) {}
+	
+	@Override
+	public void keyTyped(KeyEvent e) {}
 }

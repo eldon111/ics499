@@ -36,7 +36,7 @@
 	</bean>
 	
 	<bean id="tweetsTab" class="ics499.swing.components.TweetsTab">
-		<property name="tweetDAO" ref="tweetDAO" />
+		<property name="tweetFilterer" ref="tweetFilterer" />
 	</bean>	
 
 	<bean id="usersTab" class="ics499.swing.components.UsersTab">
@@ -46,15 +46,24 @@
 	<bean id="trendsTab" class="ics499.swing.components.TrendsTab">		
 	</bean>
 	
+	<bean id="searchTab" class="ics499.swing.components.SearchTab">		
+	</bean>
+	
 	<bean id="applicationWindow" class="ics499.swing.ApplicationWindow">
 		<property name="tweetsTab" ref="tweetsTab" />
 		<property name="usersTab" ref="usersTab" />
 		<property name="trendsTab" ref="trendsTab" />
 		<property name="streamingTab" ref="streamingTab"/>
+		<property name="searchTab" ref="searchTab"/>
 	</bean>
 
-	<bean id="streamingTab" class="ics499.streamingApi.StreamingTab">
+	<bean id="streamingTab" class="ics499.swing.components.StreamingTab">
 		<property name="tweetDAO" ref="tweetDAO" />
 	</bean>
+	
+	<bean id="twitterFileWriter" class="ics499.export.TwitterFileWriter">
+		<property name="sessionFactory" ref="sessionFactory" />
+	</bean>
+	
 	
 </beans>
