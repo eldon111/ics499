@@ -2,7 +2,6 @@ package ics499.swing.components;
 
 import ics499.TwitterManager;
 import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 import ics499.swing.tablemodel.ListTableModel;
 
@@ -90,6 +89,7 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 			entityData.add(u.getUserId());
 			entityData.add(u.getUsername());
 			entityData.add(u.getRealName());
+			entityData.add(u.getDescription());
 			entityData.add(u.getIsTracked());
 
 			rows.add(entityData);
@@ -101,6 +101,7 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 		columnNames.add("User ID");
 		columnNames.add("User name");
 		columnNames.add("Real Name");
+		columnNames.add("Description");
 		columnNames.add("IsTracked");
 
 		// Create Tweets Table
@@ -124,20 +125,21 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 		usersTable.setModel(new ListTableModel(rows, columnNames));
 
 		// Set column preferences
-		usersTable.getColumnModel().getColumn(0).setPreferredWidth(150);
-		usersTable.getColumnModel().getColumn(0).setMaxWidth(150);
-		usersTable.getColumnModel().getColumn(1).setPreferredWidth(200);
-		// usersTable.getColumnModel().getColumn(1).setMaxWidth(200);
-		usersTable.getColumnModel().getColumn(2).setPreferredWidth(400);
-		usersTable.getColumnModel().getColumn(3).setPreferredWidth(400);
-		usersTable.getColumnModel().getColumn(3).setMaxWidth(400);
-		// usersTable.getColumnModel().getColumn(4).setPreferredWidth(150);
-		usersTable.getColumnModel().getColumn(4).setMaxWidth(150);
+		//usersTable.getColumnModel().getColumn(1).setPreferredWidth(150);
+		//usersTable.getColumnModel().getColumn(1).setMaxWidth(150);
+		usersTable.getColumnModel().getColumn(2).setPreferredWidth(150);
+		usersTable.getColumnModel().getColumn(2).setMaxWidth(150);
+		usersTable.getColumnModel().getColumn(3).setPreferredWidth(150);
+		usersTable.getColumnModel().getColumn(3).setMaxWidth(150);
+		usersTable.getColumnModel().getColumn(4).setPreferredWidth(250);
+		//usersTable.getColumnModel().getColumn(4).setMaxWidth(400);
+		usersTable.getColumnModel().getColumn(5).setPreferredWidth(100);
+		usersTable.getColumnModel().getColumn(5).setMaxWidth(100);
 
-		// Tweet ID column is added, then removed so that the data can stay in
-		// the TableModel,
-		// while the column is removed from view.
-		// usersTable.getColumnModel().removeColumn(usersTable.getColumnModel().getColumn(0));
+		
+		// Image URL and UserId is hidden from view, but stays in the model
+		usersTable.getColumnModel().removeColumn(usersTable.getColumnModel().getColumn(0));
+		usersTable.getColumnModel().removeColumn(usersTable.getColumnModel().getColumn(0));
 
 		userTextArea.setWrapStyleWord(true);
 		userTextArea.setLineWrap(true);
@@ -228,12 +230,23 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 			System.out.println(e.getStackTrace());
 		}
 		
-		userTextArea.setText(formatText(user));
+		if (user != null) {
+			userTextArea.setText(formatText(user));
+		}
 	}
 
 	private String formatText(UserEntity user) {
 		
-		return "\n\n\nName:  " + user.getRealName() + "\n\n\nScreen Name:  @" + user.getUsername() + "\n\n\nCreated:  " + digitFormat.format(user.getCreated()) + "\n\n\nDescription:  " + user.getDescription();
+		String userInfo = "\n\n\nName:  " + user.getRealName()
+				+ "\n\n\nScreen Name:  @" + user.getUsername()
+				+ "\n\n\nCreated:  ";
+
+		if (user.getCreated() != null)
+			userInfo += digitFormat.format(user.getCreated());
+
+		userInfo += "\n\n\nDescription:  " + user.getDescription();
+
+		return userInfo;
 	}
 
 }

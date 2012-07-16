@@ -119,8 +119,8 @@ public class SearchTab implements  ActionListener {
 		
 		
 		// Set column preferences
-		usersTable.getColumnModel().getColumn(0).setPreferredWidth(30);
-		usersTable.getColumnModel().getColumn(0).setMaxWidth(30);
+		usersTable.getColumnModel().getColumn(0).setPreferredWidth(60);
+		usersTable.getColumnModel().getColumn(0).setMaxWidth(60);
 		usersTable.getColumnModel().getColumn(1).setPreferredWidth(150);
 		usersTable.getColumnModel().getColumn(1).setMaxWidth(150);
 		

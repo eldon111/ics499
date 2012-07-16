@@ -1,22 +1,36 @@
 package ics499;
 
-import ics499.dataaccess.*;
-import ics499.export.*;
-import ics499.filtering.*;
+import ics499.dataaccess.TweetEntity;
+import ics499.export.TwitterFileWriter;
+import ics499.filtering.TextFilter;
+import ics499.filtering.TweetFilterer;
+import ics499.filtering.UserFilter;
 
-import java.awt.*;
-import java.awt.event.*;
-import java.io.*;
-import java.text.*;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.File;
+import java.text.SimpleDateFormat;
 import java.util.List;
 
-import javax.swing.*;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPasswordField;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.UIManager;
 import javax.swing.UIManager.LookAndFeelInfo;
 
-import org.springframework.context.*;
-import org.springframework.context.support.*;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
-import twitter4j.*;
+import twitter4j.Status;
+import twitter4j.TwitterException;
 
 public class ICS499 implements ActionListener {
 
@@ -131,16 +145,14 @@ public class ICS499 implements ActionListener {
 			SimpleDateFormat ft = new SimpleDateFormat("yyyy-MM-dd");
 
 			tf.clearFilters();
-			tf.addFilter(new TextFilter("cOnSerVatiVe", false));
-			tf.addFilter(new TextFilter("liberal", false));
-			// tf.addFilter(new TextFilter("me", false));
-			// tf.addFilter(new UserFilter(new long[] { 102712357l, 335144510l
-			// }));
+			// tf.addFilter(new TextFilter("cOnSerVatiVe", false));
+			// tf.addFilter(new TextFilter("liberal", false));
+			tf.addFilter(new TextFilter("obama", false));
+			tf.addFilter(new UserFilter(new long[] { 206822202l, 603279939l }));
 			// tf.addFilter(new TextFilter("you", false));
-			tf.addFilter(new DateFilter(ft.parse("2012-06-25"), ft
-					.parse("2012-06-30")));
-			// tf.addFilter(new DateFilter(ft.parse("2012-06-14"), ft
-			// .parse("2012-06-30")));
+			// tf.addFilter(new DateFilter(ft.parse("2012-07-01")));
+			// tf.addFilter(new DateFilter(ft.parse("2012-06-30"), ft
+			// .parse("2012-06-14")));
 
 			List<TweetEntity> l = tf.getFilteredData(0, 50);
 
