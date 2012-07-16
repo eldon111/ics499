@@ -75,7 +75,26 @@ public class StreamingTab {
         
         panel.add(endStream);
         
-        this.tab = new TabFactory().newTwitterTab(TabFactory.HORIZONTAL, panel, panel, 0.8);
+        
+        
+        List<KeywordEntity> keywords = tweetDAO.findAllTrackedKeywords();
+        String[][] keywordArray = new String[keywords.size()][1];
+        int i = 0;
+        for (KeywordEntity keyword: keywords) {
+            keywordArray[i][0] = keyword.getKeyword();
+            i++;
+        }
+        String [] names = {"Keywords"};
+        JTable table = new JTable (keywordArray, names);
+        
+        
+        
+        
+        
+      
+        JPanel tablePanel = new JPanel();
+        tablePanel.add(table);
+        this.tab = new TabFactory().newTwitterTab(TabFactory.HORIZONTAL, panel, tablePanel, 0.8);
         return tab;
     }
     
@@ -140,7 +159,6 @@ public class StreamingTab {
             } catch ( TwitterException x ) {
                 x.printStackTrace();
             }
-        }
-        
+        }   
     }
 }
