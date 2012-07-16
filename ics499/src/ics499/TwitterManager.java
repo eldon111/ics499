@@ -121,7 +121,7 @@ public class TwitterManager {
 		}
 
 		for (Tweet tweet : result.getTweets()) {
-			System.out.println("text : " + tweet.getText());
+			//System.out.println("text : " + tweet.getText());
 			// return tweet.getText();
 		}
 
