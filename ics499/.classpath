@@ -25,5 +25,11 @@
 	<classpathentry kind="lib" path="lib/twitter4j-core-2.2.5.jar" sourcepath="lib/twitter4j-core-2.2.5-sources.jar"/>
 	<classpathentry kind="lib" path="lib/twitter4j-stream-2.2.5.jar"/>
 	<classpathentry kind="lib" path="lib/hibernate-jpa-2.0-api-1.0.1.Final.jar"/>
+	<classpathentry kind="lib" path="lib/data-exporter-1.0.2.jar" sourcepath="lib/data-exporter-1.0.2-sources.jar">
+		<attributes>
+			<attribute name="javadoc_location" value="jar:platform:/resource/ics499/lib/data-exporter-1.0.2-javadoc.jar!/"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="lib/commons-lang-2.6.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

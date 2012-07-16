@@ -17,42 +17,54 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
+import com.brsanthu.dataexporter.DataExporter;
+import com.brsanthu.dataexporter.output.csv.CsvExporter;
+
 public class TwitterFileWriter {
+
 	private static final char COLUMN_DELIMITER = ',';
 	private static final char RECORD_DELIMITER = '\n';
-	
+
+	private static DataExporter exporter;
+
 	private static SessionFactory sessionFactory;
-	
+
 	/**
 	 * Export all data in the Tweet table to CSV.
 	 * @param fileName
 	 */
-	public void ExportAllToCSV(String fileName) {
+	public static void ExportAllToCSV(String fileName) {
 		Session currentSession = sessionFactory.getCurrentSession();
-		
+
 		Transaction transaction = currentSession.beginTransaction();
-		
-		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_TABLE (null, 'TWEETS' , '"+fileName+"', null, null, null)";
+
+		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_TABLE (null, 'TWEETS' , '"
+				+ fileName + "', null, null, null)";
 		Query exportQuery = currentSession.createSQLQuery(queryStatement);
 		exportQuery.executeUpdate();
-		
+
 		transaction.commit();
 	}
-	
-	public void ExportToCSV(String fileName, String sqlQuery) {
+
+	public static void ExportToCSV(String fileName, String sqlQuery) {
+		exporter = new CsvExporter();
+
 		Session currentSession = sessionFactory.getCurrentSession();
-		
+
 		Transaction transaction = currentSession.beginTransaction();
-		
-		
-		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_QUERY ('"+sqlQuery+"', '"+fileName+"', null, null, null)";
+
+		System.out.println(sqlQuery);
+
+		String queryStatement = "CALL SYSCS_UTIL.SYSCS_EXPORT_QUERY ('"
+				+ sqlQuery.replaceAll("'", "''") + "', '" + fileName
+				+ "', null, null, null)";
 		Query exportQuery = currentSession.createSQLQuery(queryStatement);
 		exportQuery.executeUpdate();
-		
-		transaction.commit();		
-		
+
+		transaction.commit();
+
 	}
-	
+
 	public static SessionFactory getSessionFactory() {
 		return sessionFactory;
 	}
@@ -66,29 +78,29 @@ public class TwitterFileWriter {
 	 * @param tweetList
 	 * @param fileName
 	 */
-	public void ExportToCSV(List<TweetEntity> tweetList, String fileName) {
+	public static void ExportToCSV(List<TweetEntity> tweetList, String filename) {
+
 		try {
-			FileWriter writer = new FileWriter(fileName);
-			
-			for(int i = 0; i < tweetList.size(); i++) {
+			FileWriter writer = new FileWriter(filename);
+
+			exporter = new CsvExporter(writer);
+
+			exporter.addColumn("TweetID", "Text");
+
+			for (int i = 0; i < tweetList.size(); i++) {
 				TweetEntity tweet = tweetList.get(i);
 				UserEntity user = tweet.getUserId();
-				
-				writer.append(String.valueOf(tweet.getTweetId()));
-				writer.append(COLUMN_DELIMITER);
-				writer.append(user.getUsername());
-				writer.append(COLUMN_DELIMITER);
-				writer.append(tweet.getText());
-				writer.append(COLUMN_DELIMITER);
-				writer.append(tweet.getDate().toString());
-				writer.append(RECORD_DELIMITER);
+
+				exporter.addRow(tweet.getTweetId(), tweet.getText());
 			}
-			
+
+			exporter.finishExporting();
+
 			writer.close();
 			writer.flush();
-			
-		} catch (IOException ex) {
-			// TODO: Handle IOException
+
+		} catch (IOException iox) {
+			// TODO: Handle IO Exceptions
 		} catch (Exception ex) {
 			// TODO: Handle other Exceptions
 		}
