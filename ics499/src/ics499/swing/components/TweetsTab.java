@@ -32,6 +32,7 @@ import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -43,6 +44,7 @@ import javax.swing.PopupFactory;
 import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.JTableHeader;
 
 /**
@@ -69,6 +71,9 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 	private int previousFirstResult = -1;
 	private static final int PAGING_INCREMENT = 50;
 	private JLabel pageLabel;
+
+	// Create a file chooser
+	private JFileChooser fc = new JFileChooser();
 
 	// UNCOMMENT WHEN OTHER FILTERS ARE READY
 
@@ -248,10 +253,12 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		if (TabFactory.PREVIOUS_TEXT.equals(button.getText())) {
 			// Get last 50 results from TweetDAO
 			// Update JLabel to say correct result set
-			if (this.firstResult <= 1) {
-				return;
-			}
+
 			this.firstResult = this.firstResult - PAGING_INCREMENT;
+
+			if (this.firstResult < 1) {
+				firstResult = 1;
+			}
 
 			List<TweetEntity> tweets = tweetFilterer.getFilteredData(
 					this.firstResult - 1, PAGING_INCREMENT);
@@ -277,10 +284,27 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 			this.pageLabel.setText(pageLabelText);
 
 		} else if (TabFactory.EXPORT_TEXT.equals(button.getText())) {
-			TwitterFileWriter.ExportToCSV(tweetFilterer.getFilteredData(),
-					"C:\\Users\\u0159471\\export.csv");
-		}
 
+			FileNameExtensionFilter ff = new FileNameExtensionFilter(
+					"CSV Files", ".csv");
+			fc.addChoosableFileFilter(ff);
+			fc.setFileFilter(ff);
+			fc.setDialogType(JFileChooser.SAVE_DIALOG);
+			fc.setMultiSelectionEnabled(false);
+			fc.setDialogTitle("Save");
+			int returnVal = fc.showSaveDialog(getTab());
+
+			if (returnVal == JFileChooser.APPROVE_OPTION) {
+
+				String path = fc.getSelectedFile().getAbsolutePath();
+				if (!path.matches(".csv$")) {
+					path += ".csv";
+				}
+
+				TwitterFileWriter.ExportToCSV(tweetFilterer.getFilteredData(),
+						path);
+			}
+		}
 	}
 
 	@Override
