@@ -8,6 +8,7 @@ package ics499.export;
 import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
@@ -18,6 +19,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 import com.brsanthu.dataexporter.DataExporter;
+import com.brsanthu.dataexporter.output.csv.CsvExportOptions;
 import com.brsanthu.dataexporter.output.csv.CsvExporter;
 
 public class TwitterFileWriter {
@@ -78,12 +80,18 @@ public class TwitterFileWriter {
 	 * @param tweetList
 	 * @param fileName
 	 */
-	public static void ExportToCSV(List<TweetEntity> tweetList, String filename) {
+	public static void ExportToCSV(List<TweetEntity> tweetList, File file) {
 
 		try {
-			FileWriter writer = new FileWriter(filename);
+			FileWriter writer = new FileWriter(file);
 
 			exporter = new CsvExporter(writer);
+
+			CsvExportOptions opts = new CsvExportOptions();
+			System.out.println(opts.getDelimiter());
+			System.out.println(opts.getLineSeparatorString());
+			System.out.println(opts.getNullString());
+			System.out.println(opts.getQuote());
 
 			exporter.addColumn("TweetID", "Text");
 

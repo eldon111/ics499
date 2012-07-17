@@ -20,6 +20,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.io.File;
 import java.net.URL;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
@@ -34,6 +35,7 @@ import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -73,7 +75,12 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 	private JLabel pageLabel;
 
 	// Create a file chooser
-	private JFileChooser fc = new JFileChooser();
+	private JFileChooser fc;
+
+	// dialog to prevent unwanted file overwrite
+	private JOptionPane overwriteDialog = new JOptionPane(
+			"Are you sure you want to\noverwrite this file?",
+			JOptionPane.WARNING_MESSAGE, JOptionPane.YES_NO_OPTION);
 
 	// UNCOMMENT WHEN OTHER FILTERS ARE READY
 
@@ -241,6 +248,9 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 			}
 		}
 
+		// initialize this here, so it will have correct look and feel
+		fc = new JFileChooser();
+
 		return this.tab;
 
 	}
@@ -286,7 +296,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		} else if (TabFactory.EXPORT_TEXT.equals(button.getText())) {
 
 			FileNameExtensionFilter ff = new FileNameExtensionFilter(
-					"CSV Files", ".csv");
+					"CSV Files", "csv");
 			fc.addChoosableFileFilter(ff);
 			fc.setFileFilter(ff);
 			fc.setDialogType(JFileChooser.SAVE_DIALOG);
@@ -297,12 +307,25 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 			if (returnVal == JFileChooser.APPROVE_OPTION) {
 
 				String path = fc.getSelectedFile().getAbsolutePath();
-				if (!path.matches(".csv$")) {
+				if (!path.matches(".*\\.csv$")) {
 					path += ".csv";
 				}
 
+				File file = new File(path);
+				if (file.exists()) {
+					// overwriteDialog.sho
+					returnVal = JOptionPane.showConfirmDialog(getTab(),
+							"Are you sure you want to\noverwrite this file?",
+							"", JOptionPane.YES_NO_OPTION,
+							JOptionPane.WARNING_MESSAGE);
+
+					if (returnVal == JOptionPane.NO_OPTION) {
+						return;
+					}
+				}
+
 				TwitterFileWriter.ExportToCSV(tweetFilterer.getFilteredData(),
-						path);
+						file);
 			}
 		}
 	}
