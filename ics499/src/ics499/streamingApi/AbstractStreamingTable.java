@@ -31,9 +31,10 @@ public abstract class AbstractStreamingTable extends JPanel{
     
     public void setToFalse(String tracked) {
         for (int i = 0; i < nameList.size(); i++) {
-            if (nameList.get(i).equals(tracked)) {
+            if (nameList.get(i).equalsIgnoreCase(tracked)) {
                 if (columnName[0].equals("UserName")) {
                     tableModel.removeRow(i);
+                    nameList.remove(i);
                 } else {
                     tableModel.setValueAt("false", i, 1);
                 }
