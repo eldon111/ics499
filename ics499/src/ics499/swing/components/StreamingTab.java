@@ -14,6 +14,7 @@ public class StreamingTab {
 	private JPanel tab;
 	private TweetDAO tweetDAO;
 	private JComboBox optionList;
+	private JComboBox addorDelete;
 	private JTextField textBox;
 	private JButton startStream;
 	private JButton endStream;
@@ -41,6 +42,12 @@ public class StreamingTab {
 
 		JPanel panel = new JPanel();
 
+		String[] optionsAddorDelete = { "Track", "Untrack" };
+		addorDelete = new JComboBox(optionsAddorDelete);
+		addorDelete.setSelectedIndex(0);
+		
+		panel.add(addorDelete);
+		
 		String[] options = { "User Name", "Keyword" };
 		optionList = new JComboBox(options);
 		optionList.setSelectedIndex(0);
@@ -48,7 +55,7 @@ public class StreamingTab {
 		panel.add(optionList);
 
 		textBox = new JTextField("Enter your Keyword or UserName");
-		textBox.setColumns(20);
+		textBox.setColumns(20);  
 		panel.add(textBox);
 
 		JButton enter = new JButton("Enter");
@@ -111,29 +118,45 @@ public class StreamingTab {
 		if (textBox.getText() == null) {
 			return;
 		}
-
-		String choice = (String) optionList.getSelectedItem();
-		if (choice.equals("Keyword")) {
-			saveKeywordToTrue(textBox.getText());
-		} else if (choice.equals("User Name")) {
-			saveUserToTrue(textBox.getText());
-		} else {
-			System.out.println("this else should never happen in the entryEntry");
+		
+		String addorDeleteChoice = (String) this.addorDelete.getSelectedItem();
+		String trackedChoice = (String) optionList.getSelectedItem();
+		if (addorDeleteChoice.equals("Track")) {		    
+		    if (trackedChoice.equals("Keyword")) {
+		        saveKeywordInfo(textBox.getText(), true);
+		    } else if (trackedChoice.equals("User Name")) {
+		        saveUserInfo(textBox.getText(), true);
+		    } else {
+		        System.out.println("this else should never happen in the entryEntry 1.0");
+		    }
+		} else if (addorDeleteChoice.equals("Untrack")) {
+		    if (trackedChoice.equals("Keyword")) {
+                saveKeywordInfo(textBox.getText(), false);
+            } else if (trackedChoice.equals("User Name")) {
+                saveUserInfo(textBox.getText(), false);
+            } else {
+                System.out.println("this else should never happen in the entryEntry 2.0");
+            }
 		}
 	}
 
-	public void saveUserToTrue(String name) {		
+	public void saveUserInfo(String name, boolean isTracked) {		
 	    Twitter twitter = new TwitterFactory().getInstance();
 	    try {
 	        User users = twitter.showUser(name);
 	        if (users != null) {
 	            UserEntity newUser = new UserEntity();
 	            newUser.setUserId(users.getId());
-	            newUser.setIsTracked(true);
+	            newUser.setIsTracked(isTracked);
 	            newUser.setRealName(users.getName());
 	            newUser.setUsername(users.getScreenName());
 	            tweetDAO.save(newUser);
-	            this.trackedUsersTable.newTracked(name);
+	            
+	            if (isTracked) {
+	                this.trackedUsersTable.newTracked(name);
+	            } else {
+	                this.trackedUsersTable.setToFalse(name);
+	            }
 	        } else {
 	            // todo print out user doesnt exist
 	        }
@@ -142,12 +165,17 @@ public class StreamingTab {
 	    }
 	}
 	
-	public void saveKeywordToTrue(String keyword) {
+	public void saveKeywordInfo(String keyword, boolean isTracked) {
 	    KeywordEntity keywordSave = new KeywordEntity();
         keywordSave.setKeyword(keyword);
-        keywordSave.setIsTracked(true);
+        keywordSave.setIsTracked(isTracked);
         tweetDAO.save(keywordSave);
-        keywords.newTracked(keyword);
+        
+        if(isTracked) {
+            keywords.newTracked(keyword);
+        } else {
+            this.keywords.setToFalse(keyword);
+        }
 	}
 }
 

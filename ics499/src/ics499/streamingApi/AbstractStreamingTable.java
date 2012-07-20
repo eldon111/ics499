@@ -16,24 +16,29 @@ public abstract class AbstractStreamingTable extends JPanel{
     protected String[][] name;
     protected TweetDAO tweetDAO;
     protected JTable keywordTable; 
-    
-    public void newTracked (String keyword) {        
+        
+    public void newTracked (String tracked) {        
         Iterator<String> iterator = nameList.iterator();
         while (iterator.hasNext()) {
-            if(iterator.next().equals(keyword)) {
+            if(iterator.next().equals(tracked)) {
                 return;
             }
         }
-        nameList.add(keyword);
-        String[] keywordArray = { keyword, "true" };
+        nameList.add(tracked);
+        String[] keywordArray = { tracked, "true" };
         tableModel.addRow(keywordArray);        
     }    
     
-    public void setToFalse(String keyword) {
+    public void setToFalse(String tracked) {
         for (int i = 0; i < nameList.size(); i++) {
-            if (nameList.get(i).equals(keyword)) {
-                tableModel.setValueAt("false", i, 1);
+            if (nameList.get(i).equals(tracked)) {
+                if (columnName[0].equals("UserName")) {
+                    tableModel.removeRow(i);
+                } else {
+                    tableModel.setValueAt("false", i, 1);
+                }
                 return;
+                
             }
         }
         //todo print that this element was not being tracked
