@@ -107,17 +107,18 @@ public class TwitterManager {
 	}
 
 	public QueryResult queryResult(String searchStatement) {
-		
+
 		query = new Query(searchStatement);
-		
+
 		query.setPage(3);
 		query.setRpp(200);
-		
+
 		QueryResult result = null;
 		try {
 			result = twitter.search(query);
 		} catch (TwitterException e) {
 			e.printStackTrace();
+			return null;
 		}
 
 		for (Tweet tweet : result.getTweets()) {
