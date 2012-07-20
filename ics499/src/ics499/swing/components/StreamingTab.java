@@ -1,24 +1,13 @@
 package ics499.swing.components;
 
-import ics499.dataaccess.KeywordEntity;
-import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.UserEntity;
-import ics499.streamingApi.Streaming;
+import ics499.dataaccess.*;
+import ics499.streamingApi.*;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.List;
+import java.awt.event.*;
 
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
+import javax.swing.*;
 
-import twitter4j.Status;
-import twitter4j.Twitter;
-import twitter4j.TwitterException;
-import twitter4j.TwitterFactory;
-import twitter4j.User;
+import twitter4j.*;
 
 public class StreamingTab {
 
@@ -29,7 +18,9 @@ public class StreamingTab {
 	private JButton startStream;
 	private JButton endStream;
 	private Streaming streaming;
-
+	private AbstractStreamingTable keywords;
+	private AbstractStreamingTable trackedUsersTable;
+	
 	public TweetDAO getTweetDAO() {
 		return tweetDAO;
 	}
@@ -90,9 +81,14 @@ public class StreamingTab {
 		});
 
 		panel.add(endStream);
-
+		JPanel panel2 = new JPanel();
+		
+		keywords = new KeywordTable(tweetDAO);
+		panel2.add(keywords);
+		this.trackedUsersTable = new TrackedUserTable(tweetDAO);
+		panel2.add(trackedUsersTable);
 		this.tab = new TabFactory().newStreamingTab(TabFactory.HORIZONTAL,
-				panel, new JPanel(), 0d);
+				panel, panel2, 0d);
 		return tab;
 	}
 
@@ -118,46 +114,40 @@ public class StreamingTab {
 
 		String choice = (String) optionList.getSelectedItem();
 		if (choice.equals("Keyword")) {
-			KeywordEntity keyword = new KeywordEntity();
-			keyword.setKeyword(textBox.getText());
-			keyword.setIsTracked(true);
-			tweetDAO.save(keyword);
+			saveKeywordToTrue(textBox.getText());
 		} else if (choice.equals("User Name")) {
-			choiceUserName();
-
+			saveUserToTrue(textBox.getText());
 		} else {
-			System.out
-					.println("this else should never happen in the entryEntry");
+			System.out.println("this else should never happen in the entryEntry");
 		}
 	}
 
-	private void choiceUserName() {
-		List<UserEntity> user = tweetDAO.findUser(textBox.getText());
-
-		if (user.size() != 0) {
-			UserEntity tempUser = new UserEntity();
-			tempUser = user.get(0);
-			tempUser.setIsTracked(true);
-			tweetDAO.save(tempUser);
-		} else {
-			Twitter twitter = new TwitterFactory().getInstance();
-			List<Status> statuses;
-			try {
-				User users = twitter.showUser(textBox.getText());
-				if (users != null) {
-					UserEntity newUser = new UserEntity();
-					newUser.setUserId(users.getId());
-					newUser.setIsTracked(true);
-					newUser.setRealName(users.getName());
-					newUser.setUsername(users.getScreenName());
-					tweetDAO.save(newUser);
-				} else {
-					// todo print out user doesnt exist
-				}
-			} catch (TwitterException x) {
-				x.printStackTrace();
-			}
-		}
-
+	public void saveUserToTrue(String name) {		
+	    Twitter twitter = new TwitterFactory().getInstance();
+	    try {
+	        User users = twitter.showUser(name);
+	        if (users != null) {
+	            UserEntity newUser = new UserEntity();
+	            newUser.setUserId(users.getId());
+	            newUser.setIsTracked(true);
+	            newUser.setRealName(users.getName());
+	            newUser.setUsername(users.getScreenName());
+	            tweetDAO.save(newUser);
+	            this.trackedUsersTable.newTracked(name);
+	        } else {
+	            // todo print out user doesnt exist
+	        }
+	    } catch (TwitterException x) {
+	        x.printStackTrace();
+	    }
+	}
+	
+	public void saveKeywordToTrue(String keyword) {
+	    KeywordEntity keywordSave = new KeywordEntity();
+        keywordSave.setKeyword(keyword);
+        keywordSave.setIsTracked(true);
+        tweetDAO.save(keywordSave);
+        keywords.newTracked(keyword);
 	}
 }
+
