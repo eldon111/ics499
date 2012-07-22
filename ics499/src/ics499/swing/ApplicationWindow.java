@@ -5,6 +5,7 @@ import ics499.swing.components.StreamingTab;
 import ics499.swing.components.TrendsTab;
 import ics499.swing.components.TweetsTab;
 import ics499.swing.components.UsersTab;
+import ics499.swing.components.UsersTableMenu;
 
 import java.awt.AWTEvent;
 import java.awt.BorderLayout;
@@ -32,26 +33,28 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 /**
- * Main Window for the TwitterWatch Application 
+ * Main Window for the TwitterWatch Application
  * 
  * @author Ryan Brooks
  */
 public class ApplicationWindow implements AWTEventListener, MouseListener {
-
+	
 	private JFrame frame;
 	private TweetsTab tweetsTab;
 	private TrendsTab trendsTab;
 	private UsersTab usersTab;
 	private StreamingTab streamingTab;
 	private SearchTab searchTab;
-
+	
 	/**
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
+	
 		EventQueue.invokeLater(new Runnable() {
-
+			
 			public void run() {
+			
 				// Start ApplicationContext and initialize Main Window
 				ApplicationContext context = new ClassPathXmlApplicationContext(
 						"ics499/application-context.xml");
@@ -63,11 +66,12 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 			}
 		});
 	}
-
+	
 	/**
 	 * Create the application.
 	 */
 	public ApplicationWindow() {
+	
 		try {
 			for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
 				if ("Nimbus".equals(info.getName())) {
@@ -86,12 +90,12 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 			}
 		}
 	}
-
+	
 	/**
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
-
+	
 		// Create main JFrame
 		frame = new JFrame("TwitterWatch");
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -100,13 +104,13 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		frame.setIconImage(Toolkit.getDefaultToolkit().getImage(
 				ApplicationWindow.class.getResource("images/twitSmallpng.png")));
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
+		
 		// Create the JPanel for the logo
 		JPanel imagePanel = new JPanel();
 		imagePanel.setBorder(new LineBorder(new Color(51, 153, 255), 2));
 		imagePanel.setBackground(Color.WHITE);
 		imagePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
-
+		
 		// Create 2 JLabels to hold logo images
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setBackground(Color.WHITE);
@@ -114,43 +118,50 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		lblNewLabel.setIcon(new ImageIcon(ApplicationWindow.class
 				.getResource("images/logo7.png")));
 		imagePanel.add(lblNewLabel);
-
+		
 		// Add logo panel to main JFrame
 		frame.getContentPane().add(imagePanel, BorderLayout.NORTH);
-
+		
 		// Create main JTabbedPane to hold all tabs, add to frame
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
 		tabbedPane.setBorder(new LineBorder(new Color(51, 153, 255), 2));
 		tabbedPane.addMouseListener(this);
 		frame.getContentPane().add(tabbedPane, BorderLayout.CENTER);
-
+		
 		Toolkit.getDefaultToolkit().addAWTEventListener(this,
 				AWTEvent.MOUSE_EVENT_MASK);
-
+		
 		// Create Tabs and add them to JTabbedPane
 		JPanel tweetsTabInstance = tweetsTab.getTab();
 		tabbedPane.addTab(" Tweets ", null, tweetsTabInstance, null);
-
+		
 		JPanel usersTabInstance = usersTab.getTab();
 		tabbedPane.addTab(" Users ", null, usersTabInstance, null);
-
+		
 		JPanel trendsTabInstance = trendsTab.getTab();
 		tabbedPane.addTab(" Trends ", null, trendsTabInstance, null);
-
+		
 		JPanel searchTabInstance = searchTab.getTab();
 		tabbedPane.addTab(" Search ", null, searchTabInstance, null);
-
+		
 		JPanel streaming = streamingTab.getTab();
 		tabbedPane.addTab(" Streaming ", null, streaming, null);
-
+		
+		// add popup menu to the users tab table
+		UsersTableMenu utm = new UsersTableMenu(usersTab);
+		usersTab.getUsersTable().setComponentPopupMenu(utm);
+		usersTab.getUsersTable().addMouseListener(utm);
+		utm.setTweetsTab(tweetsTab);
+		utm.setStreamingTab(streamingTab);
 	}
-
+	
 	@Override
 	public void eventDispatched(AWTEvent event) {
+	
 		if (event instanceof MouseEvent) {
 			MouseEvent e = (MouseEvent) event;
 			if (e.getID() == MouseEvent.MOUSE_CLICKED) {
-
+				
 				Point clickPoint = e.getPoint();
 				if (!tweetsTab.getHeaderRect().contains(clickPoint)) {
 					tweetsTab.destroyPopup();
@@ -158,62 +169,81 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 			}
 		}
 	}
-
+	
 	@Override
 	public void mouseClicked(MouseEvent arg0) {
+	
 		tweetsTab.destroyPopup();
 	}
-
+	
 	public TweetsTab getTweetsTab() {
+	
 		return tweetsTab;
 	}
-
+	
 	public void setTweetsTab(TweetsTab tweetsTab) {
+	
 		this.tweetsTab = tweetsTab;
 	}
-
+	
 	public TrendsTab getTrendsTab() {
+	
 		return trendsTab;
 	}
-
+	
 	public void setTrendsTab(TrendsTab trendsTab) {
+	
 		this.trendsTab = trendsTab;
 	}
-
+	
 	public UsersTab getUsersTab() {
+	
 		return usersTab;
 	}
-
+	
 	public void setUsersTab(UsersTab usersTab) {
+	
 		this.usersTab = usersTab;
 	}
-
+	
 	// UNUSED OVERIDDEN LISTENER METHODS
 	@Override
-	public void mouseEntered(MouseEvent arg0) {}
-
+	public void mouseEntered(MouseEvent arg0) {
+	
+	}
+	
 	@Override
-	public void mouseExited(MouseEvent arg0) {}
-
+	public void mouseExited(MouseEvent arg0) {
+	
+	}
+	
 	@Override
-	public void mousePressed(MouseEvent arg0) {}
-
+	public void mousePressed(MouseEvent arg0) {
+	
+	}
+	
 	@Override
-	public void mouseReleased(MouseEvent arg0) {}
-
+	public void mouseReleased(MouseEvent arg0) {
+	
+	}
+	
 	public StreamingTab getStreamingTab() {
+	
 		return streamingTab;
 	}
-
+	
 	public void setStreamingTab(StreamingTab streamingTab) {
+	
 		this.streamingTab = streamingTab;
 	}
-
+	
 	public SearchTab getSearchTab() {
+	
 		return searchTab;
 	}
-
+	
 	public void setSearchTab(SearchTab searchTab) {
+	
 		this.searchTab = searchTab;
 	}
 }

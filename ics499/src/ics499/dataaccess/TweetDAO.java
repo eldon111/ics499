@@ -178,6 +178,22 @@ public class TweetDAO {
         return results;  
     }
 	
+    
+    @SuppressWarnings("unchecked")
+    public List<KeywordEntity> findAllKeywords() {
+
+        Session currentSession = sessionFactory.getCurrentSession();
+
+        Transaction thisTransaction = currentSession.beginTransaction();
+        Query findAllQuery = currentSession.createQuery("from "
+                + KeywordEntity.class.getSimpleName());
+        List<KeywordEntity> results = findAllQuery.list();
+        thisTransaction.commit();
+
+        return results;
+    }
+    
+    
 	public SessionFactory getSessionFactory() {
 
 		return sessionFactory;
