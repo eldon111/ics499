@@ -148,7 +148,6 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 	@Override
 	public void mousePressed(MouseEvent e) {
 	
-		System.out.println("mouse pressed");
 		pressed = true;
 		processClick(e);
 	}
@@ -156,7 +155,6 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 	@Override
 	public void mouseReleased(MouseEvent e) {
 	
-		System.out.println("mouse released");
 		pressed = false;
 		processClick(e);
 	}
