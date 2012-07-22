@@ -20,14 +20,20 @@ public class ImageHandler {
 		try {
 			url = new URL(userImageURL);
 			imageFile = new File(IMAGE_CACHE_PATH + url.getPath());
-			String extension = imageFile.getName().substring(
-					imageFile.getName().lastIndexOf(".") + 1);
+			int extensionStart = imageFile.getPath().lastIndexOf('.');
+			String extension = (extensionStart >= 0 ? imageFile.getPath()
+					.substring(extensionStart + 1) : "");
+			
+			// if no extension is listed, might as well try .jpg
+			if (extension.equals("")) {
+				imageFile = new File(imageFile.getPath() + ".jpg");
+				extension = "jpg";
+			}
 			
 			if (imageFile.exists()) {
 				return ImageIO.read(imageFile);
 			} else {
-				// System.out.println(imageFile.getAbsolutePath());
-				imageFile.mkdirs();
+				imageFile.getParentFile().mkdirs();
 				imageFile.createNewFile();
 				BufferedImage image = ImageIO.read(url);
 				ImageIO.write(image, extension, imageFile);
