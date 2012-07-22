@@ -20,6 +20,8 @@ public class ImageHandler {
 		try {
 			url = new URL(userImageURL);
 			imageFile = new File(IMAGE_CACHE_PATH + url.getPath());
+			String extension = imageFile.getName().substring(
+					imageFile.getName().lastIndexOf(".") + 1);
 			int extensionStart = imageFile.getPath().lastIndexOf('.');
 			String extension = (extensionStart >= 0 ? imageFile.getPath()
 					.substring(extensionStart + 1) : "");
