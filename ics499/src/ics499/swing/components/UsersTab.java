@@ -11,7 +11,6 @@ import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseListener;
 import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -191,13 +190,43 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 			}
 		}
 		
-		// add popup menu to the users tab
-		usersTable.setComponentPopupMenu(new UsersTableMenu(this));
-		usersTable.addMouseListener((MouseListener) usersTable
-				.getComponentPopupMenu());
-		
 		return this.tab;
 		
+	}
+	
+	public void refreshTable() {
+	
+		List<UserEntity> users;
+		users = tweetDAO.getUsers(0, 50);
+		populateModel(users);
+	}
+	
+	private void populateModel(List<UserEntity> users) {
+	
+		userCache.clear();
+		
+		ArrayList<List> rows = new ArrayList<List>();
+		for (UserEntity u : users) {
+			userCache.put(u.getUserId(), u);
+			
+			ArrayList<Object> entityData = new ArrayList<Object>();
+			entityData.add(u.getProfileImageURL());
+			entityData.add(u.getUserId());
+			entityData.add(u.getUsername());
+			entityData.add(u.getRealName());
+			entityData.add(u.getDescription());
+			entityData.add(u.getIsTracked());
+			
+			rows.add(entityData);
+		}
+		
+		ListTableModel model = (ListTableModel) usersTable.getModel();
+		
+		if (model.getRowCount() > 0) {
+			model.removeRowRange(0, model.getRowCount() - 1);
+		}
+		
+		model.insertRows(0, rows);
 	}
 	
 	@Override

@@ -1,6 +1,5 @@
 package ics499.swing.components;
 
-import ics499.dataaccess.TweetEntity;
 import ics499.filtering.TweetFilterer;
 import ics499.filtering.UserFilter;
 
@@ -9,12 +8,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
-import java.util.List;
 
-import javax.swing.Box;
-import javax.swing.JButton;
 import javax.swing.JMenuItem;
-import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
@@ -27,14 +22,15 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 	
 	JMenuItem mViewTweets;
 	JMenuItem mTrackUser;
+	JMenuItem mUntrackUser;
 	
 	JTabbedPane pane;
 	Component component;
 	
 	UsersTab usersTab;
 	
-	JPanel tweetsTab;
-	JPanel streamingTab;
+	TweetsTab tweetsTab;
+	StreamingTab streamingTab;
 	
 	boolean pressed = false;
 	
@@ -45,9 +41,11 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 		// add menu items
 		mViewTweets = new JMenuItem("View User's Tweets");
 		mTrackUser = new JMenuItem("Track This User");
+		mUntrackUser = new JMenuItem("Untrack This User");
 		
 		add(mViewTweets);
 		add(mTrackUser);
+		add(mUntrackUser);
 		
 		// add listeners to each menu item
 		for (Component item : this.getComponents()) {
@@ -55,6 +53,16 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 				((JMenuItem) item).addActionListener(this);
 			}
 		}
+	}
+	
+	public void setTweetsTab(TweetsTab tweetsTab) {
+	
+		this.tweetsTab = tweetsTab;
+	}
+	
+	public void setStreamingTab(StreamingTab streamingTab) {
+	
+		this.streamingTab = streamingTab;
 	}
 	
 	@Override
@@ -72,45 +80,14 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 			}
 		}
 		
-		for (int i = 0; i < pane.getTabCount(); i++) {
-			if (pane.getTitleAt(i).equals(" Tweets ")) {
-				tweetsTab = (JPanel) pane.getComponentAt(i);
-			}
-			if (pane.getTitleAt(i).equals(" Streaming ")) {
-				streamingTab = (JPanel) pane.getComponentAt(i);
-			}
-		}
-		
 		// User clicked 'View Users's Tweets'
 		if (e.getSource() == mViewTweets) {
+			
 			// switch to Tweets Tab (JPanel)
-			pane.setSelectedComponent(tweetsTab);
-			
-			// find the TweetsTab class
-			TweetsTab tt = null;
-			List<TweetEntity> tweets;
-			
-			for (Component c : tweetsTab.getComponents()) {
-				if (c instanceof Box) {
-					
-					Component[] boxComponents = ((Box) c).getComponents();
-					for (Component bc : boxComponents) {
-						if (bc instanceof JButton) {
-							ActionListener[] als = bc
-									.getListeners(ActionListener.class);
-							tt = (TweetsTab) als[0];
-							break;
-						}
-					}
-					
-					if (tt != null) {
-						break;
-					}
-				}
-			}
+			pane.setSelectedComponent(tweetsTab.getTab());
 			
 			// get Filterer ready with userId
-			TweetFilterer tf = tt.getTweetFilterer();
+			TweetFilterer tf = tweetsTab.getTweetFilterer();
 			tf.clearFilters();
 			int row = usersTab.getUsersTable().getSelectedRow();
 			int col = 1; // User ID column
@@ -118,15 +95,27 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 					.getValueAt(row, col);
 			tf.addFilter(new UserFilter(id));
 			
-			// for (Component c : tweetsTab.getComponents()) {
-			// if (c instanceof JButton) {
-			// ActionListener[] als = c.getListeners(ActionListener.class);
-			// tt = (TweetsTab) als[0];
-			// break;
-			// }
-			// }
+			// show user's tweets
+			tweetsTab.refreshTable();
+		}
+		
+		// User clicked 'Track/Untrack User'
+		if (e.getSource() == mTrackUser || e.getSource() == mUntrackUser) {
 			
-			tt.refreshTable();
+			// get user name
+			int row = usersTab.getUsersTable().getSelectedRow();
+			int col = 2; // User name column
+			String name = (String) usersTab.getUsersTable().getModel()
+					.getValueAt(row, col);
+			col = 5; // tracked column
+			boolean isTracked = (Boolean) usersTab.getUsersTable().getModel()
+					.getValueAt(row, col);
+			
+			// change user's tracked status
+			streamingTab.saveUserInfo(name, !isTracked);
+			
+			// update users table view
+			usersTab.refreshTable();
 		}
 	}
 	
@@ -141,6 +130,17 @@ public class UsersTableMenu extends JPopupMenu implements ActionListener,
 			int row = usersTable.rowAtPoint(e.getPoint());
 			if (row >= 0) {
 				usersTable.setRowSelectionInterval(row, row);
+			}
+			int col = 5; // tracked column
+			boolean isTracked = (Boolean) usersTab.getUsersTable().getModel()
+					.getValueAt(row, col);
+			
+			if (isTracked) {
+				mUntrackUser.setVisible(true);
+				mTrackUser.setVisible(false);
+			} else {
+				mUntrackUser.setVisible(false);
+				mTrackUser.setVisible(true);
 			}
 		}
 	}
