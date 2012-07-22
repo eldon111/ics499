@@ -1,5 +1,6 @@
 package ics499.swing.components;
 
+import ics499.dataaccess.ImageHandler;
 import ics499.dataaccess.TweetDAO;
 import ics499.dataaccess.UserEntity;
 import ics499.swing.tablemodel.ListTableModel;
@@ -11,14 +12,12 @@ import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
@@ -271,7 +270,8 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 		
 		String userImageURL = user.getProfileImageURL();
 		try {
-			userImage = ImageIO.read(new URL(userImageURL));
+			// userImage = ImageIO.read(new URL(userImageURL));
+			userImage = ImageHandler.getUserImage(userImageURL);
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 			System.out.println(e.getStackTrace());

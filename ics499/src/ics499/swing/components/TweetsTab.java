@@ -1,5 +1,6 @@
 package ics499.swing.components;
 
+import ics499.dataaccess.ImageHandler;
 import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 import ics499.export.TwitterFileWriter;
@@ -21,7 +22,6 @@ import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.File;
-import java.net.URL;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -29,7 +29,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
@@ -348,7 +347,8 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		
 		String userImageURL = tweet.getUserId().getProfileImageURL();
 		try {
-			userImage = ImageIO.read(new URL(userImageURL));
+			// userImage = ImageIO.read(new URL(userImageURL));
+			userImage = ImageHandler.getUserImage(userImageURL);
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 			System.out.println(e.getStackTrace());
