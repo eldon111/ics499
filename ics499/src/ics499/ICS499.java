@@ -144,7 +144,7 @@ public class ICS499 implements ActionListener {
 			
 			tf.clearFilters();
 			// tf.addFilter(new TextFilter("cOnSerVatiVe", false));
-			// tf.addFilter(new TextFilter("liberal", false));
+			tf.addFilter(new TextFilter("romney", false));
 			// tf.addFilter(new TextFilter("deficit and (obama or romney)",
 			// false));
 			// tf.addFilter(new UserFilter(new long[] { 206822202l, 603279939l
@@ -154,7 +154,8 @@ public class ICS499 implements ActionListener {
 			// tf.addFilter(new DateFilter(ft.parse("2012-06-30"), ft
 			// .parse("2012-06-14")));
 			
-			tf.addFilter(new TextFilter("A \"B B B\" or c (d || e) f", false));
+			// tf.addFilter(new TextFilter("A \"B B B\" or c (d || e) f",
+			// false));
 			// tf.addFilter(new TextFilter("A and ((B & C) or D) and E",
 			// false));
 			

@@ -1,21 +1,10 @@
 package ics499;
 
 import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.UserEntity;
 
-import java.awt.Image;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
-import javax.imageio.ImageIO;
 
 import twitter4j.Paging;
 import twitter4j.Query;
@@ -42,34 +31,34 @@ public class TwitterManager {
 		
 	}
 	
-	public Image getProfileImage(UserEntity user) {
-	
-		Image image = null;
-		
-		try {
-			// grab full URL
-			URL url = new URL(user.getProfileImageURL());
-			
-			// setup local file location
-			File file = new File("images/" + user.getUserId() + "."
-					+ url.getPath());
-			
-			// grab file from disk if it exists, otherwise from the net
-			if (file.exists()) {
-				InputStream is = new BufferedInputStream(new FileInputStream(
-						file));
-				image = ImageIO.read(is);
-			} else {
-				image = ImageIO.read(url);
-			}
-		} catch (MalformedURLException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		
-		return image;
-	}
+	// public Image getProfileImage(UserEntity user) {
+	//
+	// Image image = null;
+	//
+	// try {
+	// // grab full URL
+	// URL url = new URL(user.getProfileImageURL());
+	//
+	// // setup local file location
+	// File file = new File("images/" + user.getUserId() + "."
+	// + url.getPath());
+	//
+	// // grab file from disk if it exists, otherwise from the net
+	// if (file.exists()) {
+	// InputStream is = new BufferedInputStream(new FileInputStream(
+	// file));
+	// image = ImageIO.read(is);
+	// } else {
+	// image = ImageIO.read(url);
+	// }
+	// } catch (MalformedURLException e) {
+	// e.printStackTrace();
+	// } catch (IOException e) {
+	// e.printStackTrace();
+	// }
+	//
+	// return image;
+	// }
 	
 	public void setQueryStatement() {
 	

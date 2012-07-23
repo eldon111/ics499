@@ -257,6 +257,21 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		
 	}
 	
+	public void setPage(int page) {
+	
+		if (page < 0) {
+			return;
+		}
+		
+		// index to 1 instead of 0
+		this.firstResult = page * PAGING_INCREMENT + 1;
+		List<TweetEntity> tweets = tweetFilterer.getFilteredData(
+				this.firstResult - 1, PAGING_INCREMENT);
+		populateModel(tweets);
+		String pageLabelText = this.formatPageLabelText();
+		this.pageLabel.setText(pageLabelText);
+	}
+	
 	@Override
 	public void actionPerformed(ActionEvent event) {
 	
@@ -576,6 +591,11 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		return "Showing " + this.firstResult + " - "
 				+ (this.firstResult + numOfTweetsShowing - 1) + "  of  "
 				+ NumberFormat.getInstance().format(totalCount);
+	}
+	
+	public JTable getUsersTable() {
+	
+		return usersTable;
 	}
 	
 	private int getTweetCount() {
