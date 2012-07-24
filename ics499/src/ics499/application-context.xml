@@ -56,6 +56,7 @@
 		<property name="streamingTab" ref="streamingTab"/>
 		<property name="searchTab" ref="searchTab"/>
 	</bean>
+	
 
 	<bean id="streamingTab" class="ics499.swing.components.StreamingTab">
 		<property name="tweetDAO" ref="tweetDAO" />
