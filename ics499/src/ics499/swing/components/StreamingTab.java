@@ -153,9 +153,9 @@ public class StreamingTab {
 	            tweetDAO.save(newUser);
 	            
 	            if (isTracked) {
-	                this.trackedUsersTable.newTracked(name);
+	                this.trackedUsersTable.newTracked(users.getScreenName());
 	            } else {
-	                this.trackedUsersTable.setToFalse(name);
+	                this.trackedUsersTable.setToFalse(users.getScreenName());
 	            }
 	        } else {
 	            // todo print out user doesnt exist
