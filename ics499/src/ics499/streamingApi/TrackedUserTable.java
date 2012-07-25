@@ -1,13 +1,15 @@
 package ics499.streamingApi;
 
 import ics499.dataaccess.*;
+import ics499.swing.components.*;
 
 import java.util.*;
 
 public class TrackedUserTable extends AbstractStreamingTable {
     
     
-    public TrackedUserTable (TweetDAO tweetDAO) {
+    public TrackedUserTable (TweetDAO tweetDAO, StreamingTab streamingTab) {
+        this.streamingTab = streamingTab;
         this.tweetDAO = tweetDAO;
         accessDAO();
         this.setupJPanel();

@@ -1,25 +1,13 @@
 package ics499.swing.components;
 
-import ics499.dataaccess.KeywordEntity;
-import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.UserEntity;
-import ics499.streamingApi.AbstractStreamingTable;
-import ics499.streamingApi.KeywordTable;
-import ics499.streamingApi.Streaming;
-import ics499.streamingApi.TrackedUserTable;
+import ics499.dataaccess.*;
+import ics499.streamingApi.*;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
+import javax.swing.*;
 
-import twitter4j.Twitter;
-import twitter4j.TwitterException;
-import twitter4j.TwitterFactory;
-import twitter4j.User;
+import twitter4j.*;
 
 public class StreamingTab {
 	
@@ -107,9 +95,9 @@ public class StreamingTab {
 		panel.add(endStream);
 		JPanel panel2 = new JPanel();
 		
-		keywords = new KeywordTable(tweetDAO);
+		keywords = new KeywordTable(tweetDAO, this);
 		panel2.add(keywords);
-		this.trackedUsersTable = new TrackedUserTable(tweetDAO);
+		this.trackedUsersTable = new TrackedUserTable(tweetDAO, this);
 		panel2.add(trackedUsersTable);
 		this.tab = new TabFactory().newStreamingTab(TabFactory.HORIZONTAL,
 				panel, panel2, 0d);
@@ -160,8 +148,7 @@ public class StreamingTab {
 			}
 		}
 	}
-<<<<<<< HEAD
-
+/**
 	public void saveUserInfo(String name, boolean isTracked) {		
 	    Twitter twitter = new TwitterFactory().getInstance();
 	    try {
@@ -185,8 +172,8 @@ public class StreamingTab {
 	    } catch (TwitterException x) {
 	        x.printStackTrace();
 	    }
-=======
-	
+	}
+**/
 	public void saveUserInfo(String name, boolean isTracked) {
 	
 		Twitter twitter = new TwitterFactory().getInstance();
@@ -215,13 +202,12 @@ public class StreamingTab {
 		} catch (TwitterException x) {
 			x.printStackTrace();
 		}
->>>>>>> d07be0aa94cbc7f12f1189f5be1548916599ee51
 	}
 	
 	public void saveKeywordInfo(String keyword, boolean isTracked) {
 	
 		KeywordEntity keywordSave = new KeywordEntity();
-		keywordSave.setKeyword(keyword);
+		keywordSave.setKeyword(keyword.toLowerCase());
 		keywordSave.setIsTracked(isTracked);
 		tweetDAO.save(keywordSave);
 		
