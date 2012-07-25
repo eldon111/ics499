@@ -443,6 +443,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener, MouseLi
 		}
 		
 		model.insertRows(0, rows);
+		usersTable.getTableHeader().repaint();
 	}
 	
 	/**
