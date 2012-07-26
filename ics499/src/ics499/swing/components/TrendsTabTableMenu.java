@@ -14,27 +14,27 @@ import javax.swing.SwingUtilities;
 
 public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 		MouseListener {
-	
+
 	private static final long serialVersionUID = 7094984816026872428L;
-	
+
 	JMenuItem searchTrackTrend;
 	JMenuItem searchUntrackTrend;
 	JTabbedPane pane;
 	Component component;
 	TrendsTab trendTab;
 	StreamingTab streamingTab;
-	
+
 	public TrendsTabTableMenu(TrendsTab trendTab) {
-	
+
 		this.trendTab = trendTab;
-		
+
 		// add menu items
 		searchTrackTrend = new JMenuItem("Track This Trend");
 		searchUntrackTrend = new JMenuItem("Untrack This Trend");
-		
+
 		add(searchTrackTrend);
 		add(searchUntrackTrend);
-		
+
 		// add listeners to each menu item
 		for (Component item : this.getComponents()) {
 			if (item instanceof JMenuItem) {
@@ -42,15 +42,15 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 			}
 		}
 	}
-	
+
 	public void setStreamingTab(StreamingTab streamingTab) {
-	
+
 		this.streamingTab = streamingTab;
 	}
-	
+
 	@Override
 	public void actionPerformed(ActionEvent e) {
-	
+
 		// find tabbed pane ancestor (if one exists)
 		if (pane == null) {
 			component = trendTab.getTab();
@@ -62,7 +62,7 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 				component = component.getParent();
 			}
 		}
-		
+
 		// User clicked 'Track/Untrack Trends'
 		if (e.getSource() == searchTrackTrend
 				|| e.getSource() == searchUntrackTrend) {
@@ -83,58 +83,57 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 							.getValueAt(row, col);
 				}
 			}
-			
+
 			if (e.getSource() == searchTrackTrend) {
 				isTracked = true;
 			}
 			if (e.getSource() == searchUntrackTrend) {
 				isTracked = false;
 			}
-			
+
 			streamingTab.saveKeywordInfo(name, isTracked);
 		}
-		
+
 	}
-	
+
 	@Override
 	public void mousePressed(MouseEvent e) {
-	
+
 		if (SwingUtilities.isRightMouseButton(e)) {
 			JTable table = null;
-			
-			if (trendTab.getUsersTableOne().contains(e.getXOnScreen(),
-					e.getYOnScreen())) {
+
+			if (e.getSource() == trendTab.getUsersTableOne()) {
 				table = trendTab.getUsersTableOne();
-			} else if (trendTab.getUsersTable().contains(e.getPoint())) {
+			} else if (e.getSource() == trendTab.getUsersTable()) {
 				table = trendTab.getUsersTable();
 			}
-			
+
 			int row = table.rowAtPoint(e.getPoint());
-			
+
 			if (table != null && row >= 0) {
 				table.setRowSelectionInterval(row, row);
 			}
 		}
 	}
-	
+
 	@Override
 	public void mouseReleased(MouseEvent e) {
-	
+
 	}
-	
+
 	@Override
 	public void mouseClicked(MouseEvent e) {
-	
+
 	}
-	
+
 	@Override
 	public void mouseEntered(MouseEvent e) {
-	
+
 	}
-	
+
 	@Override
 	public void mouseExited(MouseEvent e) {
-	
+
 	}
-	
+
 }
