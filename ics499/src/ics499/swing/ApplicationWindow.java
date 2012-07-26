@@ -7,6 +7,8 @@ import ics499.swing.components.TweetsTab;
 import ics499.swing.components.TweetsTableMenu;
 import ics499.swing.components.UsersTab;
 import ics499.swing.components.UsersTableMenu;
+import ics499.swing.components.SearchTabTableMenu;
+import ics499.swing.components.TrendsTabTableMenu;
 
 import java.awt.AWTEvent;
 import java.awt.BorderLayout;
@@ -155,12 +157,26 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		utm.setTweetsTab(tweetsTab);
 		utm.setStreamingTab(streamingTab);
 		
+		// add popup menu to the Search tab table
+		SearchTabTableMenu stm = new SearchTabTableMenu(searchTab);
+		searchTab.getUsersTable().setComponentPopupMenu(stm);
+		searchTab.getUsersTable().addMouseListener(stm);
+		stm.setStreamingTab(streamingTab);
+		
 		// add popup menu to the tweets tab table
 		TweetsTableMenu ttm = new TweetsTableMenu(tweetsTab);
 		tweetsTab.getUsersTable().setComponentPopupMenu(ttm);
 		tweetsTab.getUsersTable().addMouseListener(ttm);
 		ttm.setUsersTab(usersTab);
 		ttm.setStreamingTab(streamingTab);
+		
+		// add popup menu to the Trends tab table
+		TrendsTabTableMenu ttt = new TrendsTabTableMenu(trendsTab);
+		trendsTab.getUsersTable().setComponentPopupMenu(ttt);
+		trendsTab.getUsersTableOne().setComponentPopupMenu(ttt);
+		trendsTab.getUsersTable().addMouseListener(ttt);
+		trendsTab.getUsersTableOne().addMouseListener(ttt);
+		ttt.setStreamingTab(streamingTab);
 	}
 	
 	@Override
