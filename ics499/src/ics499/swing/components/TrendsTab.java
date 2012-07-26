@@ -17,11 +17,9 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-
-import twitter4j.QueryResult;
 import twitter4j.Trend;
 import twitter4j.Trends;
-import twitter4j.Tweet;
+
 
 @SuppressWarnings("rawtypes")
 public class TrendsTab implements ActionListener{
