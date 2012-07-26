@@ -257,6 +257,21 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		
 	}
 	
+	public void setPage(int page) {
+	
+		if (page < 0) {
+			return;
+		}
+		
+		// index to 1 instead of 0
+		this.firstResult = page * PAGING_INCREMENT + 1;
+		List<TweetEntity> tweets = tweetFilterer.getFilteredData(
+				this.firstResult - 1, PAGING_INCREMENT);
+		populateModel(tweets);
+		String pageLabelText = this.formatPageLabelText();
+		this.pageLabel.setText(pageLabelText);
+	}
+	
 	@Override
 	public void actionPerformed(ActionEvent event) {
 	
@@ -478,9 +493,18 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 	
 	public void refreshTable() {
 	
+		// repopulate the table with filtered tweets
 		List<TweetEntity> tweets;
 		tweets = tweetFilterer.getFilteredData(0, PAGING_INCREMENT);
 		populateModel(tweets);
+		
+		// this is to select and show the first result
+		try {
+			usersTable.setRowSelectionInterval(0, 0);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 	}
 	
 	/**
@@ -567,6 +591,11 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		return "Showing " + this.firstResult + " - "
 				+ (this.firstResult + numOfTweetsShowing - 1) + "  of  "
 				+ NumberFormat.getInstance().format(totalCount);
+	}
+	
+	public JTable getUsersTable() {
+	
+		return usersTable;
 	}
 	
 	private int getTweetCount() {

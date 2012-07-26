@@ -4,6 +4,7 @@ import ics499.swing.components.SearchTab;
 import ics499.swing.components.StreamingTab;
 import ics499.swing.components.TrendsTab;
 import ics499.swing.components.TweetsTab;
+import ics499.swing.components.TweetsTableMenu;
 import ics499.swing.components.UsersTab;
 import ics499.swing.components.UsersTableMenu;
 
@@ -153,6 +154,13 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		usersTab.getUsersTable().addMouseListener(utm);
 		utm.setTweetsTab(tweetsTab);
 		utm.setStreamingTab(streamingTab);
+		
+		// add popup menu to the tweets tab table
+		TweetsTableMenu ttm = new TweetsTableMenu(tweetsTab);
+		tweetsTab.getUsersTable().setComponentPopupMenu(ttm);
+		tweetsTab.getUsersTable().addMouseListener(ttm);
+		ttm.setUsersTab(usersTab);
+		ttm.setStreamingTab(streamingTab);
 	}
 	
 	@Override
