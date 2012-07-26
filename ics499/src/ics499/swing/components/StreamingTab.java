@@ -36,6 +36,7 @@ public class StreamingTab {
 	
 	}
 	
+		
 	public JPanel getTab() {
 	
 		if (this.tab != null) {

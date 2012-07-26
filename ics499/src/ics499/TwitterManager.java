@@ -117,7 +117,9 @@ public class TwitterManager {
 	
 	public void requestLogin(String username, String password) {
 	
+		//twitter.setOAuthConsumer("Codedoct", "Rumba@12");
 		twitter.setOAuthConsumer(username, password);
+		
 	}
 	
 	public List<Trends> dailyTrends() {
