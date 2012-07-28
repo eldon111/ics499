@@ -9,6 +9,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 
 import twitter4j.Status;
 
@@ -200,6 +201,19 @@ public class TweetDAO {
 		thisTransaction.commit();
 		
 		return results;
+	}
+	
+	public Long getUserCount() {
+		Session session = sessionFactory.getCurrentSession();
+		Transaction transaction = session.beginTransaction();
+		Criteria crit = session.createCriteria(UserEntity.class);
+		
+		Long count = (Long) crit.setProjection(Projections.rowCount())
+				.uniqueResult();
+		
+		transaction.commit();
+		
+		return count;
 	}
 	
 	public SessionFactory getSessionFactory() {
