@@ -45,11 +45,16 @@ public class SearchTab implements ActionListener {
 	ApplicationWindow wind = new ApplicationWindow();
 	private Map<String, Tweet> searchCache = new HashMap<String, Tweet>();
 
-	public void Doit() {
+	public void populateSearch() {
 		searchQuery = textBox.getText();
 		result = tsearch.queryResult(searchQuery);
 		populateModel(result);
 
+	}
+	
+	public JTable getUsersTable() {
+		
+		return usersTable;
 	}
 
 	public JPanel getTab() {
@@ -67,8 +72,7 @@ public class SearchTab implements ActionListener {
 
 		textBox = new JTextField("Enter your search query");
 
-		searchQuery = "metrostate";
-
+		
 		// Get Tweets to initialize JTable
 		result = tsearch.queryResult("USA");
 
@@ -98,8 +102,18 @@ public class SearchTab implements ActionListener {
 		columnNames.add("User name");
 		columnNames.add("User Tweet");
 
-		// Create Tweets Table
-		usersTable = new JTable();
+		// Create Users Table
+		usersTable = new JTable() {
+					
+				
+				private static final long serialVersionUID = -1698365488319779858L;
+
+					@Override
+				public boolean isCellEditable(int rowIndex, int colIndex) {
+					
+						return false;
+				}
+		};
 		usersTable.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		usersTable.setRowHeight(23);
 		usersTable.setShowGrid(false);
@@ -164,7 +178,7 @@ public class SearchTab implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		Doit();
+		populateSearch();
 	}
 
 }

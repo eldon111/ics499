@@ -269,7 +269,7 @@ public class TabFactory {
 		return tab;
 	}
 	
-	public JPanel newTrendsTab(JComponent firstPanel, JComponent secondPanel) {
+	public JPanel newTrendsTab(JComponent firstPanel, JComponent secondPanel,JButton refresh) {
 	
 		if (!(firstPanel instanceof JPanel)
 				&& !(firstPanel instanceof JScrollPane)
@@ -328,10 +328,11 @@ public class TabFactory {
 		
 		Component horizontalGlueSouthBox = Box.createHorizontalGlue();
 		horizontalBoxSouth.add(horizontalGlueSouthBox);
-		
+		horizontalBoxSouth.add(refresh);
 		Component rigidAreaSouthBox_2 = Box.createRigidArea(new Dimension(10,
 				20));
 		horizontalBoxSouth.add(rigidAreaSouthBox_2);
+		
 		
 		return tab;
 	}

@@ -110,7 +110,7 @@ public class TwitterManager {
 			e.printStackTrace();
 			return null;
 		}
-		
+
 		return result;
 		
 	}
