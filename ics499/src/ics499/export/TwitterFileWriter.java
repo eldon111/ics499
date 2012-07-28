@@ -133,7 +133,7 @@ public class TwitterFileWriter {
 			for (int i = 0; i < userList.size(); i++) {
 				UserEntity user = userList.get(i);
 
-				exporter.addRow(user.getUserId(), user.getUsername(), user.getRealName(), user.getIsTracked(), user.getCreated());
+				exporter.addRow(user.getUserId(), user.getUsername(), user.getRealName(), user.getIsTracked(), user.getDescription(),user.getCreated());
 			}
 
 			exporter.finishExporting();

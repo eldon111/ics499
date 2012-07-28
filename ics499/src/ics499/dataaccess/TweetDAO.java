@@ -113,7 +113,7 @@ public class TweetDAO {
 		
 		Transaction thisTransaction = currentSession.beginTransaction();
 		Query findAllQuery = currentSession.createQuery("from UserEntity");
-		findAllQuery.setFirstResult(pageNum * resultsPerPage);
+		findAllQuery.setFirstResult(pageNum);
 		findAllQuery.setMaxResults(resultsPerPage);
 		List<UserEntity> results = findAllQuery.list();
 		thisTransaction.commit();

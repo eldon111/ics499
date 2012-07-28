@@ -199,10 +199,16 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 						((JButton) boxComponents[j]).addActionListener(this);
 					} else if (boxComponents[j] instanceof JLabel) {
 						// Add Listener to JLabel to change text
+						this.pageLabel = (JLabel) boxComponents[j];
+						String pageLabelText = this.formatPageLabelText();
+						this.pageLabel.setText(pageLabelText);
 					}
 				}
 			}
 		}
+		
+		// initialize this here, so it will have correct look and feel
+		fc = new JFileChooser();
 		
 		return this.tab;
 		
