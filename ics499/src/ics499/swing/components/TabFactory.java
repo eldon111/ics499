@@ -400,4 +400,84 @@ public class TabFactory {
 		return tab;
 	}
 	
+	public JPanel newLoginTab(JButton enter,
+			JTextField textBox,JTextField textBox1) {
+	
+		
+		
+		// Main Tab to return
+		JPanel tab = new JPanel();
+		
+		// SET TAB PROPERTIES
+		tab.setBorder(new LineBorder(new Color(51, 153, 255)));
+		tab.setLayout(new BorderLayout(0, 0));
+		
+				
+		Box horizontalBoxCenter = Box.createHorizontalBox();
+		//horizontalBoxCenter.setLayout(new BorderLayout());
+		tab.add(horizontalBoxCenter, BorderLayout.CENTER);
+		
+		//Component rigidAreaNorthBox = Box.createRigidArea(new Dimension(0, 30));
+		//horizontalBoxCenter.add(rigidAreaNorthBox);
+		
+		//Component horizontalGlueNorthBox = Box.createHorizontalGlue();
+		//horizontalBoxCenter.add(horizontalGlueNorthBox);		
+		
+		//Component rigidAreaNorthBox_2 = Box.createRigidArea(new Dimension(0, 30));
+		//horizontalBoxCenter.add(rigidAreaNorthBox_2);	
+		
+		Box HolderBoxNorth = Box.createHorizontalBox();
+		HolderBoxNorth.add(textBox);
+		horizontalBoxCenter.add(HolderBoxNorth, BorderLayout.NORTH);
+		
+		Box HolderBoxCenter = Box.createHorizontalBox();
+		HolderBoxCenter.add(textBox1);
+		horizontalBoxCenter.add(HolderBoxCenter, BorderLayout.CENTER);
+		
+		Box HolderBoxSouth = Box.createHorizontalBox();
+		HolderBoxSouth.add(enter);
+		horizontalBoxCenter.add(HolderBoxSouth, BorderLayout.SOUTH);		
+		
+		
+		// padding on East and West
+		Component rigidAreaEast = Box.createRigidArea(new Dimension(8, 20));
+		tab.add(rigidAreaEast, BorderLayout.EAST);
+		
+		Component rigidAreaWest = Box.createRigidArea(new Dimension(8, 30));
+		tab.add(rigidAreaWest, BorderLayout.WEST);
+		
+		// North Horizontal Box to hold export button
+		Box horizontalBoxNorth = Box.createHorizontalBox();
+		horizontalBoxNorth.setPreferredSize(new Dimension(0, 50));
+		tab.add(horizontalBoxNorth, BorderLayout.NORTH);
+		
+		
+		Component rigidAreaNorthBox1 = Box.createRigidArea(new Dimension(10, 25));
+		horizontalBoxNorth.add(rigidAreaNorthBox1);
+		
+		Component horizontalGlueNorthBox1 = Box.createHorizontalGlue();
+		horizontalBoxNorth.add(horizontalGlueNorthBox1);		
+		
+		
+		Component rigidAreaNorthBox_21 = Box.createRigidArea(new Dimension(50,	30));
+		horizontalBoxNorth.add(rigidAreaNorthBox_21);		
+		
+		// south horizontal box to hold pagination buttons
+		Box horizontalBoxSouth = Box.createHorizontalBox();
+		horizontalBoxSouth.setPreferredSize(new Dimension(0, 413));
+		
+		Component rigidAreaSouthBox = Box.createRigidArea(new Dimension(8, 20));
+		horizontalBoxSouth.add(rigidAreaSouthBox);
+		tab.add(horizontalBoxSouth, BorderLayout.SOUTH);
+		
+		Component horizontalGlueSouthBox = Box.createHorizontalGlue();
+		horizontalBoxSouth.add(horizontalGlueSouthBox);
+		
+		Component rigidAreaSouthBox_2 = Box.createRigidArea(new Dimension(8,
+				20));
+		horizontalBoxSouth.add(rigidAreaSouthBox_2);
+		
+		return tab;
+	}
+	
 }

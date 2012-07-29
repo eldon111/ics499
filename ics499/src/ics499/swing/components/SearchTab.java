@@ -131,7 +131,7 @@ public class SearchTab implements ActionListener {
 
 		// Put Table and TextArea in a ScrollPane
 		tableScrollPane = new JScrollPane(usersTable);
-
+		
 		// Get a TwitterTab instance with our configured scrollpanes
 		return this.tab = new TabFactory().newSearchTab(tableScrollPane,
 				enterKey, textBox);

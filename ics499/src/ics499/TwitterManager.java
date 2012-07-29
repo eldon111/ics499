@@ -117,8 +117,12 @@ public class TwitterManager {
 	
 	public void requestLogin(String username, String password) {
 	
-		twitter.setOAuthConsumer(username, password);
+		twitter.setOAuthConsumer(username, password);	
 		
+	}
+	
+	public void shutDownInstance(){
+		twitter.shutdown();
 	}
 	
 	public List<Trends> dailyTrends() {

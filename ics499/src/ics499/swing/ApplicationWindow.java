@@ -4,11 +4,13 @@ import ics499.swing.components.SearchTab;
 import ics499.swing.components.StreamingTab;
 import ics499.swing.components.TrendsTab;
 import ics499.swing.components.TweetsTab;
-import ics499.swing.components.TweetsTableMenu;
 import ics499.swing.components.UsersTab;
+import ics499.swing.components.LoginTab;
+import ics499.swing.components.TweetsTableMenu;
 import ics499.swing.components.UsersTableMenu;
 import ics499.swing.components.SearchTabTableMenu;
 import ics499.swing.components.TrendsTabTableMenu;
+
 
 import java.awt.AWTEvent;
 import java.awt.BorderLayout;
@@ -43,11 +45,13 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class ApplicationWindow implements AWTEventListener, MouseListener {
 	
 	private JFrame frame;
+	private LoginTab loginTab;
 	private TweetsTab tweetsTab;
 	private TrendsTab trendsTab;
 	private UsersTab usersTab;
 	private StreamingTab streamingTab;
 	private SearchTab searchTab;
+	
 	
 	/**
 	 * Launch the application.
@@ -135,6 +139,9 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 				AWTEvent.MOUSE_EVENT_MASK);
 		
 		// Create Tabs and add them to JTabbedPane
+		JPanel loginTabInstance = loginTab.getTab();
+		tabbedPane.addTab(" Login ", null, loginTabInstance, null);
+		
 		JPanel tweetsTabInstance = tweetsTab.getTab();
 		tabbedPane.addTab(" Tweets ", null, tweetsTabInstance, null);
 		
@@ -269,5 +276,13 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 	public void setSearchTab(SearchTab searchTab) {
 	
 		this.searchTab = searchTab;
+	}
+
+	public LoginTab getLoginTab() {
+		return loginTab;
+	}
+
+	public void setLoginTab(LoginTab loginTab) {
+		this.loginTab = loginTab;
 	}
 }
