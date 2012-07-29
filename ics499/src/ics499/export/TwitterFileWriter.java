@@ -11,7 +11,9 @@ import ics499.dataaccess.UserEntity;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 import org.hibernate.Query;
 import org.hibernate.Session;
@@ -93,13 +95,13 @@ public class TwitterFileWriter {
 			System.out.println(opts.getNullString());
 			System.out.println(opts.getQuote());
 
-			exporter.addColumn("TweetID", "Text");
+			exporter.addColumn("TweetID", "UserId", "UserName", "Text", "IsRetweet", "Date");
 
 			for (int i = 0; i < tweetList.size(); i++) {
 				TweetEntity tweet = tweetList.get(i);
 				UserEntity user = tweet.getUserId();
 
-				exporter.addRow(tweet.getTweetId(), tweet.getText());
+				exporter.addRow(tweet.getTweetId(), user.getUserId(), user.getUsername(), tweet.getText(), tweet.getIsRetweet(), tweet.getDate());
 			}
 
 			exporter.finishExporting();
@@ -112,5 +114,38 @@ public class TwitterFileWriter {
 		} catch (Exception ex) {
 			// TODO: Handle other Exceptions
 		}
+	}
+
+	public static void ExportUsersToCSV(List<UserEntity> userList, File file) {
+		try {
+			FileWriter writer = new FileWriter(file);
+
+			exporter = new CsvExporter(writer);
+
+			CsvExportOptions opts = new CsvExportOptions();
+			System.out.println(opts.getDelimiter());
+			System.out.println(opts.getLineSeparatorString());
+			System.out.println(opts.getNullString());
+			System.out.println(opts.getQuote());
+			
+			exporter.addColumn("UserID", "Username", "Realname", "IsTracked", "Description", "CreatedDate");
+
+			for (int i = 0; i < userList.size(); i++) {
+				UserEntity user = userList.get(i);
+
+				exporter.addRow(user.getUserId(), user.getUsername(), user.getRealName(), user.getIsTracked(), user.getDescription(),user.getCreated());
+			}
+
+			exporter.finishExporting();
+
+			writer.close();
+			writer.flush();
+
+		} catch (IOException iox) {
+			// TODO: Handle IO Exceptions
+		} catch (Exception ex) {
+			// TODO: Handle other Exceptions
+		}
+		
 	}
 }

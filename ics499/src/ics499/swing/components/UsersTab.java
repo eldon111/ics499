@@ -2,7 +2,9 @@ package ics499.swing.components;
 
 import ics499.dataaccess.ImageHandler;
 import ics499.dataaccess.TweetDAO;
+import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
+import ics499.export.TwitterFileWriter;
 import ics499.swing.tablemodel.ListTableModel;
 
 import java.awt.Component;
@@ -12,6 +14,8 @@ import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,7 +25,9 @@ import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -29,6 +35,7 @@ import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  * Represents the Applications' Tweets Tab. Note that this class does not extend
@@ -47,6 +54,9 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 	
 	private Image userImage;
 	
+	private JFileChooser fc;
+	
+	
 	@SuppressWarnings("serial")
 	private JTextArea userTextArea = new JTextArea() {
 		
@@ -64,6 +74,11 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 	private Map<Long, UserEntity> userCache = new HashMap<Long, UserEntity>();
 	
 	private TweetDAO tweetDAO;
+
+	private int firstResult = 1;
+	private int previousFirstResult = -1;	
+	private static final int PAGING_INCREMENT = 50;
+	private JLabel pageLabel;
 	
 	public JTable getUsersTable() {
 	
@@ -184,10 +199,16 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 						((JButton) boxComponents[j]).addActionListener(this);
 					} else if (boxComponents[j] instanceof JLabel) {
 						// Add Listener to JLabel to change text
+						this.pageLabel = (JLabel) boxComponents[j];
+						String pageLabelText = this.formatPageLabelText();
+						this.pageLabel.setText(pageLabelText);
 					}
 				}
 			}
 		}
+		
+		// initialize this here, so it will have correct look and feel
+		fc = new JFileChooser();
 		
 		return this.tab;
 		
@@ -234,15 +255,72 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 		if (event.getSource() instanceof JButton) {
 			JButton button = (JButton) event.getSource();
 			
-			// use event queue for UI update actions
 			if (TabFactory.PREVIOUS_TEXT.equals(button.getText())) {
 				// Get last 50 results from TweetDAO
 				// Update JLabel to say correct result set
+				
+				this.firstResult = this.firstResult - PAGING_INCREMENT;
+				
+				if (this.firstResult < 1) {
+					firstResult = 1;
+				}
+				
+				List<UserEntity> users = tweetDAO.getUsers(
+						this.firstResult - 1, PAGING_INCREMENT);
+				populateModel(users);
+				String pageLabelText = this.formatPageLabelText();
+				this.pageLabel.setText(pageLabelText);
+				
 			} else if (TabFactory.NEXT_TEXT.equals(button.getText())) {
 				// Get next 50 results from TweetDAO
 				// Update JLabel to say correct result set
+				
+				this.firstResult = this.firstResult + PAGING_INCREMENT;
+				
+				List<UserEntity> users = tweetDAO.getUsers(
+						this.firstResult - 1, PAGING_INCREMENT);
+				if (users.size() == 0) {
+					this.firstResult = this.firstResult - PAGING_INCREMENT;
+					return;
+				}
+				
+				populateModel(users);
+				String pageLabelText = this.formatPageLabelText();
+				this.pageLabel.setText(pageLabelText);
+				
 			} else if (TabFactory.EXPORT_TEXT.equals(button.getText())) {
-				// Export to CSV
+				FileNameExtensionFilter ff = new FileNameExtensionFilter(
+						"CSV Files", "csv");
+				fc.addChoosableFileFilter(ff);
+				fc.setFileFilter(ff);
+				fc.setDialogType(JFileChooser.SAVE_DIALOG);
+				fc.setMultiSelectionEnabled(false);
+				fc.setDialogTitle("Save");
+				int returnVal = fc.showSaveDialog(getTab());
+				
+				if (returnVal == JFileChooser.APPROVE_OPTION) {
+					
+					String path = fc.getSelectedFile().getAbsolutePath();
+					if (!path.matches(".*\\.csv$")) {
+						path += ".csv";
+					}
+					
+					File file = new File(path);
+					if (file.exists()) {
+						// overwriteDialog.sho
+						returnVal = JOptionPane.showConfirmDialog(getTab(),
+								"Are you sure you want to\noverwrite this file?",
+								"", JOptionPane.YES_NO_OPTION,
+								JOptionPane.WARNING_MESSAGE);
+						
+						if (returnVal == JOptionPane.NO_OPTION) {
+							return;
+						}
+					}
+					
+					TwitterFileWriter.ExportUsersToCSV(tweetDAO.getAllUsers(),
+							file);
+				}
 			}
 		}
 	}
@@ -295,4 +373,14 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 		
 		return userInfo;
 	}
+	
+	private String formatPageLabelText() {
+		
+		Long totalCount = tweetDAO.getUserCount();
+		int numOfUsersShowing = this.userCache.size();
+		return "Showing " + this.firstResult + " - "
+				+ (this.firstResult + numOfUsersShowing - 1) + "  of  "
+				+ NumberFormat.getInstance().format(totalCount);
+	}
+	
 }

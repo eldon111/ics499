@@ -1,7 +1,5 @@
 package ics499.swing.components;
 
-import ics499.streamingApi.AbstractStreamingTable;
-
 import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,98 +12,108 @@ import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 
-public class SearchTabTableMenu extends JPopupMenu implements ActionListener, 
-	MouseListener {
-	
+public class SearchTabTableMenu extends JPopupMenu implements ActionListener,
+		MouseListener {
 
-private static final long serialVersionUID = -7830832115255807264L;
-	
+	private static final long serialVersionUID = -7830832115255807264L;
 
-JMenuItem searchTrackUser;
-JMenuItem searchUntrackUser;
-JTabbedPane pane;
-Component component;
-SearchTab searchTab;
-StreamingTab streamingTab;
+	JMenuItem searchTrackUser;
+	JMenuItem searchUntrackUser;
+	JTabbedPane pane;
+	Component component;
+	SearchTab searchTab;
+	StreamingTab streamingTab;
 
 
+	public SearchTabTableMenu(SearchTab searchTab) {
 
-public SearchTabTableMenu(SearchTab searchTab) {
+		this.searchTab = searchTab;
 
-	this.searchTab = searchTab;
+		// add menu items
+		searchTrackUser = new JMenuItem("Track This User");
+		searchUntrackUser = new JMenuItem("Untrack This User");
 
-	// add menu items
-	searchTrackUser = new JMenuItem("Track This User");
-	searchUntrackUser = new JMenuItem("Untrack This User");
+		add(searchTrackUser);
+		add(searchUntrackUser);
 
-	add(searchTrackUser);
-	add(searchUntrackUser);
-
-// add listeners to each menu item
-for (Component item : this.getComponents()) {
-	if (item instanceof JMenuItem) {
-		((JMenuItem) item).addActionListener(this);
-	}
-}
-}
-
-
-public void setStreamingTab(StreamingTab streamingTab) {
-
-	this.streamingTab = streamingTab;
-}
-
-@Override
-public void actionPerformed(ActionEvent e) {
-
-// find tabbed pane ancestor (if one exists)
-if (pane == null) {
-	component = searchTab.getTab();
-	while (component.getParent() != null) {
-		if (component.getParent() instanceof JTabbedPane) {
-			pane = (JTabbedPane) component.getParent();
-			break;
+		// add listeners to each menu item
+		for (Component item : this.getComponents()) {
+			if (item instanceof JMenuItem) {
+				((JMenuItem) item).addActionListener(this);
+			}
 		}
-		component = component.getParent();
 	}
-}
 
+	public void setStreamingTab(StreamingTab streamingTab) {
 
-// User clicked 'Track/Untrack User'
-if (e.getSource() == searchTrackUser || e.getSource() == searchUntrackUser) {
-	boolean isTracked = false;
-	// get user name
-	int row = searchTab.getUsersTable().getSelectedRow();
-	int col = 1; // User name column
-	String name = (String) searchTab.getUsersTable().getModel()
-			.getValueAt(row, col);
-	
-	if(e.getSource() == searchTrackUser){
-		 isTracked = true;
+		this.streamingTab = streamingTab;
 	}
-	if(e.getSource() == searchUntrackUser){
-		 isTracked = false;
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+
+		// find tabbed pane ancestor (if one exists)
+		if (pane == null) {
+			component = searchTab.getTab();
+			while (component.getParent() != null) {
+				if (component.getParent() instanceof JTabbedPane) {
+					pane = (JTabbedPane) component.getParent();
+					break;
+				}
+				component = component.getParent();
+			}
+		}
+
+		// User clicked 'Track/Untrack User'
+		if (e.getSource() == searchTrackUser
+				|| e.getSource() == searchUntrackUser) {
+			boolean isTracked = false;
+			// get user name
+			int row = searchTab.getUsersTable().getSelectedRow();
+			int col = 1; // User name column
+			String name = (String) searchTab.getUsersTable().getModel()
+					.getValueAt(row, col);
+
+			if (e.getSource() == searchTrackUser) {
+				isTracked = true;
+			}
+			if (e.getSource() == searchUntrackUser) {
+				isTracked = false;
+			}
+
+			streamingTab.saveUserInfo(name, isTracked);
+		}
 	}
-	
-
-	streamingTab.saveUserInfo(name, isTracked);
-}
-}
 
 
-@Override
-public void mousePressed(MouseEvent e) {}
+	@Override
+	public void mousePressed(MouseEvent e) {
+		if (SwingUtilities.isRightMouseButton(e)) {
+			JTable table = null;
 
-@Override
-public void mouseReleased(MouseEvent e) {}
+			if (e.getSource() == searchTab.getUsersTable()) {
+				table = searchTab.getUsersTable();
+			}
 
-@Override
-public void mouseClicked(MouseEvent e) {}
 
-@Override
-public void mouseEntered(MouseEvent e) {}
+			int row = table.rowAtPoint(e.getPoint());
 
-@Override
-public void mouseExited(MouseEvent e) {}
+			if (table != null && row >= 0) {
+				table.setRowSelectionInterval(row, row);
+			}
+		}
+	}
+
+	@Override
+	public void mouseReleased(MouseEvent e) {}
+
+	@Override
+	public void mouseClicked(MouseEvent e) {}
+
+	@Override
+	public void mouseEntered(MouseEvent e) {}
+
+	@Override
+	public void mouseExited(MouseEvent e) {}
 
 }
