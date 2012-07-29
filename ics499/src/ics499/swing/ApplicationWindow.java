@@ -140,7 +140,7 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		
 		// Create Tabs and add them to JTabbedPane
 		JPanel loginTabInstance = loginTab.getTab();
-		tabbedPane.addTab(" Login ", null, loginTabInstance, null);
+		tabbedPane.addTab(" Home ", null, loginTabInstance, null);
 		
 		JPanel tweetsTabInstance = tweetsTab.getTab();
 		tabbedPane.addTab(" Tweets ", null, tweetsTabInstance, null);

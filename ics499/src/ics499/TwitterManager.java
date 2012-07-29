@@ -121,9 +121,6 @@ public class TwitterManager {
 		
 	}
 	
-	public void shutDownInstance(){
-		twitter.shutdown();
-	}
 	
 	public List<Trends> dailyTrends() {
 	

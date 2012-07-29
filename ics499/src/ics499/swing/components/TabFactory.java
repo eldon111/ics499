@@ -400,8 +400,7 @@ public class TabFactory {
 		return tab;
 	}
 	
-	public JPanel newLoginTab(JButton enter,
-			JTextField textBox,JTextField textBox1) {
+	public JPanel newLoginTab(JLabel enter) {
 	
 		
 		
@@ -414,29 +413,17 @@ public class TabFactory {
 		
 				
 		Box horizontalBoxCenter = Box.createHorizontalBox();
-		//horizontalBoxCenter.setLayout(new BorderLayout());
 		tab.add(horizontalBoxCenter, BorderLayout.CENTER);
 		
-		//Component rigidAreaNorthBox = Box.createRigidArea(new Dimension(0, 30));
-		//horizontalBoxCenter.add(rigidAreaNorthBox);
+		Component rigidAreaNorthBox = Box.createRigidArea(new Dimension(300, 30));
+		horizontalBoxCenter.add(rigidAreaNorthBox);
+		horizontalBoxCenter.add(enter,BorderLayout.CENTER);
+		Component horizontalGlueNorthBox = Box.createHorizontalGlue();
+		horizontalBoxCenter.add(horizontalGlueNorthBox);		
 		
-		//Component horizontalGlueNorthBox = Box.createHorizontalGlue();
-		//horizontalBoxCenter.add(horizontalGlueNorthBox);		
+		Component rigidAreaNorthBox_2 = Box.createRigidArea(new Dimension(20, 30));
+		horizontalBoxCenter.add(rigidAreaNorthBox_2);	
 		
-		//Component rigidAreaNorthBox_2 = Box.createRigidArea(new Dimension(0, 30));
-		//horizontalBoxCenter.add(rigidAreaNorthBox_2);	
-		
-		Box HolderBoxNorth = Box.createHorizontalBox();
-		HolderBoxNorth.add(textBox);
-		horizontalBoxCenter.add(HolderBoxNorth, BorderLayout.NORTH);
-		
-		Box HolderBoxCenter = Box.createHorizontalBox();
-		HolderBoxCenter.add(textBox1);
-		horizontalBoxCenter.add(HolderBoxCenter, BorderLayout.CENTER);
-		
-		Box HolderBoxSouth = Box.createHorizontalBox();
-		HolderBoxSouth.add(enter);
-		horizontalBoxCenter.add(HolderBoxSouth, BorderLayout.SOUTH);		
 		
 		
 		// padding on East and West
@@ -448,7 +435,7 @@ public class TabFactory {
 		
 		// North Horizontal Box to hold export button
 		Box horizontalBoxNorth = Box.createHorizontalBox();
-		horizontalBoxNorth.setPreferredSize(new Dimension(0, 50));
+		horizontalBoxNorth.setPreferredSize(new Dimension(0, 130));
 		tab.add(horizontalBoxNorth, BorderLayout.NORTH);
 		
 		
@@ -464,8 +451,8 @@ public class TabFactory {
 		
 		// south horizontal box to hold pagination buttons
 		Box horizontalBoxSouth = Box.createHorizontalBox();
-		horizontalBoxSouth.setPreferredSize(new Dimension(0, 413));
-		
+		horizontalBoxSouth.setPreferredSize(new Dimension(0, 330));
+				
 		Component rigidAreaSouthBox = Box.createRigidArea(new Dimension(8, 20));
 		horizontalBoxSouth.add(rigidAreaSouthBox);
 		tab.add(horizontalBoxSouth, BorderLayout.SOUTH);
