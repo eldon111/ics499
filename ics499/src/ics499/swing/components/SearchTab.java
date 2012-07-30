@@ -4,6 +4,7 @@ import ics499.TwitterManager;
 import ics499.swing.ApplicationWindow;
 import ics499.swing.tablemodel.ListTableModel;
 
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -40,6 +41,7 @@ public class SearchTab implements ActionListener {
 	JScrollPane tableScrollPane;
 	QueryResult result = null;
 	JTable usersTable;
+	
 
 	TwitterManager tsearch = new TwitterManager();
 	ApplicationWindow wind = new ApplicationWindow();
@@ -51,6 +53,18 @@ public class SearchTab implements ActionListener {
 		populateModel(result);
 
 	}
+	
+	public void populateFromTrend(String searchQuery){			
+		textBox.setText(" ");
+		textBox.setText(searchQuery);
+		result = tsearch.queryResult(searchQuery);
+		populateModel(result);		
+	}
+	
+	public void setsearchText(){
+		
+	}
+	
 	
 	public JTable getUsersTable() {
 		
@@ -70,8 +84,9 @@ public class SearchTab implements ActionListener {
 				.getResource("images/search.png")));
 		enterKey.addActionListener(this);
 
-		textBox = new JTextField("Enter your search query");
-
+		textBox = new JTextField("Enter the keyword to search");
+		textBox.setForeground(Color.blue);
+		
 		
 		// Get Tweets to initialize JTable
 		result = tsearch.queryResult("USA");

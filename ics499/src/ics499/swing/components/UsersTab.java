@@ -2,7 +2,6 @@ package ics499.swing.components;
 
 import ics499.dataaccess.ImageHandler;
 import ics499.dataaccess.TweetDAO;
-import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 import ics499.export.TwitterFileWriter;
 import ics499.swing.tablemodel.ListTableModel;
@@ -225,6 +224,7 @@ public class UsersTab implements ActionListener, ListSelectionListener {
 	
 		userCache.clear();
 		
+		@SuppressWarnings("rawtypes")
 		ArrayList<List> rows = new ArrayList<List>();
 		for (UserEntity u : users) {
 			userCache.put(u.getUserId(), u);

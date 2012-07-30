@@ -184,6 +184,7 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		trendsTab.getUsersTable().addMouseListener(ttt);
 		trendsTab.getUsersTableOne().addMouseListener(ttt);
 		ttt.setStreamingTab(streamingTab);
+		ttt.setSearchTab(searchTab);
 	}
 	
 	@Override

@@ -19,10 +19,12 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 
 	JMenuItem searchTrackTrend;
 	JMenuItem searchUntrackTrend;
+	JMenuItem searchTrend;
 	JTabbedPane pane;
 	Component component;
 	TrendsTab trendTab;
 	StreamingTab streamingTab;
+	SearchTab searchTab;
 
 	public TrendsTabTableMenu(TrendsTab trendTab) {
 
@@ -31,9 +33,12 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 		// add menu items
 		searchTrackTrend = new JMenuItem("Track This Trend");
 		searchUntrackTrend = new JMenuItem("Untrack This Trend");
+		searchTrend = new JMenuItem("Search this Trend");
 
+		add(searchTrend);
 		add(searchTrackTrend);
 		add(searchUntrackTrend);
+		
 
 		// add listeners to each menu item
 		for (Component item : this.getComponents()) {
@@ -46,6 +51,11 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 	public void setStreamingTab(StreamingTab streamingTab) {
 
 		this.streamingTab = streamingTab;
+	}
+	
+	public void setSearchTab(SearchTab searchTab) {
+
+		this.searchTab = searchTab;
 	}
 
 	@Override
@@ -61,6 +71,30 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 				}
 				component = component.getParent();
 			}
+		}
+		
+		if(e.getSource() == searchTrend){
+			
+			String name = null;
+			int row = -1;
+			int col = 0; // User name column
+			// get user name
+			if (row == -1) {
+				row = trendTab.getUsersTable().getSelectedRow();
+				if (row == -1) {
+					row = trendTab.getUsersTableOne().getSelectedRow();
+					name = (String) trendTab.getUsersTableOne().getModel()
+							.getValueAt(row, col);
+				}
+				if (trendTab.getUsersTable().getSelectedRow() != -1) {
+					name = (String) trendTab.getUsersTable().getModel()
+							.getValueAt(row, col);
+				}
+			}
+			
+			// switch to Tweets Tab (JPanel)
+			pane.setSelectedComponent(searchTab.getTab());			
+			searchTab.populateFromTrend(name);			
 		}
 
 		// User clicked 'Track/Untrack Trends'
@@ -93,7 +127,7 @@ public class TrendsTabTableMenu extends JPopupMenu implements ActionListener,
 
 			streamingTab.saveKeywordInfo(name, isTracked);
 		}
-
+		
 	}
 
 	@Override
