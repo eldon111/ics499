@@ -3,8 +3,10 @@ package ics499.swing.components;
 import java.awt.Color;
 import java.awt.Font;
 
+import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.border.Border;
 
 /**
  * Represents the Applications' Login Tab.  Note that this class does not extend JPanel,
@@ -17,6 +19,9 @@ import javax.swing.JPanel;
  */
 public class LoginTab {
 
+	Border raisedbevel = BorderFactory.createRaisedBevelBorder();
+	Border loweredbevel = BorderFactory.createLoweredBevelBorder();
+	Border compound = BorderFactory.createCompoundBorder(raisedbevel, loweredbevel);
 	private JPanel tab;
 	
 
@@ -33,6 +38,7 @@ public class LoginTab {
 		JLabel label = new JLabel("Research, Explore & Discover Twitter!", JLabel.CENTER);
 			label.setFont(new Font("Book Antiqua", Font.ITALIC, 42));			
 			label.setForeground(Color.BLUE);
+			label.setBorder(compound);
 		    
 		
 		

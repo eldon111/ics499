@@ -401,7 +401,6 @@ public class TabFactory {
 	}
 	
 	public JPanel newLoginTab(JLabel enter) {
-	
 		
 		
 		// Main Tab to return
@@ -409,60 +408,9 @@ public class TabFactory {
 		
 		// SET TAB PROPERTIES
 		tab.setBorder(new LineBorder(new Color(51, 153, 255)));
-		tab.setLayout(new BorderLayout(0, 0));
+		tab.setLayout(new BorderLayout(0,0));
+		tab.add(enter,BorderLayout.CENTER);				
 		
-				
-		Box horizontalBoxCenter = Box.createHorizontalBox();
-		tab.add(horizontalBoxCenter, BorderLayout.CENTER);
-		
-		Component rigidAreaNorthBox = Box.createRigidArea(new Dimension(300, 30));
-		horizontalBoxCenter.add(rigidAreaNorthBox);
-		horizontalBoxCenter.add(enter,BorderLayout.CENTER);
-		Component horizontalGlueNorthBox = Box.createHorizontalGlue();
-		horizontalBoxCenter.add(horizontalGlueNorthBox);		
-		
-		Component rigidAreaNorthBox_2 = Box.createRigidArea(new Dimension(20, 30));
-		horizontalBoxCenter.add(rigidAreaNorthBox_2);	
-		
-		
-		
-		// padding on East and West
-		Component rigidAreaEast = Box.createRigidArea(new Dimension(8, 20));
-		tab.add(rigidAreaEast, BorderLayout.EAST);
-		
-		Component rigidAreaWest = Box.createRigidArea(new Dimension(8, 30));
-		tab.add(rigidAreaWest, BorderLayout.WEST);
-		
-		// North Horizontal Box to hold export button
-		Box horizontalBoxNorth = Box.createHorizontalBox();
-		horizontalBoxNorth.setPreferredSize(new Dimension(0, 130));
-		tab.add(horizontalBoxNorth, BorderLayout.NORTH);
-		
-		
-		Component rigidAreaNorthBox1 = Box.createRigidArea(new Dimension(10, 25));
-		horizontalBoxNorth.add(rigidAreaNorthBox1);
-		
-		Component horizontalGlueNorthBox1 = Box.createHorizontalGlue();
-		horizontalBoxNorth.add(horizontalGlueNorthBox1);		
-		
-		
-		Component rigidAreaNorthBox_21 = Box.createRigidArea(new Dimension(50,	30));
-		horizontalBoxNorth.add(rigidAreaNorthBox_21);		
-		
-		// south horizontal box to hold pagination buttons
-		Box horizontalBoxSouth = Box.createHorizontalBox();
-		horizontalBoxSouth.setPreferredSize(new Dimension(0, 330));
-				
-		Component rigidAreaSouthBox = Box.createRigidArea(new Dimension(8, 20));
-		horizontalBoxSouth.add(rigidAreaSouthBox);
-		tab.add(horizontalBoxSouth, BorderLayout.SOUTH);
-		
-		Component horizontalGlueSouthBox = Box.createHorizontalGlue();
-		horizontalBoxSouth.add(horizontalGlueSouthBox);
-		
-		Component rigidAreaSouthBox_2 = Box.createRigidArea(new Dimension(8,
-				20));
-		horizontalBoxSouth.add(rigidAreaSouthBox_2);
 		
 		return tab;
 	}
