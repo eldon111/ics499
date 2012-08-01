@@ -1,5 +1,6 @@
 package ics499.swing;
 
+import ics499.swing.components.MaintenanceTab;
 import ics499.swing.components.SearchTab;
 import ics499.swing.components.StreamingTab;
 import ics499.swing.components.TrendsTab;
@@ -51,6 +52,7 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 	private UsersTab usersTab;
 	private StreamingTab streamingTab;
 	private SearchTab searchTab;
+	private MaintenanceTab maintenanceTab;
 	
 	
 	/**
@@ -156,6 +158,9 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		
 		JPanel streaming = streamingTab.getTab();
 		tabbedPane.addTab(" Streaming ", null, streaming, null);
+		
+		JPanel maintain = maintenanceTab.getTab();
+		tabbedPane.addTab(" Tools ", null, maintain, null);
 		
 		// add popup menu to the users tab table
 		UsersTableMenu utm = new UsersTableMenu(usersTab);
@@ -285,5 +290,13 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 
 	public void setLoginTab(LoginTab loginTab) {
 		this.loginTab = loginTab;
+	}
+
+	public MaintenanceTab getMaintenanceTab() {
+		return maintenanceTab;
+	}
+
+	public void setMaintenanceTab(MaintenanceTab maintenanceTab) {
+		this.maintenanceTab = maintenanceTab;
 	}
 }

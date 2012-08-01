@@ -415,4 +415,71 @@ public class TabFactory {
 		return tab;
 	}
 	
+	public JPanel newMaintenanceTab(JComponent firstPanel, JComponent secondPanel) {
+		
+		if (!(firstPanel instanceof JPanel)
+				&& !(firstPanel instanceof JScrollPane)
+				|| !(secondPanel instanceof JPanel)
+				&& !(secondPanel instanceof JScrollPane)) {
+			
+			throw new RuntimeException(
+					"Twitter Tabs may only be instantiated with JTable or JScrollPane instances");
+		}
+		
+		// Main Tab to return
+		JPanel tab = new JPanel();
+		
+		// SET TAB PROPERTIES
+		tab.setBorder(new LineBorder(new Color(51, 153, 255)));
+		tab.setLayout(new BorderLayout(0, 0));
+		
+		// SET SPLITPANE PROPERTIES
+		JSplitPane splitPane = new JSplitPane();
+		splitPane.setResizeWeight(0.5);
+		splitPane.setLeftComponent(firstPanel);
+		splitPane.setRightComponent(secondPanel);
+		
+		tab.add(splitPane);
+		
+		// padding on East and West
+		Component rigidAreaEast = Box.createRigidArea(new Dimension(8, 20));
+		tab.add(rigidAreaEast, BorderLayout.EAST);
+		
+		Component rigidAreaWest = Box.createRigidArea(new Dimension(8, 20));
+		tab.add(rigidAreaWest, BorderLayout.WEST);
+		
+		// North Horizontal Box to hold export button
+		Box horizontalBoxNorth = Box.createHorizontalBox();
+		tab.add(horizontalBoxNorth, BorderLayout.NORTH);
+		
+		Component rigidAreaNorthBox = Box
+				.createRigidArea(new Dimension(10, 20));
+		horizontalBoxNorth.add(rigidAreaNorthBox);
+		
+		Component horizontalGlueNorthBox = Box.createHorizontalGlue();
+		horizontalBoxNorth.add(horizontalGlueNorthBox);
+		
+		Component rigidAreaNorthBox_2 = Box.createRigidArea(new Dimension(10,
+				20));
+		horizontalBoxNorth.add(rigidAreaNorthBox_2);
+		
+		// south horizontal box to hold pagination buttons
+		Box horizontalBoxSouth = Box.createHorizontalBox();
+		horizontalBoxSouth.setPreferredSize(new Dimension(0, 40));
+		
+		Component rigidAreaSouthBox = Box
+				.createRigidArea(new Dimension(13, 20));
+		horizontalBoxSouth.add(rigidAreaSouthBox);
+		tab.add(horizontalBoxSouth, BorderLayout.SOUTH);
+		
+		Component horizontalGlueSouthBox = Box.createHorizontalGlue();
+		horizontalBoxSouth.add(horizontalGlueSouthBox);
+		Component rigidAreaSouthBox_2 = Box.createRigidArea(new Dimension(10,
+				20));
+		horizontalBoxSouth.add(rigidAreaSouthBox_2);
+		
+		
+		return tab;
+	}
+	
 }
