@@ -78,31 +78,14 @@ public abstract class AbstractStreamingTable extends JPanel{
         {
             public void mouseClicked( MouseEvent e )
             {
-                // Left mouse click
-                if ( SwingUtilities.isLeftMouseButton( e ) )
-                {
-                    // Do something
-                }
-                // Right mouse click
-                else if ( SwingUtilities.isRightMouseButton( e ))
-                {
-                    // get the coordinates of the mouse click
-                    Point p = e.getPoint();
-         
-                    // get the row index that contains that coordinate
+                if ( SwingUtilities.isRightMouseButton( e ))
+                {                  
+                    Point p = e.getPoint();                       
                     int rowNumber = keywordTable.rowAtPoint( p );
-         
-                    // Get the ListSelectionModel of the JTable
                     ListSelectionModel model = keywordTable.getSelectionModel();
-         
-                    // set the selected interval of rows. Using the "rowNumber"
-                    // variable for the beginning and end selects only that one row.
-                    model.setSelectionInterval( rowNumber, rowNumber );
-                                    
-                    PopUpDemo menu = new PopUpDemo(rowNumber);
-                    menu.show(e.getComponent(), e.getX(), e.getY());
-
-                    
+                    model.setSelectionInterval( rowNumber, rowNumber );                                    
+                    RightClickPopUp menu = new RightClickPopUp(rowNumber);
+                    menu.show(e.getComponent(), e.getX(), e.getY());      
                 }
             }
         });
@@ -110,12 +93,12 @@ public abstract class AbstractStreamingTable extends JPanel{
         this.add(new JScrollPane(keywordTable));
     }
 
-class PopUpDemo extends JPopupMenu {
+class RightClickPopUp extends JPopupMenu {
     JMenuItem anItem;
     String keyword;
     boolean isTrue;
     
-    public PopUpDemo(int rowNumber){
+    public RightClickPopUp(int rowNumber){
         keyword = (String)keywordTable.getValueAt(rowNumber, 0);
         String isTrueString = (String)keywordTable.getValueAt(rowNumber, 1);
         if (isTrueString.equalsIgnoreCase("true")) {

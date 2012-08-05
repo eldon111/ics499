@@ -67,8 +67,8 @@ public class StreamingTab {
 			
 				enterEntry();
 			}
-		});
-		
+		});		
+		 
 		panel.add(enter);
 		
 		startStream = new JButton("Start Stream");
