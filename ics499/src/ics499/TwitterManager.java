@@ -110,15 +110,17 @@ public class TwitterManager {
 			e.printStackTrace();
 			return null;
 		}
-		
+
 		return result;
 		
 	}
 	
 	public void requestLogin(String username, String password) {
 	
-		twitter.setOAuthConsumer(username, password);
+		twitter.setOAuthConsumer(username, password);	
+		
 	}
+	
 	
 	public List<Trends> dailyTrends() {
 	

@@ -4,6 +4,7 @@ import ics499.TwitterManager;
 import ics499.swing.ApplicationWindow;
 import ics499.swing.tablemodel.ListTableModel;
 
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -40,16 +41,34 @@ public class SearchTab implements ActionListener {
 	JScrollPane tableScrollPane;
 	QueryResult result = null;
 	JTable usersTable;
+	
 
 	TwitterManager tsearch = new TwitterManager();
 	ApplicationWindow wind = new ApplicationWindow();
 	private Map<String, Tweet> searchCache = new HashMap<String, Tweet>();
 
-	public void Doit() {
+	public void populateSearch() {
 		searchQuery = textBox.getText();
 		result = tsearch.queryResult(searchQuery);
 		populateModel(result);
 
+	}
+	
+	public void populateFromTrend(String searchQuery){			
+		textBox.setText(" ");
+		textBox.setText(searchQuery);
+		result = tsearch.queryResult(searchQuery);
+		populateModel(result);		
+	}
+	
+	public void setsearchText(){
+		
+	}
+	
+	
+	public JTable getUsersTable() {
+		
+		return usersTable;
 	}
 
 	public JPanel getTab() {
@@ -65,10 +84,10 @@ public class SearchTab implements ActionListener {
 				.getResource("images/search.png")));
 		enterKey.addActionListener(this);
 
-		textBox = new JTextField("Enter your search query");
-
-		searchQuery = "metrostate";
-
+		textBox = new JTextField("Enter the keyword to search");
+		textBox.setForeground(Color.blue);
+		
+		
 		// Get Tweets to initialize JTable
 		result = tsearch.queryResult("USA");
 
@@ -98,8 +117,18 @@ public class SearchTab implements ActionListener {
 		columnNames.add("User name");
 		columnNames.add("User Tweet");
 
-		// Create Tweets Table
-		usersTable = new JTable();
+		// Create Users Table
+		usersTable = new JTable() {
+					
+				
+				private static final long serialVersionUID = -1698365488319779858L;
+
+					@Override
+				public boolean isCellEditable(int rowIndex, int colIndex) {
+					
+						return false;
+				}
+		};
 		usersTable.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		usersTable.setRowHeight(23);
 		usersTable.setShowGrid(false);
@@ -117,7 +146,7 @@ public class SearchTab implements ActionListener {
 
 		// Put Table and TextArea in a ScrollPane
 		tableScrollPane = new JScrollPane(usersTable);
-
+		
 		// Get a TwitterTab instance with our configured scrollpanes
 		return this.tab = new TabFactory().newSearchTab(tableScrollPane,
 				enterKey, textBox);
@@ -164,7 +193,7 @@ public class SearchTab implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		Doit();
+		populateSearch();
 	}
 
 }

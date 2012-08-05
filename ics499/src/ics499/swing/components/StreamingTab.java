@@ -3,6 +3,7 @@ package ics499.swing.components;
 import ics499.dataaccess.*;
 import ics499.streamingApi.*;
 
+import java.awt.Color;
 import java.awt.event.*;
 
 import javax.swing.*;
@@ -36,6 +37,7 @@ public class StreamingTab {
 	
 	}
 	
+		
 	public JPanel getTab() {
 	
 		if (this.tab != null) {
@@ -57,6 +59,7 @@ public class StreamingTab {
 		panel.add(optionList);
 		
 		textBox = new JTextField("Enter your Keyword or UserName");
+		textBox.setForeground(Color.blue);
 		textBox.setColumns(20);
 		panel.add(textBox);
 		

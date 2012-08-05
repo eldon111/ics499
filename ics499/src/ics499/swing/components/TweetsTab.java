@@ -566,6 +566,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		}
 		
 		model.insertRows(0, rows);
+		usersTable.getTableHeader().repaint();
 	}
 	
 	/**

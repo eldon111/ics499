@@ -49,12 +49,20 @@
 	<bean id="searchTab" class="ics499.swing.components.SearchTab">		
 	</bean>
 	
+	<bean id="LoginTab" class="ics499.swing.components.LoginTab">		
+	</bean>
+	
+	<bean id="maintenanceTab" class="ics499.swing.components.MaintenanceTab">		
+	</bean>
+	
 	<bean id="applicationWindow" class="ics499.swing.ApplicationWindow">
+	    <property name="loginTab" ref="LoginTab"/>
 		<property name="tweetsTab" ref="tweetsTab" />
 		<property name="usersTab" ref="usersTab" />
 		<property name="trendsTab" ref="trendsTab" />
 		<property name="streamingTab" ref="streamingTab"/>
 		<property name="searchTab" ref="searchTab"/>
+		<property name="maintenanceTab" ref="maintenanceTab"/>		
 	</bean>
 	
 
