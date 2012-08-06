@@ -1,17 +1,13 @@
 package ics499.dataaccess;
 
-import java.io.Serializable;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
-import org.hibernate.Criteria;
+import org.hibernate.*;
 import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.*;
 
-import twitter4j.Status;
+import twitter4j.*;
 
 public class TweetDAO {
 	
@@ -214,6 +210,38 @@ public class TweetDAO {
 		transaction.commit();
 		
 		return count;
+	}
+	
+	public boolean saveUser(String user, boolean isTracked) {
+	    Twitter twitter = new TwitterFactory().getInstance();
+        try {
+            User users = twitter.showUser(user);
+            if (users != null) {
+                UserEntity newUser = new UserEntity();
+                newUser.setUserId(users.getId());
+                newUser.setIsTracked(isTracked);
+                newUser.setRealName(users.getName());
+                newUser.setUsername(users.getScreenName());
+                newUser.setDescription(users.getDescription());
+                newUser.setProfileImageURL(users.getProfileImageURL()
+                        .toString());
+                newUser.setCreated(users.getCreatedAt());
+                this.save(newUser);
+                              
+            } else {
+                // todo print out user doesnt exist
+            }
+        } catch (TwitterException x) {
+            return false;
+        }
+        return true;
+	}
+	
+	public void saveKeyword(String keyword, boolean isTracked) {
+	    KeywordEntity keywordSave = new KeywordEntity();
+        keywordSave.setKeyword(keyword.toLowerCase());
+        keywordSave.setIsTracked(isTracked);
+        this.save(keywordSave);
 	}
 	
 	public SessionFactory getSessionFactory() {

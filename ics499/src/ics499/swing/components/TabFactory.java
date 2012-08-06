@@ -1,23 +1,11 @@
 package ics499.swing.components;
 
-import ics499.swing.ApplicationWindow;
+import ics499.swing.*;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
+import java.awt.*;
 
-import javax.swing.Box;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSplitPane;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
-import javax.swing.border.LineBorder;
+import javax.swing.*;
+import javax.swing.border.*;
 
 /**
  * Factory for Generic TwitterTabs. All tabs in the application will have get
@@ -245,7 +233,7 @@ public class TabFactory {
 		tab.setLayout(new BorderLayout(0, 0));
 		
 		// SET SPLITPANE PROPERTIES
-		JSplitPane splitPane = new JSplitPane();
+		JSplitPane splitPane = new JSplitPane(HORIZONTAL);
 		splitPane.setResizeWeight(resizeWeight);
 		
 		if (orientation == HORIZONTAL) {

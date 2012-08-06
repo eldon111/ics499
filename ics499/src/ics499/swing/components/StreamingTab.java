@@ -3,12 +3,20 @@ package ics499.swing.components;
 import ics499.dataaccess.*;
 import ics499.streamingApi.*;
 
-import java.awt.Color;
+import java.awt.*;
 import java.awt.event.*;
 
 import javax.swing.*;
 
-import twitter4j.*;
+/**
+ * Representation of the Streaming tab.  Allows the User to enter keywords or
+ * twitter user names to be tracked.  Displays what is being tracked in jtables
+ * 
+ * @author Andre Thibodeau
+ */
+
+
+
 
 public class StreamingTab {
 	
@@ -178,7 +186,7 @@ public class StreamingTab {
 	}
 **/
 	public void saveUserInfo(String name, boolean isTracked) {
-	
+	    /**
 		Twitter twitter = new TwitterFactory().getInstance();
 		try {
 			User users = twitter.showUser(name);
@@ -205,15 +213,29 @@ public class StreamingTab {
 		} catch (TwitterException x) {
 			x.printStackTrace();
 		}
+		**/
+	    
+	    boolean isUser = tweetDAO.saveUser(name, isTracked);
+	    
+	    if (!isUser) {
+	        return;
+	    }
+	    
+	    if (isTracked) {
+	        this.trackedUsersTable.newTracked(name);
+	    } else {
+	        this.trackedUsersTable.setToFalse(name);
+	    }	  	    
 	}
 	
 	public void saveKeywordInfo(String keyword, boolean isTracked) {
-	
+	/**
 		KeywordEntity keywordSave = new KeywordEntity();
 		keywordSave.setKeyword(keyword.toLowerCase());
 		keywordSave.setIsTracked(isTracked);
 		tweetDAO.save(keywordSave);
-		
+		**/
+	    tweetDAO.saveKeyword(keyword, isTracked);
 		if (isTracked) {
 			keywords.newTracked(keyword);
 		} else {

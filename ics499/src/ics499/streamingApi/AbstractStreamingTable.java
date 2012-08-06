@@ -26,11 +26,8 @@ public abstract class AbstractStreamingTable extends JPanel{
             if (nameList.get(i).equalsIgnoreCase(tracked)) {
                 if (this instanceof KeywordTable){
                     tableModel.setValueAt("true", i, 1);
-                } else {
-                    System.out.println("Unreachable else in AbstractStreamingTable 2.0");
-                }
-                return;
-                
+                }                 
+                return;       
             }
         }
         
@@ -56,6 +53,14 @@ public abstract class AbstractStreamingTable extends JPanel{
         }
         //todo print that this element was not being tracked
     } 
+    
+    private void isTrueOrFalse(String tracked, boolean isTracked) {
+        if(isTracked) {
+            this.newTracked(tracked);
+        } else {
+            this.setToFalse(tracked);
+        }
+    }
     
     public void setupJPanel() { 
         thisTable = this;
@@ -119,11 +124,15 @@ class RightClickPopUp extends JPopupMenu {
     }
     
     private void changeMenu() {
-        if (thisTable instanceof KeywordTable) {
-            streamingTab.saveKeywordInfo(keyword, isTrue);
-        } else if (thisTable instanceof TrackedUserTable) {
-            streamingTab.saveUserInfo(keyword, isTrue);
-        }
+       // if (thisTable instanceof KeywordTable) {
+            tweetDAO.saveKeyword(keyword, isTrue);
+            thisTable.isTrueOrFalse(keyword, isTrue);
+            //streamingTab.saveKeywordInfo(keyword, isTrue);
+       // } else if (thisTable instanceof TrackedUserTable) {
+          //  tweetDAO.saveUser(keyword, isTrue);
+          //  thisTable.isTrueOrFalse(keyword, isTrue);
+           // streamingTab.saveUserInfo(keyword, isTrue);
+       // }
     }
 }
 }
