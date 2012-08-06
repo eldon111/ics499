@@ -4,6 +4,7 @@ import ics499.dataaccess.ImageHandler;
 import ics499.dataaccess.TweetEntity;
 import ics499.dataaccess.UserEntity;
 import ics499.export.TwitterFileWriter;
+import ics499.filtering.RetweetFilter;
 import ics499.filtering.TextFilter;
 import ics499.filtering.TweetFilterer;
 import ics499.swing.tablemodel.ListTableModel;
@@ -86,7 +87,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 	// private SearchTextField realNameTextField = new SearchTextField();
 	// private SearchTextField usernameTextField = new SearchTextField();
 	private SearchTextField textTextField = new SearchTextField();
-	// private SearchTextField retweetTextField = new SearchTextField();
+	private SearchTextField retweetTextField = new SearchTextField();
 	// private SearchTextField dateTextField = new SearchTextField();
 	
 	private Map<Long, TweetEntity> tweetCache = new HashMap<Long, TweetEntity>();
@@ -187,6 +188,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		usersTable.getTableHeader().addMouseListener(this);
 		
 		this.textTextField.addKeyListener(this);
+		this.retweetTextField.addKeyListener(this);
 		
 		// Set column preferences
 		usersTable.getColumnModel().getColumn(1).setPreferredWidth(150);
@@ -200,8 +202,7 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		usersTable.getColumnModel().getColumn(5).setMaxWidth(100);
 		
 		// Tweet ID column is added, then removed so that the data can stay in
-		// the TableModel,
-		// while the column is removed from view.
+		// the TableModel while the column is removed from view.
 		usersTable.getColumnModel().removeColumn(
 				usersTable.getColumnModel().getColumn(0));
 		
@@ -384,9 +385,9 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		if (viewColumnIndex == -1) {
 			return;
 		}
-		// KEEP THIS COMMENT IN PLACE
-		// int modelColumnIndex =
-		// usersTable.convertColumnIndexToModel(viewColumnIndex);
+
+		int modelColumnIndex =
+		usersTable.convertColumnIndexToModel(viewColumnIndex);
 		
 		Rectangle cellRect = usersTable.getCellRect(0, viewColumnIndex, false);
 		
@@ -397,33 +398,24 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 		int y = (int) p.getY() + usersTable.getTableHeader().getHeight();
 		
 		PopupFactory popupFactory = PopupFactory.getSharedInstance();
-		this.popup = popupFactory
-				.getPopup(usersTable, this.textTextField, x, y);
+
+		
+		SearchTextField popupField = null;
+		
+		 switch (modelColumnIndex) {
+			 case TEXT_INDEX:
+				 popupField = this.textTextField;
+				 break;
+			 case IS_RETWEET_INDEX:
+				 popupField = this.retweetTextField;
+				 break;
+			default:
+				System.out.println("ERROR: No Search Field Found");
+		}
+		
+		this.popup = popupFactory.getPopup(usersTable, popupField, x, y);
 		this.popup.show();
-		this.textTextField.requestFocusInWindow();
-		
-		// UNCOMMENT WHEN OTHER FILTERS ARE IN PLACE
-		
-		// SearchTextField popupField = null;
-		//
-		// switch (modelColumnIndex) {
-		// case REAL_NAME_INDEX:
-		// popupField = this.realNameTextField;
-		// case USERNAME_INDEX:
-		// popupField = this.usernameTextField;
-		// case TEXT_INDEX:
-		// popupField = this.textTextField;
-		// case IS_RETWEET_INDEX:
-		// popupField = this.retweetTextField;
-		// case DATE_INDEX:
-		// popupField = this.dateTextField;
-		// default:
-		// System.out.println("ERROR: No Search Field Found");
-		// }
-		
-		// this.popup = popupFactory.getPopup(usersTable, popupField, x, y);
-		// this.popup.show();
-		// popupField.requestFocusInWindow();
+		popupField.requestFocusInWindow();
 		
 	}
 	
@@ -436,10 +428,21 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 	public void keyPressed(KeyEvent e) {
 	
 		if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+			int columnIndex;
+			SearchTextField textField;
 			
-			// TODO DETERMINE WHICH TEXT FIELD IS BEING FILTERED BEFORE GETTING
-			// COLUMN
-			int columnIndex = usersTable.convertColumnIndexToView(TEXT_INDEX);
+			if (e.getSource().equals(this.textTextField)) {
+				columnIndex = usersTable.convertColumnIndexToView(TEXT_INDEX);
+				textField = this.textTextField;
+
+			} else if (e.getSource().equals(this.retweetTextField)) {
+				columnIndex = usersTable.convertColumnIndexToView(IS_RETWEET_INDEX);
+				textField = this.retweetTextField;
+			} else {
+				return;
+			}
+			
+			
 			ColumnHeaderRenderer renderer = (ColumnHeaderRenderer) usersTable
 					.getColumnModel().getColumn(columnIndex)
 					.getHeaderRenderer();
@@ -449,44 +452,49 @@ public class TweetsTab implements ActionListener, ListSelectionListener,
 				model.removeRowRange(0, model.getRowCount() - 1);
 			}
 			
-			if (e.getSource().equals(this.textTextField)) {
-				List<TweetEntity> tweets;
+		
+			List<TweetEntity> tweets;
+			
+			if (textField.getText().isEmpty()) {
 				
-				if (this.textTextField.getText().isEmpty()) {
-					
-					// tweetFilterer.removeFilter(this.textFilterId);
-					tweetFilterer.clearFilters();
-					renderer.setFiltered(false);
-					
-					if (this.previousFirstResult != -1) {
-						this.firstResult = previousFirstResult;
-						this.previousFirstResult = -1;
-					}
-					
-					tweets = tweetFilterer.getFilteredData(
-							this.firstResult - 1, PAGING_INCREMENT);
-					populateModel(tweets);
-					
-					String labelText = this.formatPageLabelText();
-					this.pageLabel.setText(labelText);
-					
-				} else {
-					
+				// tweetFilterer.removeFilter(this.textFilterId);
+				tweetFilterer.clearFilters();
+				renderer.setFiltered(false);
+				
+				if (this.previousFirstResult != -1) {
+					this.firstResult = previousFirstResult;
+					this.previousFirstResult = -1;
+				}
+				
+				tweets = tweetFilterer.getFilteredData(
+						this.firstResult - 1, PAGING_INCREMENT);
+				populateModel(tweets);
+				
+				String labelText = this.formatPageLabelText();
+				this.pageLabel.setText(labelText);
+				
+			} else {
+				
+				if (textField.equals(this.textTextField)){
 					this.textFilterId = tweetFilterer.addFilter(new TextFilter(
 							this.textTextField.getText()));
-					renderer.setFiltered(true);
 					
-					this.previousFirstResult = this.firstResult;
-					this.firstResult = 1;
-					
-					tweets = tweetFilterer.getFilteredData(0, PAGING_INCREMENT);
-					populateModel(tweets);
-					
-					String labelText = this.formatPageLabelText();
-					this.pageLabel.setText(labelText);
+				} else {
+					tweetFilterer.addFilter( new RetweetFilter( new Boolean( textField.getText() ) ) );
 				}
+				
+				renderer.setFiltered(true);
+				
+				this.previousFirstResult = this.firstResult;
+				this.firstResult = 1;
+				
+				tweets = tweetFilterer.getFilteredData(0, PAGING_INCREMENT);
+				populateModel(tweets);
+				
+				String labelText = this.formatPageLabelText();
+				this.pageLabel.setText(labelText);
 			}
-			
+		
 			this.destroyPopup();
 		}
 	}
