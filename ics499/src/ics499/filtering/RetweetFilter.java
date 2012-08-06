@@ -13,12 +13,12 @@ public class RetweetFilter extends Filter {
 
 	@Override
 	public void addRestrictionTo(Criteria crit) {
-		crit.add(Restrictions.eq("ISRETWEET", getRetweets));
+		crit.add(Restrictions.eq("isRetweet", getRetweets));
 	}
 
 	@Override
 	public String getHQLString() {
-		return null;
+		return getSQLString();
 	}
 
 	@Override
