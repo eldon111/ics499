@@ -226,11 +226,8 @@ public class TweetDAO {
                 newUser.setProfileImageURL(users.getProfileImageURL()
                         .toString());
                 newUser.setCreated(users.getCreatedAt());
-                this.save(newUser);
-                              
-            } else {
-                // todo print out user doesnt exist
-            }
+                this.save(newUser);                  
+            } 
         } catch (TwitterException x) {
             return false;
         }

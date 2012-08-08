@@ -7,7 +7,14 @@ import java.util.*;
 
 import twitter4j.*;
 import twitter4j.auth.*;
-
+/**
+ * This class takes the tracked keywords and users from the database
+ * and starts a thread that listens to twitter and when those keywords/user 
+ * tweets happen, takes them from twitter.com and sends them to the TweetDAO
+ * to be stored into the database
+ * 
+ * @author Andre Thibodeau
+ */
 
 public class Streaming {
     private StatusListener listener;
@@ -37,28 +44,7 @@ public class Streaming {
         filterQuery.follow(ids);
         StartStream();
     }
-    
-    /**
-    public TweetStream(TrackedUserEntity[] users) {
-        filterQuery = new FilterQuery();      
-        filterQuery.follow(this.convertToLongs(users));
-        StartStream();
-    }
-    
-    public TweetStream (KeyWordEntity[] keyWords) {
-        filterQuery = new FilterQuery();
-        filterQuery.track(this.convertToStrings(keyWords));  
-        StartStream();
-    }
-    
-    public TweetStream (TrackedUserEntity[] users, KeyWordEntity[] keyWords) {
-        filterQuery = new FilterQuery();
-        filterQuery.track(this.convertToStrings(keyWords));
-        filterQuery.follow(this.convertToLongs(users));
-        StartStream();
-    }
-    **/
-    
+       
     private String[] convertToStrings(List<KeywordEntity> keywords) {
         String[] strings = new String[keywords.size()];
         for (int i = 0; i < keywords.size(); i++ ) {

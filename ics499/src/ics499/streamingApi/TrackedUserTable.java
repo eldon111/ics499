@@ -1,15 +1,17 @@
 package ics499.streamingApi;
 
 import ics499.dataaccess.*;
-import ics499.swing.components.*;
 
 import java.util.*;
-
+/**
+ * Creates the Tracked user Table for the streaming tab
+ * 
+ * @author Andre Thibodeau
+ */
 public class TrackedUserTable extends AbstractStreamingTable {
     
     
-    public TrackedUserTable (TweetDAO tweetDAO, StreamingTab streamingTab) {
-        this.streamingTab = streamingTab;
+    public TrackedUserTable (TweetDAO tweetDAO) {
         this.tweetDAO = tweetDAO;
         accessDAO();
         this.setupJPanel();
@@ -27,11 +29,5 @@ public class TrackedUserTable extends AbstractStreamingTable {
         
         String[] columnNameTemp = {"UserName", "isTracked"};
         columnName = columnNameTemp;
-    }
-    
-    
-    
-    
-    
-    
+    }  
 }

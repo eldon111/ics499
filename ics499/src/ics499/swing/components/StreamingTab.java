@@ -5,6 +5,7 @@ import ics499.streamingApi.*;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.util.*;
 
 import javax.swing.*;
 
@@ -30,6 +31,9 @@ public class StreamingTab {
 	private Streaming streaming;
 	private AbstractStreamingTable keywords;
 	private AbstractStreamingTable trackedUsersTable;
+	private JRadioButton userNameButton;
+    private JRadioButton keywordsButton;
+	
 	
 	public TweetDAO getTweetDAO() {
 	
@@ -106,10 +110,33 @@ public class StreamingTab {
 		panel.add(endStream);
 		JPanel panel2 = new JPanel();
 		
-		keywords = new KeywordTable(tweetDAO, this);
+		keywords = new KeywordTable(tweetDAO);
 		panel2.add(keywords);
-		this.trackedUsersTable = new TrackedUserTable(tweetDAO, this);
+		this.trackedUsersTable = new TrackedUserTable(tweetDAO);
 		panel2.add(trackedUsersTable);
+		
+		userNameButton = new JRadioButton("User Names");
+		keywordsButton = new JRadioButton("Keywords");
+		keywordsButton.setSelected(true);
+		ButtonGroup group = new ButtonGroup();
+		group.add(keywordsButton);
+		group.add(userNameButton);
+		JPanel radioButtons = new JPanel();
+		radioButtons.add(userNameButton);
+		radioButtons.add(keywordsButton);
+		
+		JButton openfile = new JButton("Open File");
+        openfile.addActionListener(new ActionListener() {
+            
+            public void actionPerformed(ActionEvent e) {
+                openFile();
+            }
+        });
+		
+        //radioButtons.add(openfile);
+        
+        panel2.add(radioButtons);
+        panel2.add(openfile);
 		this.tab = new TabFactory().newStreamingTab(TabFactory.HORIZONTAL,
 				panel, panel2, 0d);
 		return tab;
@@ -159,62 +186,8 @@ public class StreamingTab {
 			}
 		}
 	}
-/**
-	public void saveUserInfo(String name, boolean isTracked) {		
-	    Twitter twitter = new TwitterFactory().getInstance();
-	    try {
-	        User users = twitter.showUser(name);
-	        if (users != null) {
-	            UserEntity newUser = new UserEntity();
-	            newUser.setUserId(users.getId());
-	            newUser.setIsTracked(isTracked);
-	            newUser.setRealName(users.getName());
-	            newUser.setUsername(users.getScreenName());
-	            tweetDAO.save(newUser);
-	            
-	            if (isTracked) {
-	                this.trackedUsersTable.newTracked(users.getScreenName());
-	            } else {
-	                this.trackedUsersTable.setToFalse(users.getScreenName());
-	            }
-	        } else {
-	            // todo print out user doesnt exist
-	        }
-	    } catch (TwitterException x) {
-	        x.printStackTrace();
-	    }
-	}
-**/
-	public void saveUserInfo(String name, boolean isTracked) {
-	    /**
-		Twitter twitter = new TwitterFactory().getInstance();
-		try {
-			User users = twitter.showUser(name);
-			if (users != null) {
-				UserEntity newUser = new UserEntity();
-				newUser.setUserId(users.getId());
-				newUser.setIsTracked(isTracked);
-				newUser.setRealName(users.getName());
-				newUser.setUsername(users.getScreenName());
-				newUser.setDescription(users.getDescription());
-				newUser.setProfileImageURL(users.getProfileImageURL()
-						.toString());
-				newUser.setCreated(users.getCreatedAt());
-				tweetDAO.save(newUser);
-				
-				if (isTracked) {
-					this.trackedUsersTable.newTracked(name);
-				} else {
-					this.trackedUsersTable.setToFalse(name);
-				}
-			} else {
-				// todo print out user doesnt exist
-			}
-		} catch (TwitterException x) {
-			x.printStackTrace();
-		}
-		**/
-	    
+
+	public void saveUserInfo(String name, boolean isTracked) {   
 	    boolean isUser = tweetDAO.saveUser(name, isTracked);
 	    
 	    if (!isUser) {
@@ -228,18 +201,26 @@ public class StreamingTab {
 	    }	  	    
 	}
 	
-	public void saveKeywordInfo(String keyword, boolean isTracked) {
-	/**
-		KeywordEntity keywordSave = new KeywordEntity();
-		keywordSave.setKeyword(keyword.toLowerCase());
-		keywordSave.setIsTracked(isTracked);
-		tweetDAO.save(keywordSave);
-		**/
+	public void saveKeywordInfo(String keyword, boolean isTracked) {	
 	    tweetDAO.saveKeyword(keyword, isTracked);
 		if (isTracked) {
 			keywords.newTracked(keyword);
 		} else {
 			this.keywords.setToFalse(keyword);
 		}
+	}
+	
+	public void openFile() {
+	    FileOpener file = new FileOpener();
+	    ArrayList<String> openedFile = file.openFile();
+	    if (keywordsButton.isSelected()){
+	        for(String keyword: openedFile) {
+	            this.saveKeywordInfo(keyword, true);
+	        }
+	    } else if (userNameButton.isSelected()) {
+	        for(String userName: openedFile) {
+                this.saveUserInfo(userName, true);
+            } 
+	    }	    
 	}
 }

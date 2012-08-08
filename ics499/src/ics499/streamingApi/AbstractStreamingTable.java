@@ -1,7 +1,6 @@
 package ics499.streamingApi;
 
 import ics499.dataaccess.*;
-import ics499.swing.components.*;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -10,14 +9,20 @@ import java.util.List;
 import javax.swing.*;
 import javax.swing.table.*;
 
+/**This class is an superclass for the tables for the streaming tab
+ * This class contains all the common code for the tables for the keyword tracked
+ * and twitter user tracked tables
+ * 
+ * @author Andre Thibodeau
+ */
+
 public abstract class AbstractStreamingTable extends JPanel{
     protected List<String> nameList;
     private DefaultTableModel tableModel;
     protected String[] columnName;
     protected String[][] name;
     protected TweetDAO tweetDAO;
-    protected JTable keywordTable; 
-    protected StreamingTab streamingTab;
+    protected JTable keywordTable;    
     private AbstractStreamingTable thisTable;
     
     public void newTracked (String tracked) {        
@@ -98,41 +103,34 @@ public abstract class AbstractStreamingTable extends JPanel{
         this.add(new JScrollPane(keywordTable));
     }
 
-class RightClickPopUp extends JPopupMenu {
-    JMenuItem anItem;
-    String keyword;
-    boolean isTrue;
-    
-    public RightClickPopUp(int rowNumber){
-        keyword = (String)keywordTable.getValueAt(rowNumber, 0);
-        String isTrueString = (String)keywordTable.getValueAt(rowNumber, 1);
-        if (isTrueString.equalsIgnoreCase("true")) {
-            anItem = new JMenuItem("false");
-            isTrue = false;
-        } else {
-            anItem = new JMenuItem("true");
-            isTrue = true;
-        }      
-        
-        add(anItem);
-        
-        anItem.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                 changeMenu();           
-            }
-        });
-    }
-    
-    private void changeMenu() {
-       // if (thisTable instanceof KeywordTable) {
+    class RightClickPopUp extends JPopupMenu {
+        JMenuItem anItem;
+        String keyword;
+        boolean isTrue;
+
+        public RightClickPopUp(int rowNumber){
+            keyword = (String)keywordTable.getValueAt(rowNumber, 0);
+            String isTrueString = (String)keywordTable.getValueAt(rowNumber, 1);
+            if (isTrueString.equalsIgnoreCase("true")) {
+                anItem = new JMenuItem("false");
+                isTrue = false;
+            } else {
+                anItem = new JMenuItem("true");
+                isTrue = true;
+            }      
+
+            add(anItem);
+
+            anItem.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+                    changeMenu();           
+                }
+            });
+        }
+
+        private void changeMenu() {
             tweetDAO.saveKeyword(keyword, isTrue);
-            thisTable.isTrueOrFalse(keyword, isTrue);
-            //streamingTab.saveKeywordInfo(keyword, isTrue);
-       // } else if (thisTable instanceof TrackedUserTable) {
-          //  tweetDAO.saveUser(keyword, isTrue);
-          //  thisTable.isTrueOrFalse(keyword, isTrue);
-           // streamingTab.saveUserInfo(keyword, isTrue);
-       // }
+            thisTable.isTrueOrFalse(keyword, isTrue);           
+        }
     }
-}
 }

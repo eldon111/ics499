@@ -1,14 +1,16 @@
 package ics499.streamingApi;
 
 import ics499.dataaccess.*;
-import ics499.swing.components.*;
 
 import java.util.*;
-
+/**
+ * Creates the Keyword table for the streaming tab
+ * 
+ * @author Andre Thibodeau
+ */
 public class KeywordTable extends AbstractStreamingTable{
     
-    public KeywordTable (TweetDAO tweetDAO, StreamingTab streamingTab) {
-        this.streamingTab = streamingTab;
+    public KeywordTable (TweetDAO tweetDAO) {        
         this.tweetDAO = tweetDAO;
         accessDAO();
         this.setupJPanel();
