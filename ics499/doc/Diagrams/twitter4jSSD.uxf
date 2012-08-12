@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="11.5.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <type>com.umlet.element.SequenceDiagram</type>
+    <coordinates>
+      <x>0</x>
+      <y>0</y>
+      <w>680</w>
+      <h>1160</h>
+    </coordinates>
+    <panel_attributes>title: Twitter4j functions
+_System~id1_|_TwitterManager~id2_|_twitter4j~id3_|_Twitter~id4_
+iframe{:searching
+id1-&gt;&gt;id2:id1,id2:searchApi(term, english)
+id2-&gt;&gt;id3:id1,id2,id3:setEnglishOnly(english)
+id2-&gt;&gt;id3:id1,id2,id3:setResultsPerPage(int)
+id2-&gt;&gt;id3:id1,id2,id3:search(term, page)
+id3-&gt;&gt;id4:id1,id2,id3,id4:use Twitter REST API
+id4-&gt;&gt;id3:id1,id2,id3,id4:result from Twitter
+id3-&gt;&gt;id2:id1,id2,id3:QueryResult result
+id2-&gt;&gt;id1:id1,id2:List&lt;Tweet&gt; tweets
+iframe}
+iframe{:daily trends
+id1-&gt;&gt;id2:id1,id2:dailyTrends()
+id2-&gt;&gt;id3:id1,id2,id3:getDailyTrends()
+id3-&gt;&gt;id4:id1,id2,id3,id4:use Twitter REST API
+id4-&gt;&gt;id3:id1,id2,id3,id4:result from Twitter
+id3-&gt;&gt;id2:id1,id2,id3:List&lt;Trends&gt; trendsList
+id2-&gt;&gt;id1:id1,id2:trendsList
+iframe}
+iframe{:weekly trends
+id1-&gt;&gt;id2:id1,id2:weeklyTrends()
+id2-&gt;&gt;id3:id1,id2,id3:getWeeklyTrends()
+id3-&gt;&gt;id4:id1,id2,id3,id4:use Twitter REST API
+id4-&gt;&gt;id3:id1,id2,id3,id4:result from Twitter
+id3-&gt;&gt;id2:id1,id2,id3:List&lt;Trends&gt; trendsList
+id2-&gt;&gt;id1:id1,id2:trendsList
+iframe}
+iframe{:get all tweets
+id1-&gt;&gt;id2:id1,id2:getAllTweetsFrom(user)
+id2-&gt;&gt;id3:id1,id2,id3:setResultsPerPage(int)
+id2-&gt;&gt;id3:id1,id2,id3:getUserTimeline(page)
+id3-&gt;&gt;id4:id1,id2,id3,id4:use Twitter REST API
+id4-&gt;&gt;id3:id1,id2,id3,id4:result from Twitter
+id3-&gt;&gt;id2:id1,id2,id3:List&lt;Status&gt; result
+id2-&gt;&gt;id1:id1,id2:List&lt;Status&gt; allResults
+iframe}</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.custom.InteractionFrame</type>
+    <coordinates>
+      <x>100</x>
+      <y>190</y>
+      <w>530</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>loop - result pages</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <type>com.umlet.element.custom.InteractionFrame</type>
+    <coordinates>
+      <x>100</x>
+      <y>940</y>
+      <w>530</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>loop - result pages</panel_attributes>
+    <additional_attributes/>
+  </element>
+</diagram>
