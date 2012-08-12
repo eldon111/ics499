@@ -86,7 +86,7 @@ public class TweetFilterer {
 		for (Filter filter : filterList) {
 			filter.addRestrictionTo(crit);
 		}
-		crit.addOrder(Order.desc("date"));
+//		crit.addOrder(Order.desc("date"));
 		
 		List<TweetEntity> results = crit.list();
 		transaction.commit();
