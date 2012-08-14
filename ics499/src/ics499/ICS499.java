@@ -1,35 +1,22 @@
 package ics499;
 
-import ics499.dataaccess.TweetEntity;
-import ics499.export.TwitterFileWriter;
-import ics499.filtering.TextFilter;
-import ics499.filtering.TweetFilterer;
+import ics499.dataaccess.*;
+import ics499.export.*;
+import ics499.filtering.*;
 
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.io.File;
-import java.text.SimpleDateFormat;
+import java.awt.*;
+import java.awt.event.*;
+import java.io.*;
+import java.text.*;
 import java.util.List;
 
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPasswordField;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.UIManager;
+import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.*;
+import org.springframework.context.support.*;
 
-import twitter4j.Status;
-import twitter4j.TwitterException;
+import twitter4j.*;
 
 public class ICS499 implements ActionListener {
 	

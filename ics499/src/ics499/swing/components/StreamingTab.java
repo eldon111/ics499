@@ -210,7 +210,7 @@ public class StreamingTab {
 		}
 	}
 	
-	public void openFile() {
+	public void openFile() {      
 	    FileOpener file = new FileOpener();
 	    ArrayList<String> openedFile = file.openFile();
 	    if (keywordsButton.isSelected()){
