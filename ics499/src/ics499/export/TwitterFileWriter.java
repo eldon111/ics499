@@ -100,6 +100,10 @@ public class TwitterFileWriter {
 			for (int i = 0; i < tweetList.size(); i++) {
 				TweetEntity tweet = tweetList.get(i);
 				UserEntity user = tweet.getUserId();
+				
+				
+				tweet.setText( tweet.getText().replace("\n", "") );
+				tweet.setText( tweet.getText().replace("\r", "") );
 
 				exporter.addRow(tweet.getTweetId(), user.getUserId(), user.getUsername(), tweet.getText(), tweet.getIsRetweet(), tweet.getDate());
 			}

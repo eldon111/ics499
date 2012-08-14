@@ -1,12 +1,10 @@
 package ics499.swing;
 
-import ics499.swing.components.MaintenanceTab;
 import ics499.swing.components.SearchTab;
 import ics499.swing.components.StreamingTab;
 import ics499.swing.components.TrendsTab;
 import ics499.swing.components.TweetsTab;
 import ics499.swing.components.UsersTab;
-import ics499.swing.components.LoginTab;
 import ics499.swing.components.TweetsTableMenu;
 import ics499.swing.components.UsersTableMenu;
 import ics499.swing.components.SearchTabTableMenu;
@@ -46,13 +44,11 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class ApplicationWindow implements AWTEventListener, MouseListener {
 	
 	private JFrame frame;
-	private LoginTab loginTab;
 	private TweetsTab tweetsTab;
 	private TrendsTab trendsTab;
 	private UsersTab usersTab;
 	private StreamingTab streamingTab;
 	private SearchTab searchTab;
-	private MaintenanceTab maintenanceTab;
 	
 	
 	/**
@@ -140,10 +136,7 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		Toolkit.getDefaultToolkit().addAWTEventListener(this,
 				AWTEvent.MOUSE_EVENT_MASK);
 		
-		// Create Tabs and add them to JTabbedPane
-		JPanel loginTabInstance = loginTab.getTab();
-		tabbedPane.addTab(" Home ", null, loginTabInstance, null);
-		
+		// Create Tabs and add them to JTabbedPane		
 		JPanel tweetsTabInstance = tweetsTab.getTab();
 		tabbedPane.addTab(" Tweets ", null, tweetsTabInstance, null);
 		
@@ -159,8 +152,6 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		JPanel streaming = streamingTab.getTab();
 		tabbedPane.addTab(" Streaming ", null, streaming, null);
 		
-		JPanel maintain = maintenanceTab.getTab();
-		tabbedPane.addTab(" Tools ", null, maintain, null);
 		
 		// add popup menu to the users tab table
 		UsersTableMenu utm = new UsersTableMenu(usersTab);
@@ -284,19 +275,4 @@ public class ApplicationWindow implements AWTEventListener, MouseListener {
 		this.searchTab = searchTab;
 	}
 
-	public LoginTab getLoginTab() {
-		return loginTab;
-	}
-
-	public void setLoginTab(LoginTab loginTab) {
-		this.loginTab = loginTab;
-	}
-
-	public MaintenanceTab getMaintenanceTab() {
-		return maintenanceTab;
-	}
-
-	public void setMaintenanceTab(MaintenanceTab maintenanceTab) {
-		this.maintenanceTab = maintenanceTab;
-	}
 }
