@@ -25,7 +25,8 @@ class ColumnHeaderRenderer implements TableCellRenderer {
 	 */
 	public ColumnHeaderRenderer() {
 		this.filtered = false;
-		this.icon = new ImageIcon( getClass().getResource("../images/downArrow.png"));
+		System.out.println(getClass().getPackage());
+		this.icon = new ImageIcon( getClass().getResource("/ics499/swing/images/downArrow.png"));
 		this.icon = new ImageIcon( this.icon.getImage().getScaledInstance( 10, 5, Image.SCALE_SMOOTH  ));
 	}
 
