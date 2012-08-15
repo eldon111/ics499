@@ -9,10 +9,11 @@ public class TxtFileFilter extends FileFilter{
         if (f.isDirectory()) {
             return true;
         }
-        String fileName = f.getName();             
+        String fileName = f.getName();  
         if (fileName != null) {
-            fileName = fileName.substring(fileName.length() - 4, fileName.length());
-            if (fileName.equalsIgnoreCase(".txt")) {
+            String[] fileNameArray = fileName.split("\\.");
+            
+            if (fileNameArray[fileNameArray.length - 1].equalsIgnoreCase("txt")) {
                     return true;
             } else {
                 return false;

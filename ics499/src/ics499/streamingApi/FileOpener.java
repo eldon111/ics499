@@ -21,8 +21,8 @@ public class FileOpener {
 
             String fileName = f.getName();             
             if (fileName != null) {
-                fileName = fileName.substring(fileName.length() - 4, fileName.length());
-                if (fileName.equalsIgnoreCase(".txt")) {
+                String[] fileNameArray = fileName.split("\\.");
+                if (fileNameArray[fileNameArray.length - 1].equalsIgnoreCase("txt")) {
                     BufferedReader br=new BufferedReader(new FileReader(f));
                     String st="";               
                     while((st=br.readLine())!=null){
